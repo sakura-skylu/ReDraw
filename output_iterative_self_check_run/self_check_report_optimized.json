@@ -1,0 +1,40 @@
+{
+  "iteration": "optimized",
+  "source_pdf": "E:\\PDF\\input.pdf",
+  "target_pdf": "E:\\PDF\\output_iterative_self_check_run\\phone_rebuilt_optimized.pdf",
+  "scores": {
+    "text_score": {
+      "text_recall": 0.9793,
+      "text_precision": 0.8043,
+      "text_order_score": 1.0,
+      "score": 0.9222
+    },
+    "image_score": {
+      "expected_key_images": 1,
+      "embedded_image_blocks": 1,
+      "image_presence": 1.0,
+      "max_image_width_ratio": 0.9982,
+      "aspect_ratio_delta": 0.0,
+      "image_similarity_proxy": 1.0,
+      "score": 1.0
+    },
+    "layout_score": {
+      "min_font_size_pt": 24.0,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "reading_path_score": 1.0,
+      "score": 1.0
+    },
+    "semantic_score": {
+      "title_priority_score": 1.0,
+      "main_content_priority_score": 1.0,
+      "figure_caption_binding_score": 1.0,
+      "noise_suppression_score": 1.0,
+      "score": 1.0
+    },
+    "overall_score": 0.9728
+  },
+  "status": "pass",
+  "issues": [],
+  "next_iteration_instruction": "No automatic repair required. Keep the current reconstruction."
+}

@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面图像化重构调试对比</title>
+  <style>
+    
+    :root {
+      color-scheme: light;
+      --page: #f5f6f2;
+      --paper: #ffffff;
+      --text: #1e252b;
+      --muted: #69727d;
+      --line: #d9dfd2;
+      --accent: #2d6a5f;
+      --accent-soft: #e9f3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 18px;
+      line-height: 1.78;
+      letter-spacing: 0;
+    }
+    article.reader {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 22px 16px 42px;
+    }
+    .phone-page {
+      margin: 0 0 18px;
+      padding: 24px 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      break-inside: avoid;
+    }
+    .phone-page.title-page {
+      padding-top: 34px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.35;
+      color: #162d3a;
+      letter-spacing: 0;
+    }
+    h1 {
+      margin: 0 0 18px;
+      padding: 8px 2px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 2rem;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.34rem;
+    }
+    p {
+      margin: 0 0 15px;
+      overflow-wrap: anywhere;
+    }
+    .source-mark {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .authors {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .reference {
+      color: #3e4851;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .rebuilt-figure {
+      margin: 16px 0 18px;
+    }
+    .rebuilt-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .rebuilt-figure figcaption {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .empty {
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      article.reader { padding: 14px 10px 28px; }
+      .phone-page { padding: 20px 15px; }
+      h1 { font-size: 1.72rem; }
+      h2 { font-size: 1.22rem; }
+    }
+    
+    body {
+      background: #eef1ec;
+    }
+    header {
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      padding: 28px 18px 8px;
+    }
+    header h1 {
+      border-bottom: 0;
+      margin-bottom: 6px;
+      padding-bottom: 0;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+    main {
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      padding: 18px 18px 42px;
+    }
+    .compare-row {
+      margin-bottom: 22px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .compare-main {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      min-width: 0;
+    }
+    .panel h2 {
+      margin-bottom: 10px;
+      color: #33413d;
+      font-size: 1rem;
+    }
+    .page-shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .phone-frame {
+      max-height: 760px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--page);
+    }
+    .phone-frame .phone-page {
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+    .instruction {
+      margin-top: 14px;
+    }
+    .instruction summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    pre {
+      max-height: 520px;
+      margin: 10px 0 0;
+      overflow: auto;
+      padding: 14px;
+      background: #f7f8f4;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #28323a;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 13px/1.55 Consolas, "SFMono-Regular", Menlo, monospace;
+    }
+    @media (max-width: 860px) {
+      .compare-main {
+        grid-template-columns: 1fr;
+      }
+      main, header {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .compare-row {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>页面图像化重构调试对比</h1>
+    <p>展示“页面图片 -> 重构指令 -> 手机页面”的原型流程。</p>
+  </header>
+  <main>
+    
+      <section class="compare-row">
+        <div class="compare-main">
+          <div class="panel">
+            <h2>页面图片 · 第 1 页</h2>
+            <img class="page-shot" src="page_images/page_1.png" alt="第 1 页原始页面图片">
+          </div>
+          <div class="panel phone-panel">
+            <h2>手机重构 · 第 1 页</h2>
+            <div class="phone-frame">
+              <section class="phone-page title-page"><h1>Attention Is All You Need</h1><p class="authors">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin</p><h2>Abstract</h2><p>The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.</p></section>
+            </div>
+          </div>
+        </div>
+        <details class="instruction" open>
+          <summary>layout_instruction.json · 第 1 页</summary>
+          <pre>{
+  &quot;page_number&quot;: 1,
+  &quot;page_type&quot;: &quot;complex_layout&quot;,
+  &quot;classification_reasons&quot;: [
+    &quot;text_block_count=20&quot;,
+    &quot;llm_analysis=qwen:qwen-vl-plus&quot;
+  ],
+  &quot;ocr&quot;: {
+    &quot;page_text&quot;: &quot;Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\n\nscholarly works.\n\nAttention Is All You Need\n\nAshish Vaswani∗\n\nGoogle Brain\navaswani@google.com\n\nNoam Shazeer∗\n\nGoogle Brain\nnoam@google.com\n\nNiki Parmar∗\nGoogle Research\nnikip@google.com\n\nJakob Uszkoreit∗\nGoogle Research\nusz@google.com\n\nLlion Jones∗\nGoogle Research\nllion@google.com\n\nAidan N. Gomez∗†\nUniversity of Toronto\naidan@cs.toronto.edu\n\nŁukasz Kaiser∗\n\nGoogle Brain\nlukaszkaiser@google.com\n\nIllia Polosukhin∗‡\nillia.polosukhin@gmail.com\n\nAbstract\n\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\n∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\n†Work performed while at Google Brain.\n‡Work performed while at Google Research.\n\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\n\narXiv:1706.03762v7 [cs.CL] 2 Aug 2023&quot;,
+    &quot;note&quot;: &quot;第一版使用 PDF 文本层模拟 OCR 结果。&quot;
+  },
+  &quot;title&quot;: &quot;Attention Is All You Need&quot;,
+  &quot;body_blocks&quot;: [
+    {
+      &quot;id&quot;: &quot;text_1&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works.&quot;,
+      &quot;bbox&quot;: [
+        124.31,
+        72.9,
+        487.89,
+        98.8
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_2&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Attention Is All You Need&quot;,
+      &quot;bbox&quot;: [
+        211.49,
+        148.83,
+        399.89,
+        166.05
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_3&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Ashish Vaswani* Google Brain avaswani@google.com&quot;,
+      &quot;bbox&quot;: [
+        132.91,
+        233.54,
+        203.89,
+        245.01
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_4&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Noam Shazeer* Google Brain noam@google.com&quot;,
+      &quot;bbox&quot;: [
+        116.68,
+        246.05,
+        216.06,
+        267.17
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_5&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Niki Parmar* Google Research nikip@google.com&quot;,
+      &quot;bbox&quot;: [
+        323.79,
+        233.54,
+        407.47,
+        267.17
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_6&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Jakob Uszkoreit* Google Research usz@google.com&quot;,
+      &quot;bbox&quot;: [
+        422.11,
+        233.54,
+        497.21,
+        267.17
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_7&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Llion Jones* Google Research llion@google.com&quot;,
+      &quot;bbox&quot;: [
+        126.88,
+        283.54,
+        210.57,
+        317.17
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_8&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Aidan N. Gomez*† University of Toronto aidan@cs.toronto.edu&quot;,
+      &quot;bbox&quot;: [
+        235.41,
+        283.54,
+        340.01,
+        317.17
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_9&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Łukasz Kaiser* Google Brain lukaszkaiser@google.com&quot;,
+      &quot;bbox&quot;: [
+        364.85,
+        296.05,
+        485.14,
+        317.17
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_10&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Illia Polosukhin*‡ illia.polosukhin@gmail.com&quot;,
+      &quot;bbox&quot;: [
+        238.02,
+        333.53,
+        374.0,
+        356.25
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_11&quot;,
+      &quot;role&quot;: &quot;title&quot;,
+      &quot;text&quot;: &quot;Abstract&quot;,
+      &quot;bbox&quot;: [
+        283.76,
+        385.61,
+        328.24,
+        397.56
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_12&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.&quot;,
+      &quot;bbox&quot;: [
+        143.56,
+        413.33,
+        469.79,
+        576.1
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_13&quot;,
+      &quot;role&quot;: &quot;footnote&quot;,
+      &quot;text&quot;: &quot;*Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        597.3,
+        504.31,
+        687.72
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_14&quot;,
+      &quot;role&quot;: &quot;footnote&quot;,
+      &quot;text&quot;: &quot;†Work performed while at Google Brain.\n‡Work performed while at Google Research.&quot;,
+      &quot;bbox&quot;: [
+        120.21,
+        687.95,
+        280.29,
+        709.62
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_15&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        733.08,
+        460.14,
+        742.04
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_16&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;arXiv:1706.03762v7 [cs.CL] 2 Aug 2023&quot;,
+      &quot;bbox&quot;: [
+        10.94,
+        213.92,
+        37.62,
+        555.0
+      ]
+    }
+  ],
+  &quot;image_blocks&quot;: [],
+  &quot;recommended_reflow&quot;: &quot;按标题、作者列表、摘要、正文的顺序重组为手机单列页面；脚注可折叠或置于页面底部。&quot;,
+  &quot;image_processing_strategy&quot;: &quot;无插图，无需特殊处理。&quot;,
+  &quot;llm_analysis&quot;: {
+    &quot;provider&quot;: &quot;qwen&quot;,
+    &quot;model&quot;: &quot;qwen-vl-plus&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;summary&quot;: &quot;一篇关于Transformer模型的学术论文页面，包含作者信息、摘要及正文。&quot;,
+    &quot;notes&quot;: [
+      &quot;部分文本块（如 text_16）可能为页眉/页脚信息，建议单独处理或移除。&quot;,
+      &quot;作者信息中的星号和上标需与脚注对应显示。&quot;
+    ]
+  }
+}</pre>
+        </details>
+      </section>
+
+      <section class="compare-row">
+        <div class="compare-main">
+          <div class="panel">
+            <h2>页面图片 · 第 2 页</h2>
+            <img class="page-shot" src="page_images/page_2.png" alt="第 2 页原始页面图片">
+          </div>
+          <div class="panel phone-panel">
+            <h2>手机重构 · 第 2 页</h2>
+            <div class="phone-frame">
+              <section class="phone-page simple-text" data-page="2"><p>Introduction
+Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation [35, 2, 5]. Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures [38, 24, 15].
+
+Recurrent models typically factor computation along the symbol positions of the input and output sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden states ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples. Recent work has achieved significant improvements in computational efficiency through factorization tricks [21] and conditional computation [32], while also improving model performance in case of the latter. The fundamental constraint of sequential computation, however, remains.
+
+Attention mechanisms have become an integral part of compelling sequence modeling and transduction models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms are used in conjunction with a recurrent network.
+
+In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.</p>
+<p>2
+Background
+The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes it more difficult to learn dependencies between distant positions [12]. In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as described in section 3.2.
+
+Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence. Self-attention has been used successfully in a variety of tasks including reading comprehension, abstractive summarization, textual entailment and learning task-independent sentence representations [4, 27, 28, 22].
+
+End-to-end memory networks are based on a recurrent attention mechanism instead of sequence-aligned recurrence and have been shown to perform well on simple-language question answering and language modeling tasks [34].
+
+To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate self-attention and discuss its advantages over models such as [17, 18] and [9].</p>
+<p>3
+Model Architecture
+Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence of continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output sequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.</p></section>
+            </div>
+          </div>
+        </div>
+        <details class="instruction" open>
+          <summary>layout_instruction.json · 第 2 页</summary>
+          <pre>{
+  &quot;page_number&quot;: 2,
+  &quot;page_type&quot;: &quot;simple_text&quot;,
+  &quot;classification_reasons&quot;: [
+    &quot;text_block_count=13&quot;,
+    &quot;no_detected_figures&quot;,
+    &quot;llm_analysis=qwen:qwen-vl-plus&quot;
+  ],
+  &quot;ocr&quot;: {
+    &quot;page_text&quot;: &quot;1\nIntroduction\n\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].\n\nRecurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\n\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\n\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n\n2\nBackground\n\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\n\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\n\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\n\nTo the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n\n3\nModel Architecture\n\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n\n2&quot;,
+    &quot;note&quot;: &quot;第一版使用 PDF 文本层模拟 OCR 结果。&quot;
+  },
+  &quot;title&quot;: &quot;Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks&quot;,
+  &quot;body_blocks&quot;: [
+    {
+      &quot;id&quot;: &quot;text_1&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Introduction\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation [35, 2, 5]. Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures [38, 24, 15].\n\nRecurrent models typically factor computation along the symbol positions of the input and output sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden states ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples. Recent work has achieved significant improvements in computational efficiency through factorization tricks [21] and conditional computation [32], while also improving model performance in case of the latter. The fundamental constraint of sequential computation, however, remains.\n\nAttention mechanisms have become an integral part of compelling sequence modeling and transduction models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms are used in conjunction with a recurrent network.\n\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        72.79,
+        505.74,
+        343.67
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_6&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;2\nBackground\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes it more difficult to learn dependencies between distant positions [12]. In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as described in section 3.2.\n\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence. Self-attention has been used successfully in a variety of tasks including reading comprehension, abstractive summarization, textual entailment and learning task-independent sentence representations [4, 27, 28, 22].\n\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-aligned recurrence and have been shown to perform well on simple-language question answering and language modeling tasks [34].\n\nTo the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate self-attention and discuss its advantages over models such as [17, 18] and [9].&quot;,
+      &quot;bbox&quot;: [
+        107.69,
+        363.1,
+        505.66,
+        623.08
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_11&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence of continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output sequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        642.5,
+        505.74,
+        722.41
+      ]
+    }
+  ],
+  &quot;image_blocks&quot;: [],
+  &quot;recommended_reflow&quot;: &quot;页面内容为纯文本，直接按手机单列阅读顺序重新排版，去除页眉页脚，保留段落格式。&quot;,
+  &quot;image_processing_strategy&quot;: &quot;无图片，无需处理。&quot;,
+  &quot;llm_analysis&quot;: {
+    &quot;provider&quot;: &quot;qwen&quot;,
+    &quot;model&quot;: &quot;qwen-vl-plus&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;summary&quot;: &quot;页面介绍了循环神经网络、长短期记忆网络和门控循环单元，以及注意力机制在序列建模中的应用，并提出了Transformer模型作为无需递归的全新架构。&quot;,
+    &quot;notes&quot;: [
+      &quot;OCR 文本与规则版初稿内容一致，无需调整。&quot;,
+      &quot;建议将页码 &#x27;2&#x27; 移除，避免在移动端显示。&quot;,
+      &quot;段落间距和缩进保持原样，以保证可读性。&quot;
+    ]
+  }
+}</pre>
+        </details>
+      </section>
+
+      <section class="compare-row">
+        <div class="compare-main">
+          <div class="panel">
+            <h2>页面图片 · 第 3 页</h2>
+            <img class="page-shot" src="page_images/page_3.png" alt="第 3 页原始页面图片">
+          </div>
+          <div class="panel phone-panel">
+            <h2>手机重构 · 第 3 页</h2>
+            <div class="phone-frame">
+              <section class="phone-page complex-layout" data-page="3"><figure class="rebuilt-figure"><img src="extracted_figures/page_3_figure_1.png" alt="Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."><figcaption>Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.</figcaption></figure><p>The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.</p>
+<h3>3.1 Encoder and Decoder Stacks</h3>
+<p>Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.</p>
+<p>Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.</p>
+<h3>3.2 Attention</h3>
+<p>An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum</p></section>
+            </div>
+          </div>
+        </div>
+        <details class="instruction" open>
+          <summary>layout_instruction.json · 第 3 页</summary>
+          <pre>{
+  &quot;page_number&quot;: 3,
+  &quot;page_type&quot;: &quot;complex_layout&quot;,
+  &quot;classification_reasons&quot;: [
+    &quot;extracted_image_count=1&quot;,
+    &quot;llm_analysis=qwen:qwen-vl-plus&quot;
+  ],
+  &quot;ocr&quot;: {
+    &quot;page_text&quot;: &quot;Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.\n\n3.1\nEncoder and Decoder Stacks\n\nEncoder:\nThe encoder is composed of a stack of N = 6 identical layers. Each layer has two\nsub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-\nwise fully connected feed-forward network. We employ a residual connection [11] around each of\nthe two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is\nLayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer\nitself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\n\nDecoder:\nThe decoder is also composed of a stack of N = 6 identical layers. In addition to the two\nsub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head\nattention over the output of the encoder stack. Similar to the encoder, we employ residual connections\naround each of the sub-layers, followed by layer normalization. We also modify the self-attention\nsub-layer in the decoder stack to prevent positions from attending to subsequent positions. This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position i can depend only on the known outputs at positions less than i.\n\n3.2\nAttention\n\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as a weighted sum\n\n3&quot;,
+    &quot;note&quot;: &quot;第一版使用 PDF 文本层模拟 OCR 结果。&quot;
+  },
+  &quot;title&quot;: &quot;Figure 1: The Transformer - model architecture.&quot;,
+  &quot;body_blocks&quot;: [
+    {
+      &quot;id&quot;: &quot;text_1&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.&quot;,
+      &quot;bbox&quot;: [
+        107.69,
+        436.75,
+        505.25,
+        468.58
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_2&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;3.1 Encoder and Decoder Stacks&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        482.99,
+        253.01,
+        492.95
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_3&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Encoder:\nThe encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.&quot;,
+      &quot;bbox&quot;: [
+        107.64,
+        502.83,
+        505.66,
+        579.74
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_4&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;Decoder:\nThe decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        591.41,
+        504.0,
+        667.05
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_5&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;3.2 Attention&quot;,
+      &quot;bbox&quot;: [
+        108.0,
+        681.47,
+        170.81,
+        691.43
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_6&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum&quot;,
+      &quot;bbox&quot;: [
+        107.64,
+        701.54,
+        505.25,
+        722.4
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;text_7&quot;,
+      &quot;role&quot;: &quot;body&quot;,
+      &quot;text&quot;: &quot;3&quot;,
+      &quot;bbox&quot;: [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  &quot;image_blocks&quot;: [
+    {
+      &quot;id&quot;: &quot;figure_1&quot;,
+      &quot;source&quot;: &quot;extracted_figures/page_3_figure_1.png&quot;,
+      &quot;caption&quot;: &quot;Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.&quot;,
+      &quot;kind&quot;: &quot;diagram&quot;,
+      &quot;strategy&quot;: &quot;redraw_candidate&quot;,
+      &quot;redraw_candidate&quot;: true,
+      &quot;reason&quot;: &quot;流程图、架构图、示意图可标记为 redraw_candidate&quot;
+    }
+  ],
+  &quot;recommended_reflow&quot;: &quot;按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。&quot;,
+  &quot;image_processing_strategy&quot;: &quot;普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。&quot;,
+  &quot;llm_analysis&quot;: {
+    &quot;provider&quot;: &quot;qwen&quot;,
+    &quot;model&quot;: &quot;qwen-vl-plus&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;summary&quot;: &quot;页面包含Transformer模型架构的描述性文本和结构示意图，重点介绍了编码器和解码器堆栈的组成及注意力机制。&quot;,
+    &quot;notes&quot;: [
+      &quot;初稿中的 caption 内容与 PDF 文本层一致，建议保留。&quot;,
+      &quot;图像内容为架构图，标记为 redraw_candidate 合理。&quot;
+    ]
+  }
+}</pre>
+        </details>
+      </section>
+
+  </main>
+</body>
+</html>

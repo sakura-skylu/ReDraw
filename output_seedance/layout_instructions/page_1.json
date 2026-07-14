@@ -1,0 +1,204 @@
+{
+  "page_number": 1,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=20",
+    "llm_analysis=qwen:qwen-vl-plus"
+  ],
+  "ocr": {
+    "page_text": "Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\n\nscholarly works.\n\nAttention Is All You Need\n\nAshish Vaswani∗\n\nGoogle Brain\navaswani@google.com\n\nNoam Shazeer∗\n\nGoogle Brain\nnoam@google.com\n\nNiki Parmar∗\nGoogle Research\nnikip@google.com\n\nJakob Uszkoreit∗\nGoogle Research\nusz@google.com\n\nLlion Jones∗\nGoogle Research\nllion@google.com\n\nAidan N. Gomez∗†\nUniversity of Toronto\naidan@cs.toronto.edu\n\nŁukasz Kaiser∗\n\nGoogle Brain\nlukaszkaiser@google.com\n\nIllia Polosukhin∗‡\nillia.polosukhin@gmail.com\n\nAbstract\n\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\n∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\n†Work performed while at Google Brain.\n‡Work performed while at Google Research.\n\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\n\narXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Attention Is All You Need",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works.",
+      "bbox": [
+        124.31,
+        72.9,
+        487.89,
+        98.8
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Attention Is All You Need",
+      "bbox": [
+        211.49,
+        148.83,
+        399.89,
+        166.05
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "Ashish Vaswani* Google Brain avaswani@google.com",
+      "bbox": [
+        132.91,
+        233.54,
+        203.89,
+        245.01
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "Noam Shazeer* Google Brain noam@google.com",
+      "bbox": [
+        116.68,
+        246.05,
+        216.06,
+        267.17
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "Niki Parmar* Google Research nikip@google.com",
+      "bbox": [
+        323.79,
+        233.54,
+        407.47,
+        267.17
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "Jakob Uszkoreit* Google Research usz@google.com",
+      "bbox": [
+        422.11,
+        233.54,
+        497.21,
+        267.17
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "Llion Jones* Google Research llion@google.com",
+      "bbox": [
+        126.88,
+        283.54,
+        210.57,
+        317.17
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "Aidan N. Gomez*† University of Toronto aidan@cs.toronto.edu",
+      "bbox": [
+        235.41,
+        283.54,
+        340.01,
+        317.17
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "Łukasz Kaiser* Google Brain lukaszkaiser@google.com",
+      "bbox": [
+        364.85,
+        296.05,
+        485.14,
+        317.17
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "Illia Polosukhin*‡ illia.polosukhin@gmail.com",
+      "bbox": [
+        238.02,
+        333.53,
+        374.0,
+        356.25
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "title",
+      "text": "Abstract",
+      "bbox": [
+        283.76,
+        385.61,
+        328.24,
+        397.56
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "bbox": [
+        143.56,
+        413.33,
+        469.79,
+        576.1
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "footnote",
+      "text": "*Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.",
+      "bbox": [
+        108.0,
+        597.3,
+        504.31,
+        687.72
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "footnote",
+      "text": "†Work performed while at Google Brain.\n‡Work performed while at Google Research.",
+      "bbox": [
+        120.21,
+        687.95,
+        280.29,
+        709.62
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.",
+      "bbox": [
+        108.0,
+        733.08,
+        460.14,
+        742.04
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "bbox": [
+        10.94,
+        213.92,
+        37.62,
+        555.0
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、作者列表、摘要、正文的顺序重组为手机单列页面；脚注可折叠或置于页面底部。",
+  "image_processing_strategy": "无插图，无需特殊处理。",
+  "llm_analysis": {
+    "provider": "qwen",
+    "model": "qwen-vl-plus",
+    "status": "ok",
+    "summary": "一篇关于Transformer模型的学术论文页面，包含作者信息、摘要及正文。",
+    "notes": [
+      "部分文本块（如 text_16）可能为页眉/页脚信息，建议单独处理或移除。",
+      "作者信息中的星号和上标需与脚注对应显示。"
+    ]
+  }
+}

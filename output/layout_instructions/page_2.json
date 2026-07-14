@@ -1,0 +1,161 @@
+{
+  "page_number": 2,
+  "page_type": "simple_text",
+  "classification_reasons": [
+    "text_block_count=13",
+    "no_detected_figures"
+  ],
+  "ocr": {
+    "page_text": "1\nIntroduction\n\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].\n\nRecurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\n\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\n\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n\n2\nBackground\n\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\n\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\n\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\n\nTo the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n\n3\nModel Architecture\n\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n\n2",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "1\nIntroduction",
+      "bbox": [
+        108.0,
+        72.79,
+        190.81,
+        84.74
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].",
+      "bbox": [
+        108.0,
+        99.02,
+        504.17,
+        152.69
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "Recurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.",
+      "bbox": [
+        108.0,
+        159.04,
+        504.35,
+        245.44
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "Attention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.",
+      "bbox": [
+        107.64,
+        251.89,
+        505.66,
+        294.56
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+      "bbox": [
+        107.69,
+        300.91,
+        505.74,
+        343.67
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "2\nBackground",
+      "bbox": [
+        108.0,
+        363.1,
+        188.83,
+        375.06
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.",
+      "bbox": [
+        107.69,
+        389.45,
+        505.24,
+        486.64
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].",
+      "bbox": [
+        108.0,
+        493.12,
+        505.25,
+        535.76
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "End-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].",
+      "bbox": [
+        108.0,
+        542.11,
+        505.65,
+        573.96
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "To the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].",
+      "bbox": [
+        107.69,
+        580.31,
+        505.66,
+        623.08
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "3\nModel Architecture",
+      "bbox": [
+        108.0,
+        642.5,
+        226.09,
+        654.46
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.",
+      "bbox": [
+        108.0,
+        668.81,
+        505.74,
+        722.41
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "2",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "直接使用 OCR 文本进行单列流式排版，按手机屏幕宽度自然换行。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

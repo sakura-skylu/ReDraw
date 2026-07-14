@@ -1,0 +1,56 @@
+{
+  "iteration": "initial",
+  "source_pdf": "E:\\PDF\\input.pdf",
+  "target_pdf": "E:\\PDF\\output_iterative_self_check_run\\phone_rebuilt.pdf",
+  "scores": {
+    "text_score": {
+      "text_recall": 0.9948,
+      "text_precision": 0.8205,
+      "text_order_score": 1.0,
+      "score": 0.9348
+    },
+    "image_score": {
+      "expected_key_images": 1,
+      "embedded_image_blocks": 1,
+      "image_presence": 1.0,
+      "max_image_width_ratio": 0.8768,
+      "aspect_ratio_delta": 0.0,
+      "image_similarity_proxy": 1.0,
+      "score": 1.0
+    },
+    "layout_score": {
+      "min_font_size_pt": 24.0,
+      "overflow_count": 0,
+      "overlap_count": 1,
+      "reading_path_score": 1.0,
+      "score": 0.98
+    },
+    "semantic_score": {
+      "title_priority_score": 1.0,
+      "main_content_priority_score": 1.0,
+      "figure_caption_binding_score": 1.0,
+      "noise_suppression_score": 1.0,
+      "score": 1.0
+    },
+    "overall_score": 0.9732
+  },
+  "status": "needs_revision",
+  "issues": [
+    {
+      "issue_id": "initial_layout_002",
+      "type": "layout_boundary_or_overlap",
+      "severity": "high",
+      "metric": "overflow_or_overlap",
+      "actual": {
+        "overflow_count": 0,
+        "overlap_count": 1
+      },
+      "threshold": {
+        "overflow_count": 0,
+        "overlap_count": 0
+      },
+      "repair_action": "increase block spacing and enforce page breaks around figures"
+    }
+  ],
+  "next_iteration_instruction": "1. increase block spacing and enforce page breaks around figures"
+}

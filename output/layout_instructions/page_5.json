@@ -1,0 +1,281 @@
+{
+  "page_number": 5,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=24"
+  ],
+  "ocr": {
+    "page_text": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\n\nMulti-head attention allows the model to jointly attend to information from different representation\nsubspaces at different positions. With a single attention head, averaging inhibits this.\n\nMultiHead(Q, K, V ) = Concat(head1, ..., headh)W O\n\nwhere headi = Attention(QW Q\n\ni , KW K\n\ni , V W V\n\ni )\n\nWhere the projections are parameter matrices W Q\n\ni\n∈Rdmodel×dk, W K\n\ni\n∈Rdmodel×dk, W V\n\ni\n∈Rdmodel×dv\nand W O ∈Rhdv×dmodel.\n\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use\ndk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost\nis similar to that of single-head attention with full dimensionality.\n\n3.2.3\nApplications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand the memory keys and values come from the output of the encoder. This allows every\nposition in the decoder to attend over all positions in the input sequence. This mimics the\ntypical encoder-decoder attention mechanisms in sequence-to-sequence models such as\n[38, 2, 9].\n\n• The encoder contains self-attention layers. In a self-attention layer all of the keys, values\nand queries come from the same place, in this case, the output of the previous layer in the\nencoder. Each position in the encoder can attend to all positions in the previous layer of the\nencoder.\n\n• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ninformation flow in the decoder to preserve the auto-regressive property. We implement this\ninside of scaled dot-product attention by masking out (setting to −∞) all values in the input\nof the softmax which correspond to illegal connections. See Figure 2.\n\n3.3\nPosition-wise Feed-Forward Networks\n\nIn addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully\nconnected feed-forward network, which is applied to each position separately and identically. This\nconsists of two linear transformations with a ReLU activation in between.\n\nFFN(x) = max(0, xW1 + b1)W2 + b2\n(2)\n\nWhile the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as two convolutions with kernel size 1.\nThe dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality\ndff = 2048.\n\n3.4\nEmbeddings and Softmax\n\nSimilarly to other sequence transduction models, we use learned embeddings to convert the input\ntokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor-\nmation and softmax function to convert the decoder output to predicted next-token probabilities. In\nour model, we share the same weight matrix between the two embedding layers and the pre-softmax\nlinear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.\n\n5",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "output values. These are concatenated and once again projected, resulting in the final values, as",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.",
+      "bbox": [
+        108.0,
+        74.33,
+        504.0,
+        95.28
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Multi-head attention allows the model to jointly attend to information from different representation\nsubspaces at different positions. With a single attention head, averaging inhibits this.",
+      "bbox": [
+        108.0,
+        101.69,
+        504.0,
+        122.58
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O",
+      "bbox": [
+        186.94,
+        145.82,
+        410.92,
+        158.4
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "where headi = Attention(QW Q",
+      "bbox": [
+        224.5,
+        161.96,
+        358.45,
+        175.86
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "i , KW K",
+      "bbox": [
+        350.79,
+        162.63,
+        390.03,
+        177.15
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "i , V W V",
+      "bbox": [
+        381.96,
+        162.63,
+        418.97,
+        176.83
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "i )",
+      "bbox": [
+        412.88,
+        164.41,
+        425.06,
+        176.83
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "Where the projections are parameter matrices W Q",
+      "bbox": [
+        107.53,
+        203.07,
+        302.96,
+        215.69
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "i\n∈Rdmodel×dk, W K",
+      "bbox": [
+        295.3,
+        203.35,
+        377.32,
+        217.61
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "i\n∈Rdmodel×dk, W V",
+      "bbox": [
+        369.24,
+        203.35,
+        450.17,
+        217.42
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "i\n∈Rdmodel×dv\nand W O ∈Rhdv×dmodel.",
+      "bbox": [
+        108.0,
+        203.35,
+        502.82,
+        227.95
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use\ndk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost\nis similar to that of single-head attention with full dimensionality.",
+      "bbox": [
+        108.0,
+        234.14,
+        504.0,
+        266.15
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "3.2.3\nApplications of Attention in our Model",
+      "bbox": [
+        108.0,
+        280.27,
+        302.86,
+        290.24
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "The Transformer uses multi-head attention in three different ways:",
+      "bbox": [
+        107.69,
+        299.42,
+        372.61,
+        309.38
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand the memory keys and values come from the output of the encoder. This allows every\nposition in the decoder to attend over all positions in the input sequence. This mimics the\ntypical encoder-decoder attention mechanisms in sequence-to-sequence models such as\n[38, 2, 9].",
+      "bbox": [
+        135.4,
+        320.19,
+        505.24,
+        373.86
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "• The encoder contains self-attention layers. In a self-attention layer all of the keys, values\nand queries come from the same place, in this case, the output of the previous layer in the\nencoder. Each position in the encoder can attend to all positions in the previous layer of the\nencoder.",
+      "bbox": [
+        135.4,
+        379.66,
+        504.0,
+        422.42
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ninformation flow in the decoder to preserve the auto-regressive property. We implement this\ninside of scaled dot-product attention by masking out (setting to −∞) all values in the input\nof the softmax which correspond to illegal connections. See Figure 2.",
+      "bbox": [
+        135.4,
+        428.3,
+        504.0,
+        481.9
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "3.3\nPosition-wise Feed-Forward Networks",
+      "bbox": [
+        108.0,
+        497.36,
+        292.87,
+        507.32
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully\nconnected feed-forward network, which is applied to each position separately and identically. This\nconsists of two linear transformations with a ReLU activation in between.",
+      "bbox": [
+        108.0,
+        517.78,
+        504.34,
+        549.63
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "FFN(x) = max(0, xW1 + b1)W2 + b2\n(2)",
+      "bbox": [
+        226.9,
+        568.15,
+        504.67,
+        579.6
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": "While the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as two convolutions with kernel size 1.\nThe dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality\ndff = 2048.",
+      "bbox": [
+        107.53,
+        590.24,
+        505.75,
+        634.12
+      ]
+    },
+    {
+      "id": "text_22",
+      "role": "body",
+      "text": "3.4\nEmbeddings and Softmax",
+      "bbox": [
+        108.0,
+        648.32,
+        240.02,
+        658.28
+      ]
+    },
+    {
+      "id": "text_23",
+      "role": "body",
+      "text": "Similarly to other sequence transduction models, we use learned embeddings to convert the input\ntokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor-\nmation and softmax function to convert the decoder output to predicted next-token probabilities. In\nour model, we share the same weight matrix between the two embedding layers and the pre-softmax\nlinear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.",
+      "bbox": [
+        108.0,
+        668.73,
+        505.74,
+        723.18
+      ]
+    },
+    {
+      "id": "text_24",
+      "role": "body",
+      "text": "5",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

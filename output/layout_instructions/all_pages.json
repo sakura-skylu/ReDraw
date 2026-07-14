@@ -1,0 +1,6250 @@
+[
+  {
+    "page_number": 1,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=20"
+    ],
+    "ocr": {
+      "page_text": "Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\n\nscholarly works.\n\nAttention Is All You Need\n\nAshish Vaswani∗\n\nGoogle Brain\navaswani@google.com\n\nNoam Shazeer∗\n\nGoogle Brain\nnoam@google.com\n\nNiki Parmar∗\nGoogle Research\nnikip@google.com\n\nJakob Uszkoreit∗\nGoogle Research\nusz@google.com\n\nLlion Jones∗\nGoogle Research\nllion@google.com\n\nAidan N. Gomez∗†\nUniversity of Toronto\naidan@cs.toronto.edu\n\nŁukasz Kaiser∗\n\nGoogle Brain\nlukaszkaiser@google.com\n\nIllia Polosukhin∗‡\nillia.polosukhin@gmail.com\n\nAbstract\n\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\n∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\n†Work performed while at Google Brain.\n‡Work performed while at Google Research.\n\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\n\narXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Attention Is All You Need",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or",
+        "bbox": [
+          124.31,
+          72.9,
+          487.89,
+          98.8
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "scholarly works.",
+        "bbox": [
+          267.59,
+          100.79,
+          346.5,
+          112.75
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "Attention Is All You Need",
+        "bbox": [
+          211.49,
+          148.83,
+          399.89,
+          166.05
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "Ashish Vaswani∗",
+        "bbox": [
+          132.91,
+          233.54,
+          203.89,
+          245.01
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "Google Brain\navaswani@google.com",
+        "bbox": [
+          116.68,
+          246.05,
+          216.06,
+          267.17
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "Noam Shazeer∗",
+        "bbox": [
+          239.06,
+          233.54,
+          304.84,
+          245.01
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "Google Brain\nnoam@google.com",
+        "bbox": [
+          230.69,
+          246.05,
+          309.15,
+          267.17
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "Niki Parmar∗\nGoogle Research\nnikip@google.com",
+        "bbox": [
+          323.79,
+          233.54,
+          407.47,
+          267.17
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "Jakob Uszkoreit∗\nGoogle Research\nusz@google.com",
+        "bbox": [
+          422.11,
+          233.54,
+          497.21,
+          267.17
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "Llion Jones∗\nGoogle Research\nllion@google.com",
+        "bbox": [
+          126.88,
+          283.54,
+          210.57,
+          317.17
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "Aidan N. Gomez∗†\nUniversity of Toronto\naidan@cs.toronto.edu",
+        "bbox": [
+          235.41,
+          283.54,
+          340.01,
+          317.17
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "Łukasz Kaiser∗",
+        "bbox": [
+          394.12,
+          283.54,
+          459.92,
+          295.01
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "Google Brain\nlukaszkaiser@google.com",
+        "bbox": [
+          364.85,
+          296.05,
+          485.14,
+          317.17
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "Illia Polosukhin∗‡\nillia.polosukhin@gmail.com",
+        "bbox": [
+          238.02,
+          333.53,
+          374.0,
+          356.25
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "Abstract",
+        "bbox": [
+          283.76,
+          385.61,
+          328.24,
+          397.56
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "The dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.",
+        "bbox": [
+          143.56,
+          413.33,
+          469.79,
+          576.1
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.",
+        "bbox": [
+          108.0,
+          597.3,
+          504.31,
+          687.72
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "†Work performed while at Google Brain.\n‡Work performed while at Google Research.",
+        "bbox": [
+          120.21,
+          687.95,
+          280.29,
+          709.62
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.",
+        "bbox": [
+          108.0,
+          733.08,
+          460.14,
+          742.04
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+        "bbox": [
+          10.94,
+          213.92,
+          37.62,
+          555.0
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 2,
+    "page_type": "simple_text",
+    "classification_reasons": [
+      "text_block_count=13",
+      "no_detected_figures"
+    ],
+    "ocr": {
+      "page_text": "1\nIntroduction\n\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].\n\nRecurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\n\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\n\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n\n2\nBackground\n\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\n\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\n\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\n\nTo the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n\n3\nModel Architecture\n\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n\n2",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "1\nIntroduction",
+        "bbox": [
+          108.0,
+          72.79,
+          190.81,
+          84.74
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].",
+        "bbox": [
+          108.0,
+          99.02,
+          504.17,
+          152.69
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "Recurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht−1 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.",
+        "bbox": [
+          108.0,
+          159.04,
+          504.35,
+          245.44
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "Attention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.",
+        "bbox": [
+          107.64,
+          251.89,
+          505.66,
+          294.56
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+        "bbox": [
+          107.69,
+          300.91,
+          505.74,
+          343.67
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "2\nBackground",
+        "bbox": [
+          108.0,
+          363.1,
+          188.83,
+          375.06
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.",
+        "bbox": [
+          107.69,
+          389.45,
+          505.24,
+          486.64
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].",
+        "bbox": [
+          108.0,
+          493.12,
+          505.25,
+          535.76
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "End-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].",
+        "bbox": [
+          108.0,
+          542.11,
+          505.65,
+          573.96
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "To the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].",
+        "bbox": [
+          107.69,
+          580.31,
+          505.66,
+          623.08
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "3\nModel Architecture",
+        "bbox": [
+          108.0,
+          642.5,
+          226.09,
+          654.46
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.",
+        "bbox": [
+          108.0,
+          668.81,
+          505.74,
+          722.41
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "2",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "直接使用 OCR 文本进行单列流式排版，按手机屏幕宽度自然换行。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 3,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "extracted_image_count=1"
+    ],
+    "ocr": {
+      "page_text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.\n\n3.1\nEncoder and Decoder Stacks\n\nEncoder:\nThe encoder is composed of a stack of N = 6 identical layers. Each layer has two\nsub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-\nwise fully connected feed-forward network. We employ a residual connection [11] around each of\nthe two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is\nLayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer\nitself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\n\nDecoder:\nThe decoder is also composed of a stack of N = 6 identical layers. In addition to the two\nsub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head\nattention over the output of the encoder stack. Similar to the encoder, we employ residual connections\naround each of the sub-layers, followed by layer normalization. We also modify the self-attention\nsub-layer in the decoder stack to prevent positions from attending to subsequent positions. This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position i can depend only on the known outputs at positions less than i.\n\n3.2\nAttention\n\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as a weighted sum\n\n3",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Figure 1: The Transformer - model architecture.",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Figure 1: The Transformer - model architecture.",
+        "bbox": [
+          210.01,
+          404.75,
+          401.99,
+          414.71
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.",
+        "bbox": [
+          107.69,
+          436.75,
+          505.25,
+          468.58
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "3.1\nEncoder and Decoder Stacks",
+        "bbox": [
+          108.0,
+          482.99,
+          253.01,
+          492.95
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "Encoder:\nThe encoder is composed of a stack of N = 6 identical layers. Each layer has two\nsub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-\nwise fully connected feed-forward network. We employ a residual connection [11] around each of\nthe two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is\nLayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer\nitself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.",
+        "bbox": [
+          107.64,
+          502.83,
+          505.66,
+          579.74
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "Decoder:\nThe decoder is also composed of a stack of N = 6 identical layers. In addition to the two\nsub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head\nattention over the output of the encoder stack. Similar to the encoder, we employ residual connections\naround each of the sub-layers, followed by layer normalization. We also modify the self-attention\nsub-layer in the decoder stack to prevent positions from attending to subsequent positions. This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position i can depend only on the known outputs at positions less than i.",
+        "bbox": [
+          108.0,
+          591.41,
+          504.0,
+          667.05
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "3.2\nAttention",
+        "bbox": [
+          108.0,
+          681.47,
+          170.81,
+          691.43
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "An attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as a weighted sum",
+        "bbox": [
+          107.64,
+          701.54,
+          505.25,
+          722.4
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "3",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [
+      {
+        "id": "figure_1",
+        "source": "extracted_figures/page_3_figure_1.png",
+        "caption": "Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+        "kind": "diagram",
+        "strategy": "redraw_candidate",
+        "redraw_candidate": true,
+        "reason": "疑似流程图、架构图或示意图，后续可交给多模态模型重绘。"
+      }
+    ],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 4,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "extracted_image_count=2",
+      "text_block_count=16"
+    ],
+    "ocr": {
+      "page_text": "Scaled Dot-Product Attention\nMulti-Head Attention\n\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.\n\nof the values, where the weight assigned to each value is computed by a compatibility function of the\nquery with the corresponding key.\n\n3.2.1\nScaled Dot-Product Attention\n\nWe call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of\nqueries and keys of dimension dk, and values of dimension dv. We compute the dot products of the\nquery with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the\nvalues.\n\nIn practice, we compute the attention function on a set of queries simultaneously, packed together\ninto a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:\n\nAttention(Q, K, V ) = softmax(QKT\n\n√dk\n\n)V\n(1)\n\nThe two most commonly used attention functions are additive attention [2], and dot-product (multi-\nplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor\nof\n1\n√dk . Additive attention computes the compatibility function using a feed-forward network with\na single hidden layer. While the two are similar in theoretical complexity, dot-product attention is\nmuch faster and more space-efficient in practice, since it can be implemented using highly optimized\nmatrix multiplication code.\n\nWhile for small values of dk the two mechanisms perform similarly, additive attention outperforms\ndot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it has\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n√dk .\n\n3.2.2\nMulti-Head Attention\n\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q · k = Pdk\n\ni=1 qiki, has mean 0 and variance dk.\n\n4",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Scaled Dot-Product Attention",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Scaled Dot-Product Attention\nMulti-Head Attention",
+        "bbox": [
+          147.78,
+          71.2,
+          450.2,
+          81.16
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.",
+        "bbox": [
+          108.0,
+          274.39,
+          504.0,
+          295.34
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "of the values, where the weight assigned to each value is computed by a compatibility function of the\nquery with the corresponding key.",
+        "bbox": [
+          108.0,
+          317.25,
+          504.0,
+          338.05
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "3.2.1\nScaled Dot-Product Attention",
+        "bbox": [
+          108.0,
+          351.06,
+          263.88,
+          361.02
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of\nqueries and keys of dimension dk, and values of dimension dv. We compute the dot products of the\nquery with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the\nvalues.",
+        "bbox": [
+          107.53,
+          369.7,
+          504.0,
+          412.47
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "In practice, we compute the attention function on a set of queries simultaneously, packed together\ninto a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:",
+        "bbox": [
+          108.0,
+          418.82,
+          504.17,
+          450.67
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "Attention(Q, K, V ) = softmax(QKT",
+        "bbox": [
+          219.97,
+          464.97,
+          377.37,
+          482.95
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "√dk",
+        "bbox": [
+          358.08,
+          472.56,
+          375.8,
+          491.23
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": ")V\n(1)",
+        "bbox": [
+          380.13,
+          472.99,
+          504.67,
+          483.18
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "The two most commonly used attention functions are additive attention [2], and dot-product (multi-\nplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor\nof\n1\n√dk . Additive attention computes the compatibility function using a feed-forward network with\na single hidden layer. While the two are similar in theoretical complexity, dot-product attention is\nmuch faster and more space-efficient in practice, since it can be implemented using highly optimized\nmatrix multiplication code.",
+        "bbox": [
+          107.69,
+          499.5,
+          505.65,
+          566.29
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms\ndot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it has\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n√dk .",
+        "bbox": [
+          107.53,
+          572.48,
+          504.0,
+          620.67
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "3.2.2\nMulti-Head Attention",
+        "bbox": [
+          108.0,
+          630.78,
+          230.59,
+          640.74
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional",
+        "bbox": [
+          107.64,
+          649.27,
+          505.24,
+          692.8
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q · k = Pdk",
+        "bbox": [
+          107.78,
+          700.31,
+          504.0,
+          728.38
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "i=1 qiki, has mean 0 and variance dk.",
+        "bbox": [
+          368.58,
+          712.99,
+          503.88,
+          724.7
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "4",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [
+      {
+        "id": "figure_1",
+        "source": "extracted_figures/page_4_figure_1.png",
+        "caption": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel. of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.",
+        "kind": "illustration",
+        "strategy": "preserve_original",
+        "redraw_candidate": false,
+        "reason": "普通插图默认保留原图。"
+      },
+      {
+        "id": "figure_2",
+        "source": "extracted_figures/page_4_figure_2.png",
+        "caption": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel. of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.",
+        "kind": "illustration",
+        "strategy": "preserve_original",
+        "redraw_candidate": false,
+        "reason": "普通插图默认保留原图。"
+      }
+    ],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 5,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=24"
+    ],
+    "ocr": {
+      "page_text": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\n\nMulti-head attention allows the model to jointly attend to information from different representation\nsubspaces at different positions. With a single attention head, averaging inhibits this.\n\nMultiHead(Q, K, V ) = Concat(head1, ..., headh)W O\n\nwhere headi = Attention(QW Q\n\ni , KW K\n\ni , V W V\n\ni )\n\nWhere the projections are parameter matrices W Q\n\ni\n∈Rdmodel×dk, W K\n\ni\n∈Rdmodel×dk, W V\n\ni\n∈Rdmodel×dv\nand W O ∈Rhdv×dmodel.\n\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use\ndk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost\nis similar to that of single-head attention with full dimensionality.\n\n3.2.3\nApplications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand the memory keys and values come from the output of the encoder. This allows every\nposition in the decoder to attend over all positions in the input sequence. This mimics the\ntypical encoder-decoder attention mechanisms in sequence-to-sequence models such as\n[38, 2, 9].\n\n• The encoder contains self-attention layers. In a self-attention layer all of the keys, values\nand queries come from the same place, in this case, the output of the previous layer in the\nencoder. Each position in the encoder can attend to all positions in the previous layer of the\nencoder.\n\n• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ninformation flow in the decoder to preserve the auto-regressive property. We implement this\ninside of scaled dot-product attention by masking out (setting to −∞) all values in the input\nof the softmax which correspond to illegal connections. See Figure 2.\n\n3.3\nPosition-wise Feed-Forward Networks\n\nIn addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully\nconnected feed-forward network, which is applied to each position separately and identically. This\nconsists of two linear transformations with a ReLU activation in between.\n\nFFN(x) = max(0, xW1 + b1)W2 + b2\n(2)\n\nWhile the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as two convolutions with kernel size 1.\nThe dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality\ndff = 2048.\n\n3.4\nEmbeddings and Softmax\n\nSimilarly to other sequence transduction models, we use learned embeddings to convert the input\ntokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor-\nmation and softmax function to convert the decoder output to predicted next-token probabilities. In\nour model, we share the same weight matrix between the two embedding layers and the pre-softmax\nlinear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.\n\n5",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "output values. These are concatenated and once again projected, resulting in the final values, as",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.",
+        "bbox": [
+          108.0,
+          74.33,
+          504.0,
+          95.28
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Multi-head attention allows the model to jointly attend to information from different representation\nsubspaces at different positions. With a single attention head, averaging inhibits this.",
+        "bbox": [
+          108.0,
+          101.69,
+          504.0,
+          122.58
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O",
+        "bbox": [
+          186.94,
+          145.82,
+          410.92,
+          158.4
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "where headi = Attention(QW Q",
+        "bbox": [
+          224.5,
+          161.96,
+          358.45,
+          175.86
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "i , KW K",
+        "bbox": [
+          350.79,
+          162.63,
+          390.03,
+          177.15
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "i , V W V",
+        "bbox": [
+          381.96,
+          162.63,
+          418.97,
+          176.83
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "i )",
+        "bbox": [
+          412.88,
+          164.41,
+          425.06,
+          176.83
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "Where the projections are parameter matrices W Q",
+        "bbox": [
+          107.53,
+          203.07,
+          302.96,
+          215.69
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "i\n∈Rdmodel×dk, W K",
+        "bbox": [
+          295.3,
+          203.35,
+          377.32,
+          217.61
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "i\n∈Rdmodel×dk, W V",
+        "bbox": [
+          369.24,
+          203.35,
+          450.17,
+          217.42
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "i\n∈Rdmodel×dv\nand W O ∈Rhdv×dmodel.",
+        "bbox": [
+          108.0,
+          203.35,
+          502.82,
+          227.95
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use\ndk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost\nis similar to that of single-head attention with full dimensionality.",
+        "bbox": [
+          108.0,
+          234.14,
+          504.0,
+          266.15
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "3.2.3\nApplications of Attention in our Model",
+        "bbox": [
+          108.0,
+          280.27,
+          302.86,
+          290.24
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "The Transformer uses multi-head attention in three different ways:",
+        "bbox": [
+          107.69,
+          299.42,
+          372.61,
+          309.38
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand the memory keys and values come from the output of the encoder. This allows every\nposition in the decoder to attend over all positions in the input sequence. This mimics the\ntypical encoder-decoder attention mechanisms in sequence-to-sequence models such as\n[38, 2, 9].",
+        "bbox": [
+          135.4,
+          320.19,
+          505.24,
+          373.86
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "• The encoder contains self-attention layers. In a self-attention layer all of the keys, values\nand queries come from the same place, in this case, the output of the previous layer in the\nencoder. Each position in the encoder can attend to all positions in the previous layer of the\nencoder.",
+        "bbox": [
+          135.4,
+          379.66,
+          504.0,
+          422.42
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ninformation flow in the decoder to preserve the auto-regressive property. We implement this\ninside of scaled dot-product attention by masking out (setting to −∞) all values in the input\nof the softmax which correspond to illegal connections. See Figure 2.",
+        "bbox": [
+          135.4,
+          428.3,
+          504.0,
+          481.9
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "3.3\nPosition-wise Feed-Forward Networks",
+        "bbox": [
+          108.0,
+          497.36,
+          292.87,
+          507.32
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully\nconnected feed-forward network, which is applied to each position separately and identically. This\nconsists of two linear transformations with a ReLU activation in between.",
+        "bbox": [
+          108.0,
+          517.78,
+          504.34,
+          549.63
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "FFN(x) = max(0, xW1 + b1)W2 + b2\n(2)",
+        "bbox": [
+          226.9,
+          568.15,
+          504.67,
+          579.6
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": "While the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as two convolutions with kernel size 1.\nThe dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality\ndff = 2048.",
+        "bbox": [
+          107.53,
+          590.24,
+          505.75,
+          634.12
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "3.4\nEmbeddings and Softmax",
+        "bbox": [
+          108.0,
+          648.32,
+          240.02,
+          658.28
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "Similarly to other sequence transduction models, we use learned embeddings to convert the input\ntokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor-\nmation and softmax function to convert the decoder output to predicted next-token probabilities. In\nour model, we share the same weight matrix between the two embedding layers and the pre-softmax\nlinear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.",
+        "bbox": [
+          108.0,
+          668.73,
+          505.74,
+          723.18
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "5",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 6,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=16"
+    ],
+    "ocr": {
+      "page_text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.\n\nLayer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 · d)\nO(1)\nO(1)\nRecurrent\nO(n · d2)\nO(n)\nO(n)\nConvolutional\nO(k · n · d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r · n · d)\nO(1)\nO(n/r)\n\n3.5\nPositional Encoding\n\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\n\nIn this work, we use sine and cosine functions of different frequencies:\n\nPE(pos,2i) = sin(pos/100002i/dmodel)\n\nPE(pos,2i+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\n\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n\n4\nWhy Self-Attention\n\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi ∈Rd, such as a hidden\n\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\n\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\n\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\n\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n\n6",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.",
+        "bbox": [
+          107.69,
+          71.28,
+          504.0,
+          102.98
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Layer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 · d)\nO(1)\nO(1)\nRecurrent\nO(n · d2)\nO(n)\nO(n)\nConvolutional\nO(k · n · d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r · n · d)\nO(1)\nO(n/r)",
+        "bbox": [
+          124.55,
+          116.64,
+          487.45,
+          183.82
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "3.5\nPositional Encoding",
+        "bbox": [
+          108.0,
+          213.79,
+          215.2,
+          223.75
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "Since our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].",
+        "bbox": [
+          108.0,
+          233.93,
+          505.25,
+          298.36
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "In this work, we use sine and cosine functions of different frequencies:",
+        "bbox": [
+          108.0,
+          304.79,
+          389.86,
+          314.75
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "PE(pos,2i) = sin(pos/100002i/dmodel)",
+        "bbox": [
+          235.51,
+          336.17,
+          386.31,
+          349.71
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "PE(pos,2i+1) = cos(pos/100002i/dmodel)",
+        "bbox": [
+          225.69,
+          353.04,
+          386.31,
+          366.58
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "where pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.",
+        "bbox": [
+          107.64,
+          377.29,
+          504.34,
+          431.73
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "We also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.",
+        "bbox": [
+          107.53,
+          437.54,
+          504.0,
+          480.24
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "4\nWhy Self-Attention",
+        "bbox": [
+          108.0,
+          496.89,
+          225.04,
+          508.84
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "In this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi ∈Rd, such as a hidden",
+        "bbox": [
+          106.83,
+          521.39,
+          505.65,
+          554.38
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "layer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.",
+        "bbox": [
+          108.0,
+          554.2,
+          504.0,
+          575.06
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "One is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.",
+        "bbox": [
+          108.0,
+          581.48,
+          504.0,
+          602.36
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "The third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.",
+        "bbox": [
+          107.69,
+          608.74,
+          504.0,
+          684.2
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence",
+        "bbox": [
+          107.64,
+          690.7,
+          504.35,
+          722.43
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "6",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 7,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=17"
+    ],
+    "ocr": {
+      "page_text": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\n\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\n\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n\n5\nTraining\n\nThis section describes the training regime for our models.\n\n5.1\nTraining Data and Batching\n\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.\n\n5.2\nHardware and Schedule\n\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).\n\n5.3\nOptimizer\n\nWe used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning\nrate over the course of training, according to the formula:\n\nlrate = d−0.5\n\nmodel · min(step_num−0.5, step_num · warmup_steps−1.5)\n(3)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.\n\n5.4\nRegularization\n\nWe employ three types of regularization during training:\n\n7",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "length n is smaller than the representation dimensionality d, which is most often the case with",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.",
+        "bbox": [
+          107.75,
+          74.18,
+          504.0,
+          138.92
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "A single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.",
+        "bbox": [
+          107.64,
+          145.11,
+          505.25,
+          231.67
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "As side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.",
+        "bbox": [
+          107.64,
+          238.17,
+          504.0,
+          280.78
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "5\nTraining",
+        "bbox": [
+          108.0,
+          299.91,
+          170.23,
+          311.87
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "This section describes the training regime for our models.",
+        "bbox": [
+          107.69,
+          326.04,
+          337.48,
+          336.0
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "5.1\nTraining Data and Batching",
+        "bbox": [
+          108.0,
+          352.73,
+          249.53,
+          362.69
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.",
+        "bbox": [
+          107.53,
+          373.65,
+          505.65,
+          449.14
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "5.2\nHardware and Schedule",
+        "bbox": [
+          108.0,
+          465.86,
+          233.04,
+          475.83
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).",
+        "bbox": [
+          107.53,
+          486.78,
+          504.0,
+          540.46
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "5.3\nOptimizer",
+        "bbox": [
+          108.0,
+          557.18,
+          174.13,
+          567.15
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning\nrate over the course of training, according to the formula:",
+        "bbox": [
+          107.53,
+          576.58,
+          504.0,
+          599.05
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "lrate = d−0.5",
+        "bbox": [
+          162.89,
+          617.23,
+          219.34,
+          629.21
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "model · min(step_num−0.5, step_num · warmup_steps−1.5)\n(3)",
+        "bbox": [
+          202.8,
+          617.38,
+          504.67,
+          631.97
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "This corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.",
+        "bbox": [
+          107.69,
+          642.71,
+          505.24,
+          674.73
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "5.4\nRegularization",
+        "bbox": [
+          108.0,
+          691.45,
+          193.51,
+          701.41
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "We employ three types of regularization during training:",
+        "bbox": [
+          107.53,
+          712.44,
+          331.99,
+          722.41
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "7",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 8,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=24"
+    ],
+    "ocr": {
+      "page_text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\n\nModel\n\nBLEU\nTraining Cost (FLOPs)\n\nEN-DE\nEN-FR\nEN-DE\nEN-FR\nByteNet [18]\n23.75\nDeep-Att + PosUnk [39]\n39.2\n1.0 · 1020\n\nGNMT + RL [38]\n24.6\n39.92\n2.3 · 1019\n1.4 · 1020\n\nConvS2S [9]\n25.16\n40.46\n9.6 · 1018\n1.5 · 1020\n\nMoE [32]\n26.03\n40.56\n2.0 · 1019\n1.2 · 1020\n\nDeep-Att + PosUnk Ensemble [39]\n40.4\n8.0 · 1020\n\nGNMT + RL Ensemble [38]\n26.30\n41.16\n1.8 · 1020\n1.1 · 1021\n\nConvS2S Ensemble [9]\n26.36\n41.29\n7.7 · 1019\n1.2 · 1021\n\nTransformer (base model)\n27.3\n38.1\n3.3 · 1018\n\nTransformer (big)\n28.4\n41.8\n2.3 · 1019\n\nResidual Dropout\nWe apply dropout [33] to the output of each sub-layer, before it is added to the\nsub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPdrop = 0.1.\n\nLabel Smoothing\nDuring training, we employed label smoothing of value ϵls = 0.1 [36]. This\nhurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.\n\n6\nResults\n\n6.1\nMachine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which\nwere written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We\nused beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].\n\nTable 2 summarizes our results and compares our translation quality and training costs to other model\narchitectures from the literature. We estimate the number of floating point operations used to train a\nmodel by multiplying the training time, the number of GPUs used, and an estimate of the sustained\nsingle-precision floating-point capacity of each GPU 5.\n\n6.2\nModel Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model\nin different ways, measuring the change in performance on English-to-German translation on the\n\n5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.\n\n8",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+        "bbox": [
+          107.69,
+          71.2,
+          504.0,
+          92.07
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Model",
+        "bbox": [
+          136.67,
+          106.2,
+          162.68,
+          116.17
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "BLEU\nTraining Cost (FLOPs)",
+        "bbox": [
+          311.02,
+          97.91,
+          475.32,
+          107.88
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "EN-DE\nEN-FR\nEN-DE\nEN-FR\nByteNet [18]\n23.75\nDeep-Att + PosUnk [39]\n39.2\n1.0 · 1020",
+        "bbox": [
+          136.67,
+          113.83,
+          473.1,
+          146.48
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "GNMT + RL [38]\n24.6\n39.92\n2.3 · 1019\n1.4 · 1020",
+        "bbox": [
+          136.67,
+          146.39,
+          473.1,
+          157.86
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "ConvS2S [9]\n25.16\n40.46\n9.6 · 1018\n1.5 · 1020",
+        "bbox": [
+          136.67,
+          157.77,
+          473.1,
+          169.25
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "MoE [32]\n26.03\n40.56\n2.0 · 1019\n1.2 · 1020",
+        "bbox": [
+          136.67,
+          169.16,
+          473.1,
+          180.63
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "Deep-Att + PosUnk Ensemble [39]\n40.4\n8.0 · 1020",
+        "bbox": [
+          136.67,
+          181.79,
+          473.1,
+          193.27
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "GNMT + RL Ensemble [38]\n26.30\n41.16\n1.8 · 1020\n1.1 · 1021",
+        "bbox": [
+          136.67,
+          193.18,
+          473.1,
+          204.65
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "ConvS2S Ensemble [9]\n26.36\n41.29\n7.7 · 1019\n1.2 · 1021",
+        "bbox": [
+          136.67,
+          204.56,
+          473.1,
+          216.03
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "Transformer (base model)\n27.3\n38.1\n3.3 · 1018",
+        "bbox": [
+          136.67,
+          217.69,
+          450.73,
+          229.17
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "Transformer (big)\n28.4\n41.8\n2.3 · 1019",
+        "bbox": [
+          136.67,
+          229.08,
+          447.96,
+          240.55
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "Residual Dropout\nWe apply dropout [33] to the output of each sub-layer, before it is added to the\nsub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPdrop = 0.1.",
+        "bbox": [
+          108.0,
+          273.23,
+          504.0,
+          317.25
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "Label Smoothing\nDuring training, we employed label smoothing of value ϵls = 0.1 [36]. This\nhurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.",
+        "bbox": [
+          108.0,
+          331.14,
+          504.0,
+          352.24
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "6\nResults",
+        "bbox": [
+          108.0,
+          371.29,
+          163.13,
+          383.24
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "6.1\nMachine Translation",
+        "bbox": [
+          108.0,
+          397.27,
+          219.07,
+          407.23
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.",
+        "bbox": [
+          108.0,
+          418.3,
+          504.67,
+          482.73
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.3.",
+        "bbox": [
+          108.0,
+          488.93,
+          505.25,
+          533.11
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "For the base models, we used a single model obtained by averaging the last 5 checkpoints, which\nwere written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We\nused beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].",
+        "bbox": [
+          107.64,
+          538.2,
+          504.0,
+          591.87
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "Table 2 summarizes our results and compares our translation quality and training costs to other model\narchitectures from the literature. We estimate the number of floating point operations used to train a\nmodel by multiplying the training time, the number of GPUs used, and an estimate of the sustained\nsingle-precision floating-point capacity of each GPU 5.",
+        "bbox": [
+          107.69,
+          598.38,
+          504.0,
+          640.99
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": "6.2\nModel Variations",
+        "bbox": [
+          108.0,
+          657.63,
+          203.94,
+          667.59
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "To evaluate the importance of different components of the Transformer, we varied our base model\nin different ways, measuring the change in performance on English-to-German translation on the",
+        "bbox": [
+          107.69,
+          678.51,
+          504.0,
+          699.48
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.",
+        "bbox": [
+          120.65,
+          711.66,
+          453.56,
+          722.17
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "8",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 9,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=18"
+    ],
+    "ocr": {
+      "page_text": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Listed\nperplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to\nper-word perplexities.\n\nN\ndmodel\ndff\nh\ndk\ndv\nPdrop\nϵls\ntrain\nPPL\nBLEU\nparams\nsteps\n(dev)\n(dev)\n×106\n\nbase\n6\n512\n2048\n8\n64\n64\n0.1\n0.1\n100K\n4.92\n25.8\n65\n\n(A)\n\n1\n512\n512\n5.29\n24.9\n4\n128\n128\n5.00\n25.5\n16\n32\n32\n4.91\n25.8\n32\n16\n16\n5.01\n25.4\n\n(B)\n16\n5.16\n25.1\n58\n32\n5.01\n25.4\n60\n\n(C)\n\n2\n6.11\n23.7\n36\n4\n5.19\n25.3\n50\n8\n4.88\n25.5\n80\n256\n32\n32\n5.75\n24.5\n28\n1024\n128\n128\n4.66\n26.0\n168\n1024\n5.12\n25.4\n53\n4096\n4.75\n26.2\n90\n\n(D)\n\n0.0\n5.77\n24.6\n0.2\n4.95\n25.5\n0.0\n4.67\n25.3\n0.2\n5.47\n25.7\n(E)\npositional embedding instead of sinusoids\n4.92\n25.7\nbig\n6\n1024\n4096\n16\n0.3\n300K\n4.33\n26.4\n213\n\ndevelopment set, newstest2013. We used beam search as described in the previous section, but no\ncheckpoint averaging. We present these results in Table 3.\n\nIn Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,\nkeeping the amount of computation constant, as described in Section 3.2.2. While single-head\nattention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.\n\nIn Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This\nsuggests that determining compatibility is not easy and that a more sophisticated compatibility\nfunction than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected,\nbigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical\nresults to the base model.\n\n6.3\nEnglish Constituency Parsing\n\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\n\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\n\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we\n\n9",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Listed\nperplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to\nper-word perplexities.",
+        "bbox": [
+          107.69,
+          71.26,
+          504.0,
+          113.89
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "N\ndmodel\ndff\nh\ndk\ndv\nPdrop\nϵls\ntrain\nPPL\nBLEU\nparams\nsteps\n(dev)\n(dev)\n×106",
+        "bbox": [
+          146.13,
+          131.48,
+          502.76,
+          152.83
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "base\n6\n512\n2048\n8\n64\n64\n0.1\n0.1\n100K\n4.92\n25.8\n65",
+        "bbox": [
+          116.47,
+          155.5,
+          493.35,
+          165.47
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "(A)",
+        "bbox": [
+          118.41,
+          184.5,
+          132.23,
+          194.47
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "1\n512\n512\n5.29\n24.9\n4\n128\n128\n5.00\n25.5\n16\n32\n32\n4.91\n25.8\n32\n16\n16\n5.01\n25.4",
+        "bbox": [
+          234.13,
+          168.14,
+          457.74,
+          210.83
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "(B)\n16\n5.16\n25.1\n58\n32\n5.01\n25.4\n60",
+        "bbox": [
+          118.68,
+          213.5,
+          493.35,
+          234.38
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "(C)",
+        "bbox": [
+          118.68,
+          269.78,
+          131.96,
+          279.74
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "2\n6.11\n23.7\n36\n4\n5.19\n25.3\n50\n8\n4.88\n25.5\n80\n256\n32\n32\n5.75\n24.5\n28\n1024\n128\n128\n4.66\n26.0\n168\n1024\n5.12\n25.4\n53\n4096\n4.75\n26.2\n90",
+        "bbox": [
+          148.18,
+          237.05,
+          495.84,
+          312.47
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "(D)",
+        "bbox": [
+          118.41,
+          331.51,
+          132.23,
+          341.47
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "0.0\n5.77\n24.6\n0.2\n4.95\n25.5\n0.0\n4.67\n25.3\n0.2\n5.47\n25.7\n(E)\npositional embedding instead of sinusoids\n4.92\n25.7\nbig\n6\n1024\n4096\n16\n0.3\n300K\n4.33\n26.4\n213",
+        "bbox": [
+          118.95,
+          315.14,
+          495.85,
+          383.11
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "development set, newstest2013. We used beam search as described in the previous section, but no\ncheckpoint averaging. We present these results in Table 3.",
+        "bbox": [
+          108.0,
+          413.68,
+          504.0,
+          434.62
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,\nkeeping the amount of computation constant, as described in Section 3.2.2. While single-head\nattention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.",
+        "bbox": [
+          108.0,
+          441.12,
+          505.24,
+          472.83
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This\nsuggests that determining compatibility is not easy and that a more sophisticated compatibility\nfunction than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected,\nbigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical\nresults to the base model.",
+        "bbox": [
+          108.0,
+          479.02,
+          505.24,
+          543.76
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "6.3\nEnglish Constituency Parsing",
+        "bbox": [
+          108.0,
+          560.49,
+          255.97,
+          570.45
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].",
+        "bbox": [
+          107.69,
+          581.43,
+          504.0,
+          624.18
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.",
+        "bbox": [
+          107.53,
+          630.37,
+          505.24,
+          684.2
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "We performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we",
+        "bbox": [
+          107.53,
+          690.64,
+          504.0,
+          722.43
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "9",
+        "bbox": [
+          303.51,
+          742.33,
+          308.49,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 10,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=21"
+    ],
+    "ocr": {
+      "page_text": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23\nof WSJ)\n\nParser\nTraining\nWSJ 23 F1\nVinyals & Kaiser el al. (2014) [37]\nWSJ only, discriminative\n88.3\nPetrov et al. (2006) [29]\nWSJ only, discriminative\n90.4\nZhu et al. (2013) [40]\nWSJ only, discriminative\n90.4\nDyer et al. (2016) [8]\nWSJ only, discriminative\n91.7\nTransformer (4 layers)\nWSJ only, discriminative\n91.3\nZhu et al. (2013) [40]\nsemi-supervised\n91.3\nHuang & Harper (2009) [14]\nsemi-supervised\n91.3\nMcClosky et al. (2006) [26]\nsemi-supervised\n92.1\nVinyals & Kaiser el al. (2014) [37]\nsemi-supervised\n92.1\nTransformer (4 layers)\nsemi-supervised\n92.7\nLuong et al. (2015) [23]\nmulti-task\n93.0\nDyer et al. (2016) [8]\ngenerative\n93.3\n\nincreased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3\nfor both WSJ only and the semi-supervised setting.\n\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all previously reported models with the exception of the\nRecurrent Neural Network Grammar [8].\n\nIn contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley-\nParser [29] even when training only on the WSJ training set of 40K sentences.\n\n7\nConclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on\nattention, replacing the recurrent layers most commonly used in encoder-decoder architectures with\nmulti-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based\non recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We\nplan to extend the Transformer to problems involving input and output modalities other than text and\nto investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs\nsuch as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/\ntensorflow/tensor2tensor.\n\nAcknowledgements\nWe are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful\ncomments, corrections and inspiration.\n\nReferences\n\n[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint\n\narXiv:1607.06450, 2016.\n\n[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly\n\nlearning to align and translate. CoRR, abs/1409.0473, 2014.\n\n[3] Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le. Massive exploration of neural\n\nmachine translation architectures. CoRR, abs/1703.03906, 2017.\n\n[4] Jianpeng Cheng, Li Dong, and Mirella Lapata. Long short-term memory-networks for machine\n\nreading. arXiv preprint arXiv:1601.06733, 2016.\n\n10",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23\nof WSJ)",
+        "bbox": [
+          107.69,
+          71.28,
+          504.0,
+          92.07
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Parser\nTraining\nWSJ 23 F1\nVinyals & Kaiser el al. (2014) [37]\nWSJ only, discriminative\n88.3\nPetrov et al. (2006) [29]\nWSJ only, discriminative\n90.4\nZhu et al. (2013) [40]\nWSJ only, discriminative\n90.4\nDyer et al. (2016) [8]\nWSJ only, discriminative\n91.7\nTransformer (4 layers)\nWSJ only, discriminative\n91.3\nZhu et al. (2013) [40]\nsemi-supervised\n91.3\nHuang & Harper (2009) [14]\nsemi-supervised\n91.3\nMcClosky et al. (2006) [26]\nsemi-supervised\n92.1\nVinyals & Kaiser el al. (2014) [37]\nsemi-supervised\n92.1\nTransformer (4 layers)\nsemi-supervised\n92.7\nLuong et al. (2015) [23]\nmulti-task\n93.0\nDyer et al. (2016) [8]\ngenerative\n93.3",
+        "bbox": [
+          151.03,
+          94.14,
+          460.97,
+          235.5
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "increased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3\nfor both WSJ only and the semi-supervised setting.",
+        "bbox": [
+          108.0,
+          261.85,
+          504.25,
+          282.95
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "Our results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all previously reported models with the exception of the\nRecurrent Neural Network Grammar [8].",
+        "bbox": [
+          108.0,
+          289.31,
+          505.65,
+          321.16
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley-\nParser [29] even when training only on the WSJ training set of 40K sentences.",
+        "bbox": [
+          108.0,
+          327.53,
+          505.66,
+          348.46
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "7\nConclusion",
+        "bbox": [
+          108.0,
+          364.82,
+          183.07,
+          376.78
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "In this work, we presented the Transformer, the first sequence transduction model based entirely on\nattention, replacing the recurrent layers most commonly used in encoder-decoder architectures with\nmulti-headed self-attention.",
+        "bbox": [
+          108.0,
+          389.1,
+          504.0,
+          420.89
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "For translation tasks, the Transformer can be trained significantly faster than architectures based\non recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperforms even all previously reported ensembles.",
+        "bbox": [
+          108.0,
+          427.24,
+          504.0,
+          470.0
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "We are excited about the future of attention-based models and plan to apply them to other tasks. We\nplan to extend the Transformer to problems involving input and output modalities other than text and\nto investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs\nsuch as images, audio and video. Making generation less sequential is another research goals of ours.",
+        "bbox": [
+          107.53,
+          476.44,
+          505.61,
+          519.1
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "The code we used to train and evaluate our models is available at https://github.com/\ntensorflow/tensor2tensor.",
+        "bbox": [
+          107.69,
+          525.47,
+          505.07,
+          546.66
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "Acknowledgements\nWe are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful\ncomments, corrections and inspiration.",
+        "bbox": [
+          108.0,
+          558.95,
+          504.0,
+          579.99
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "References",
+        "bbox": [
+          108.0,
+          596.35,
+          163.54,
+          608.31
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint",
+        "bbox": [
+          112.98,
+          615.04,
+          504.0,
+          625.12
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "arXiv:1607.06450, 2016.",
+        "bbox": [
+          129.58,
+          625.89,
+          229.75,
+          636.03
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly",
+        "bbox": [
+          112.98,
+          643.95,
+          504.35,
+          653.91
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "learning to align and translate. CoRR, abs/1409.0473, 2014.",
+        "bbox": [
+          129.58,
+          654.68,
+          368.65,
+          664.82
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "[3] Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le. Massive exploration of neural",
+        "bbox": [
+          112.98,
+          672.74,
+          504.0,
+          682.71
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "machine translation architectures. CoRR, abs/1703.03906, 2017.",
+        "bbox": [
+          129.58,
+          683.48,
+          386.9,
+          693.62
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "[4] Jianpeng Cheng, Li Dong, and Mirella Lapata. Long short-term memory-networks for machine",
+        "bbox": [
+          112.98,
+          701.54,
+          504.0,
+          711.5
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "reading. arXiv preprint arXiv:1601.06733, 2016.",
+        "bbox": [
+          129.58,
+          712.27,
+          325.11,
+          722.41
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": "10",
+        "bbox": [
+          301.02,
+          742.33,
+          310.98,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 11,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=39"
+    ],
+    "ocr": {
+      "page_text": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,\n\nand Yoshua Bengio. Learning phrase representations using rnn encoder-decoder for statistical\nmachine translation. CoRR, abs/1406.1078, 2014.\n\n[6] Francois Chollet. Xception: Deep learning with depthwise separable convolutions. arXiv\n\npreprint arXiv:1610.02357, 2016.\n\n[7] Junyoung Chung, Çaglar Gülçehre, Kyunghyun Cho, and Yoshua Bengio. Empirical evaluation\n\nof gated recurrent neural networks on sequence modeling. CoRR, abs/1412.3555, 2014.\n\n[8] Chris Dyer, Adhiguna Kuncoro, Miguel Ballesteros, and Noah A. Smith. Recurrent neural\n\nnetwork grammars. In Proc. of NAACL, 2016.\n\n[9] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N. Dauphin. Convolu-\n\ntional sequence to sequence learning. arXiv preprint arXiv:1705.03122v2, 2017.\n\n[10] Alex Graves.\nGenerating sequences with recurrent neural networks.\narXiv preprint\narXiv:1308.0850, 2013.\n\n[11] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for im-\n\nage recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern\nRecognition, pages 770–778, 2016.\n\n[12] Sepp Hochreiter, Yoshua Bengio, Paolo Frasconi, and Jürgen Schmidhuber. Gradient flow in\n\nrecurrent nets: the difficulty of learning long-term dependencies, 2001.\n\n[13] Sepp Hochreiter and Jürgen Schmidhuber. Long short-term memory. Neural computation,\n\n9(8):1735–1780, 1997.\n\n[14] Zhongqiang Huang and Mary Harper. Self-training PCFG grammars with latent annotations\n\nacross languages. In Proceedings of the 2009 Conference on Empirical Methods in Natural\nLanguage Processing, pages 832–841. ACL, August 2009.\n\n[15] Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring\n\nthe limits of language modeling. arXiv preprint arXiv:1602.02410, 2016.\n\n[16] Łukasz Kaiser and Samy Bengio. Can active memory replace attention? In Advances in Neural\n\nInformation Processing Systems, (NIPS), 2016.\n\n[17] Łukasz Kaiser and Ilya Sutskever. Neural GPUs learn algorithms. In International Conference\n\non Learning Representations (ICLR), 2016.\n\n[18] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, and Ko-\n\nray Kavukcuoglu. Neural machine translation in linear time. arXiv preprint arXiv:1610.10099v2,\n2017.\n\n[19] Yoon Kim, Carl Denton, Luong Hoang, and Alexander M. Rush. Structured attention networks.\n\nIn International Conference on Learning Representations, 2017.\n\n[20] Diederik Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In ICLR, 2015.\n\n[21] Oleksii Kuchaiev and Boris Ginsburg. Factorization tricks for LSTM networks. arXiv preprint\n\narXiv:1703.10722, 2017.\n\n[22] Zhouhan Lin, Minwei Feng, Cicero Nogueira dos Santos, Mo Yu, Bing Xiang, Bowen\n\nZhou, and Yoshua Bengio. A structured self-attentive sentence embedding. arXiv preprint\narXiv:1703.03130, 2017.\n\n[23] Minh-Thang Luong, Quoc V. Le, Ilya Sutskever, Oriol Vinyals, and Lukasz Kaiser. Multi-task\n\nsequence to sequence learning. arXiv preprint arXiv:1511.06114, 2015.\n\n[24] Minh-Thang Luong, Hieu Pham, and Christopher D Manning. Effective approaches to attention-\n\nbased neural machine translation. arXiv preprint arXiv:1508.04025, 2015.\n\n11",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,",
+        "bbox": [
+          112.98,
+          74.33,
+          505.24,
+          84.39
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "and Yoshua Bengio. Learning phrase representations using rnn encoder-decoder for statistical\nmachine translation. CoRR, abs/1406.1078, 2014.",
+        "bbox": [
+          129.58,
+          85.31,
+          504.0,
+          106.19
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "[6] Francois Chollet. Xception: Deep learning with depthwise separable convolutions. arXiv",
+        "bbox": [
+          112.98,
+          115.77,
+          504.0,
+          126.01
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "preprint arXiv:1610.02357, 2016.",
+        "bbox": [
+          129.58,
+          126.76,
+          264.53,
+          136.9
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "[7] Junyoung Chung, Çaglar Gülçehre, Kyunghyun Cho, and Yoshua Bengio. Empirical evaluation",
+        "bbox": [
+          112.98,
+          146.74,
+          504.0,
+          156.7
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "of gated recurrent neural networks on sequence modeling. CoRR, abs/1412.3555, 2014.",
+        "bbox": [
+          129.58,
+          157.47,
+          478.88,
+          167.61
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "[8] Chris Dyer, Adhiguna Kuncoro, Miguel Ballesteros, and Noah A. Smith. Recurrent neural",
+        "bbox": [
+          112.98,
+          177.37,
+          504.0,
+          187.43
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "network grammars. In Proc. of NAACL, 2016.",
+        "bbox": [
+          129.58,
+          188.18,
+          313.3,
+          198.32
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "[9] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N. Dauphin. Convolu-",
+        "bbox": [
+          112.98,
+          208.11,
+          505.65,
+          218.13
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "tional sequence to sequence learning. arXiv preprint arXiv:1705.03122v2, 2017.",
+        "bbox": [
+          129.58,
+          218.89,
+          450.72,
+          229.03
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "[10] Alex Graves.\nGenerating sequences with recurrent neural networks.\narXiv preprint\narXiv:1308.0850, 2013.",
+        "bbox": [
+          108.0,
+          238.61,
+          504.0,
+          259.74
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "[11] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for im-",
+        "bbox": [
+          108.0,
+          269.5,
+          505.65,
+          279.56
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "age recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern\nRecognition, pages 770–778, 2016.",
+        "bbox": [
+          129.27,
+          280.23,
+          504.0,
+          301.36
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "[12] Sepp Hochreiter, Yoshua Bengio, Paolo Frasconi, and Jürgen Schmidhuber. Gradient flow in",
+        "bbox": [
+          108.0,
+          311.14,
+          504.0,
+          321.18
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "recurrent nets: the difficulty of learning long-term dependencies, 2001.",
+        "bbox": [
+          129.58,
+          322.11,
+          412.15,
+          332.07
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "[13] Sepp Hochreiter and Jürgen Schmidhuber. Long short-term memory. Neural computation,",
+        "bbox": [
+          108.0,
+          341.65,
+          505.25,
+          351.89
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "9(8):1735–1780, 1997.",
+        "bbox": [
+          129.58,
+          352.82,
+          221.18,
+          362.78
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "[14] Zhongqiang Huang and Mary Harper. Self-training PCFG grammars with latent annotations",
+        "bbox": [
+          108.0,
+          372.54,
+          504.0,
+          382.6
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "across languages. In Proceedings of the 2009 Conference on Empirical Methods in Natural\nLanguage Processing, pages 832–841. ACL, August 2009.",
+        "bbox": [
+          129.3,
+          383.27,
+          504.0,
+          404.4
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "[15] Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring",
+        "bbox": [
+          108.0,
+          414.19,
+          504.0,
+          424.21
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": "the limits of language modeling. arXiv preprint arXiv:1602.02410, 2016.",
+        "bbox": [
+          129.58,
+          424.97,
+          421.98,
+          435.11
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "[16] Łukasz Kaiser and Samy Bengio. Can active memory replace attention? In Advances in Neural",
+        "bbox": [
+          108.0,
+          444.84,
+          504.0,
+          454.91
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "Information Processing Systems, (NIPS), 2016.",
+        "bbox": [
+          129.41,
+          455.68,
+          317.4,
+          465.82
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "[17] Łukasz Kaiser and Ilya Sutskever. Neural GPUs learn algorithms. In International Conference",
+        "bbox": [
+          108.0,
+          475.51,
+          504.0,
+          485.62
+        ]
+      },
+      {
+        "id": "text_25",
+        "role": "body",
+        "text": "on Learning Representations (ICLR), 2016.",
+        "bbox": [
+          129.58,
+          486.39,
+          303.0,
+          496.53
+        ]
+      },
+      {
+        "id": "text_26",
+        "role": "body",
+        "text": "[18] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, and Ko-",
+        "bbox": [
+          108.0,
+          506.37,
+          505.65,
+          516.33
+        ]
+      },
+      {
+        "id": "text_27",
+        "role": "body",
+        "text": "ray Kavukcuoglu. Neural machine translation in linear time. arXiv preprint arXiv:1610.10099v2,\n2017.",
+        "bbox": [
+          129.58,
+          517.18,
+          505.24,
+          538.15
+        ]
+      },
+      {
+        "id": "text_28",
+        "role": "body",
+        "text": "[19] Yoon Kim, Carl Denton, Luong Hoang, and Alexander M. Rush. Structured attention networks.",
+        "bbox": [
+          108.0,
+          547.98,
+          505.75,
+          557.95
+        ]
+      },
+      {
+        "id": "text_29",
+        "role": "body",
+        "text": "In International Conference on Learning Representations, 2017.",
+        "bbox": [
+          129.58,
+          558.72,
+          386.19,
+          568.86
+        ]
+      },
+      {
+        "id": "text_30",
+        "role": "body",
+        "text": "[20] Diederik Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In ICLR, 2015.",
+        "bbox": [
+          108.0,
+          578.56,
+          505.75,
+          588.66
+        ]
+      },
+      {
+        "id": "text_31",
+        "role": "body",
+        "text": "[21] Oleksii Kuchaiev and Boris Ginsburg. Factorization tricks for LSTM networks. arXiv preprint",
+        "bbox": [
+          108.0,
+          598.35,
+          504.0,
+          608.46
+        ]
+      },
+      {
+        "id": "text_32",
+        "role": "body",
+        "text": "arXiv:1703.10722, 2017.",
+        "bbox": [
+          129.58,
+          609.23,
+          229.75,
+          619.37
+        ]
+      },
+      {
+        "id": "text_33",
+        "role": "body",
+        "text": "[22] Zhouhan Lin, Minwei Feng, Cicero Nogueira dos Santos, Mo Yu, Bing Xiang, Bowen",
+        "bbox": [
+          108.0,
+          629.13,
+          504.0,
+          639.19
+        ]
+      },
+      {
+        "id": "text_34",
+        "role": "body",
+        "text": "Zhou, and Yoshua Bengio. A structured self-attentive sentence embedding. arXiv preprint\narXiv:1703.03130, 2017.",
+        "bbox": [
+          129.58,
+          639.86,
+          504.0,
+          660.99
+        ]
+      },
+      {
+        "id": "text_35",
+        "role": "body",
+        "text": "[23] Minh-Thang Luong, Quoc V. Le, Ilya Sutskever, Oriol Vinyals, and Lukasz Kaiser. Multi-task",
+        "bbox": [
+          108.0,
+          670.83,
+          504.25,
+          680.79
+        ]
+      },
+      {
+        "id": "text_36",
+        "role": "body",
+        "text": "sequence to sequence learning. arXiv preprint arXiv:1511.06114, 2015.",
+        "bbox": [
+          129.58,
+          681.56,
+          416.13,
+          691.7
+        ]
+      },
+      {
+        "id": "text_37",
+        "role": "body",
+        "text": "[24] Minh-Thang Luong, Hieu Pham, and Christopher D Manning. Effective approaches to attention-",
+        "bbox": [
+          108.0,
+          701.54,
+          505.65,
+          711.5
+        ]
+      },
+      {
+        "id": "text_38",
+        "role": "body",
+        "text": "based neural machine translation. arXiv preprint arXiv:1508.04025, 2015.",
+        "bbox": [
+          129.58,
+          712.27,
+          426.1,
+          722.41
+        ]
+      },
+      {
+        "id": "text_39",
+        "role": "body",
+        "text": "11",
+        "bbox": [
+          301.02,
+          742.33,
+          310.98,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 12,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "text_block_count=34"
+    ],
+    "ocr": {
+      "page_text": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\n\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313–330, 1993.\n\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\n\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152–159. ACL, June 2006.\n\n[27] Ankur Parikh, Oscar Täckström, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\n\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\n\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\n\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433–440. ACL, July\n2006.\n\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\n\npreprint arXiv:1608.05859, 2016.\n\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\n\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\n\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\n\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929–1958, 2014.\n\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\n\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates,\n\nInc., 2015.\n\n[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural\n\nnetworks. In Advances in Neural Information Processing Systems, pages 3104–3112, 2014.\n\n[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna.\n\nRethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.\n\n[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In\n\nAdvances in Neural Information Processing Systems, 2015.\n\n[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang\n\nMacherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google’s neural machine\ntranslation system: Bridging the gap between human and machine translation. arXiv preprint\narXiv:1609.08144, 2016.\n\n[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with\n\nfast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.\n\n[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate\n\nshift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume\n1: Long Papers), pages 434–443. ACL, August 2013.\n\n12",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated",
+        "bbox": [
+          108.0,
+          74.41,
+          504.0,
+          84.37
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "corpus of english: The penn treebank. Computational linguistics, 19(2):313–330, 1993.",
+        "bbox": [
+          129.58,
+          85.14,
+          479.12,
+          95.28
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In",
+        "bbox": [
+          108.0,
+          108.79,
+          504.0,
+          118.77
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "Proceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152–159. ACL, June 2006.",
+        "bbox": [
+          129.27,
+          119.56,
+          505.25,
+          140.58
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "[27] Ankur Parikh, Oscar Täckström, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention",
+        "bbox": [
+          108.0,
+          154.1,
+          504.0,
+          164.06
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "model. In Empirical Methods in Natural Language Processing, 2016.",
+        "bbox": [
+          129.58,
+          164.83,
+          407.45,
+          174.97
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive",
+        "bbox": [
+          108.0,
+          188.49,
+          504.0,
+          198.46
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "summarization. arXiv preprint arXiv:1705.04304, 2017.",
+        "bbox": [
+          129.58,
+          199.22,
+          354.45,
+          209.36
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,",
+        "bbox": [
+          108.0,
+          222.81,
+          505.24,
+          232.87
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "and interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433–440. ACL, July\n2006.",
+        "bbox": [
+          129.25,
+          233.54,
+          504.35,
+          265.57
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv",
+        "bbox": [
+          108.0,
+          278.84,
+          504.0,
+          289.08
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "preprint arXiv:1608.05859, 2016.",
+        "bbox": [
+          129.58,
+          289.83,
+          264.53,
+          299.97
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words",
+        "bbox": [
+          108.0,
+          313.49,
+          504.0,
+          323.45
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "with subword units. arXiv preprint arXiv:1508.07909, 2015.",
+        "bbox": [
+          129.22,
+          324.22,
+          371.16,
+          334.36
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,",
+        "bbox": [
+          108.0,
+          347.88,
+          505.25,
+          357.84
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.",
+        "bbox": [
+          129.58,
+          358.71,
+          504.0,
+          379.66
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-",
+        "bbox": [
+          108.0,
+          393.18,
+          505.65,
+          403.14
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "nov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929–1958, 2014.",
+        "bbox": [
+          129.3,
+          403.86,
+          504.0,
+          424.96
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory",
+        "bbox": [
+          108.0,
+          438.41,
+          504.35,
+          448.47
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "networks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates,",
+        "bbox": [
+          128.97,
+          449.32,
+          505.25,
+          470.26
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": "Inc., 2015.",
+        "bbox": [
+          129.58,
+          471.21,
+          172.19,
+          481.17
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural",
+        "bbox": [
+          108.0,
+          494.62,
+          504.0,
+          504.68
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "networks. In Advances in Neural Information Processing Systems, pages 3104–3112, 2014.",
+        "bbox": [
+          129.58,
+          505.42,
+          494.13,
+          515.56
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna.",
+        "bbox": [
+          108.0,
+          529.01,
+          505.74,
+          539.07
+        ]
+      },
+      {
+        "id": "text_25",
+        "role": "body",
+        "text": "Rethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.",
+        "bbox": [
+          129.58,
+          539.82,
+          484.32,
+          549.96
+        ]
+      },
+      {
+        "id": "text_26",
+        "role": "body",
+        "text": "[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In",
+        "bbox": [
+          108.0,
+          563.4,
+          504.0,
+          573.46
+        ]
+      },
+      {
+        "id": "text_27",
+        "role": "body",
+        "text": "Advances in Neural Information Processing Systems, 2015.",
+        "bbox": [
+          128.97,
+          574.21,
+          365.24,
+          584.35
+        ]
+      },
+      {
+        "id": "text_28",
+        "role": "body",
+        "text": "[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang",
+        "bbox": [
+          108.0,
+          597.79,
+          504.0,
+          607.85
+        ]
+      },
+      {
+        "id": "text_29",
+        "role": "body",
+        "text": "Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google’s neural machine\ntranslation system: Bridging the gap between human and machine translation. arXiv preprint\narXiv:1609.08144, 2016.",
+        "bbox": [
+          129.58,
+          608.85,
+          504.0,
+          640.56
+        ]
+      },
+      {
+        "id": "text_30",
+        "role": "body",
+        "text": "[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with",
+        "bbox": [
+          108.0,
+          654.0,
+          504.0,
+          664.06
+        ]
+      },
+      {
+        "id": "text_31",
+        "role": "body",
+        "text": "fast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.",
+        "bbox": [
+          129.58,
+          664.81,
+          476.61,
+          674.95
+        ]
+      },
+      {
+        "id": "text_32",
+        "role": "body",
+        "text": "[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate",
+        "bbox": [
+          108.0,
+          688.39,
+          504.0,
+          698.46
+        ]
+      },
+      {
+        "id": "text_33",
+        "role": "body",
+        "text": "shift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume\n1: Long Papers), pages 434–443. ACL, August 2013.",
+        "bbox": [
+          128.83,
+          699.28,
+          504.0,
+          720.25
+        ]
+      },
+      {
+        "id": "text_34",
+        "role": "body",
+        "text": "12",
+        "bbox": [
+          301.02,
+          742.33,
+          310.98,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 13,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "extracted_image_count=1",
+      "text_block_count=69"
+    ],
+    "ocr": {
+      "page_text": "Attention Visualizations\n\nIt\n\nis\n\nin\n\nthis\n\nspirit\n\nthat\n\na\n\nmajority\n\nof\n\nAmerican\n\ngovernments\n\nhave\n\npassed\n\nnew\n\nlaws\n\nsince\n\n2009\n\nmaking\n\nthe\n\nregistration\n\nor\n\nvoting\n\nprocess\n\nmore\n\ndifficult\n\n.\n\n<EOS>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\nIt\n\nis\n\nin\n\nthis\n\nspirit\n\nthat\n\na\n\nmajority\n\nof\n\nAmerican\n\ngovernments\n\nhave\n\npassed\n\nnew\n\nlaws\n\nsince\n\n2009\n\nmaking\n\nthe\n\nregistration\n\nor\n\nvoting\n\nprocess\n\nmore\n\ndifficult\n\n.\n\n<EOS>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\nFigure 3: An example of the attention mechanism following long-distance dependencies in the\nencoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of\nthe verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for\nthe word ‘making’. Different colors represent different heads. Best viewed in color.\n\n13",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "Attention Visualizations",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "Attention Visualizations",
+        "bbox": [
+          108.0,
+          72.79,
+          230.77,
+          84.74
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "It",
+        "bbox": [
+          119.62,
+          156.16,
+          129.98,
+          160.49
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          131.29,
+          154.87,
+          141.64,
+          160.48
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          142.96,
+          154.43,
+          153.31,
+          160.48
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          154.63,
+          148.38,
+          164.98,
+          160.48
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "spirit",
+        "bbox": [
+          166.29,
+          144.06,
+          176.65,
+          160.48
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": "that",
+        "bbox": [
+          177.96,
+          147.51,
+          188.32,
+          160.48
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "a",
+        "bbox": [
+          189.63,
+          156.16,
+          199.99,
+          160.48
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "majority",
+        "bbox": [
+          201.3,
+          133.26,
+          211.65,
+          160.48
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "of",
+        "bbox": [
+          212.97,
+          154.0,
+          223.32,
+          160.48
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "American",
+        "bbox": [
+          224.64,
+          127.63,
+          234.99,
+          160.48
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "governments",
+        "bbox": [
+          236.3,
+          115.52,
+          246.66,
+          160.48
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "have",
+        "bbox": [
+          247.97,
+          143.62,
+          258.33,
+          160.48
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "passed",
+        "bbox": [
+          259.64,
+          135.41,
+          269.99,
+          160.48
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "new",
+        "bbox": [
+          271.31,
+          146.22,
+          281.66,
+          160.48
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "laws",
+        "bbox": [
+          282.98,
+          144.93,
+          293.33,
+          160.48
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "since",
+        "bbox": [
+          294.65,
+          142.33,
+          305.0,
+          160.48
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "2009",
+        "bbox": [
+          306.31,
+          143.18,
+          316.67,
+          160.48
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "making",
+        "bbox": [
+          317.98,
+          135.41,
+          328.34,
+          160.48
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "the",
+        "bbox": [
+          329.65,
+          149.67,
+          340.0,
+          160.48
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": "registration",
+        "bbox": [
+          341.32,
+          122.01,
+          351.67,
+          160.49
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "or",
+        "bbox": [
+          352.99,
+          153.57,
+          363.34,
+          160.48
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "voting",
+        "bbox": [
+          364.66,
+          139.73,
+          375.01,
+          160.48
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "process",
+        "bbox": [
+          376.32,
+          133.25,
+          386.68,
+          160.48
+        ]
+      },
+      {
+        "id": "text_25",
+        "role": "body",
+        "text": "more",
+        "bbox": [
+          387.99,
+          142.76,
+          398.35,
+          160.48
+        ]
+      },
+      {
+        "id": "text_26",
+        "role": "body",
+        "text": "difficult",
+        "bbox": [
+          399.66,
+          136.42,
+          410.01,
+          160.49
+        ]
+      },
+      {
+        "id": "text_27",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          411.33,
+          158.32,
+          421.68,
+          160.48
+        ]
+      },
+      {
+        "id": "text_28",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          423.0,
+          134.97,
+          433.35,
+          160.48
+        ]
+      },
+      {
+        "id": "text_29",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          434.67,
+          138.42,
+          445.02,
+          160.48
+        ]
+      },
+      {
+        "id": "text_30",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          446.33,
+          138.42,
+          456.69,
+          160.48
+        ]
+      },
+      {
+        "id": "text_31",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          458.0,
+          138.42,
+          468.36,
+          160.49
+        ]
+      },
+      {
+        "id": "text_32",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          469.67,
+          138.42,
+          480.02,
+          160.48
+        ]
+      },
+      {
+        "id": "text_33",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          481.34,
+          138.42,
+          491.69,
+          160.48
+        ]
+      },
+      {
+        "id": "text_34",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          493.01,
+          138.42,
+          503.36,
+          160.48
+        ]
+      },
+      {
+        "id": "text_35",
+        "role": "body",
+        "text": "It",
+        "bbox": [
+          119.62,
+          241.38,
+          129.98,
+          245.71
+        ]
+      },
+      {
+        "id": "text_36",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          131.29,
+          241.39,
+          141.64,
+          247.0
+        ]
+      },
+      {
+        "id": "text_37",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          142.96,
+          241.39,
+          153.31,
+          247.44
+        ]
+      },
+      {
+        "id": "text_38",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          154.63,
+          241.39,
+          164.98,
+          253.49
+        ]
+      },
+      {
+        "id": "text_39",
+        "role": "body",
+        "text": "spirit",
+        "bbox": [
+          166.29,
+          241.39,
+          176.65,
+          257.81
+        ]
+      },
+      {
+        "id": "text_40",
+        "role": "body",
+        "text": "that",
+        "bbox": [
+          177.96,
+          241.38,
+          188.32,
+          254.36
+        ]
+      },
+      {
+        "id": "text_41",
+        "role": "body",
+        "text": "a",
+        "bbox": [
+          189.63,
+          241.39,
+          199.99,
+          245.71
+        ]
+      },
+      {
+        "id": "text_42",
+        "role": "body",
+        "text": "majority",
+        "bbox": [
+          201.3,
+          241.39,
+          211.65,
+          268.62
+        ]
+      },
+      {
+        "id": "text_43",
+        "role": "body",
+        "text": "of",
+        "bbox": [
+          212.97,
+          241.38,
+          223.32,
+          247.87
+        ]
+      },
+      {
+        "id": "text_44",
+        "role": "body",
+        "text": "American",
+        "bbox": [
+          224.64,
+          241.39,
+          234.99,
+          274.24
+        ]
+      },
+      {
+        "id": "text_45",
+        "role": "body",
+        "text": "governments",
+        "bbox": [
+          236.3,
+          241.39,
+          246.66,
+          286.35
+        ]
+      },
+      {
+        "id": "text_46",
+        "role": "body",
+        "text": "have",
+        "bbox": [
+          247.97,
+          241.39,
+          258.33,
+          258.25
+        ]
+      },
+      {
+        "id": "text_47",
+        "role": "body",
+        "text": "passed",
+        "bbox": [
+          259.64,
+          241.39,
+          269.99,
+          266.47
+        ]
+      },
+      {
+        "id": "text_48",
+        "role": "body",
+        "text": "new",
+        "bbox": [
+          271.31,
+          241.39,
+          281.66,
+          255.65
+        ]
+      },
+      {
+        "id": "text_49",
+        "role": "body",
+        "text": "laws",
+        "bbox": [
+          282.98,
+          241.39,
+          293.33,
+          256.95
+        ]
+      },
+      {
+        "id": "text_50",
+        "role": "body",
+        "text": "since",
+        "bbox": [
+          294.65,
+          241.39,
+          305.0,
+          259.54
+        ]
+      },
+      {
+        "id": "text_51",
+        "role": "body",
+        "text": "2009",
+        "bbox": [
+          306.31,
+          241.39,
+          316.67,
+          258.69
+        ]
+      },
+      {
+        "id": "text_52",
+        "role": "body",
+        "text": "making",
+        "bbox": [
+          317.98,
+          241.39,
+          328.34,
+          266.46
+        ]
+      },
+      {
+        "id": "text_53",
+        "role": "body",
+        "text": "the",
+        "bbox": [
+          329.65,
+          241.39,
+          340.0,
+          252.2
+        ]
+      },
+      {
+        "id": "text_54",
+        "role": "body",
+        "text": "registration",
+        "bbox": [
+          341.32,
+          241.39,
+          351.67,
+          279.86
+        ]
+      },
+      {
+        "id": "text_55",
+        "role": "body",
+        "text": "or",
+        "bbox": [
+          352.99,
+          241.39,
+          363.34,
+          248.3
+        ]
+      },
+      {
+        "id": "text_56",
+        "role": "body",
+        "text": "voting",
+        "bbox": [
+          364.66,
+          241.39,
+          375.01,
+          262.14
+        ]
+      },
+      {
+        "id": "text_57",
+        "role": "body",
+        "text": "process",
+        "bbox": [
+          376.32,
+          241.39,
+          386.68,
+          268.62
+        ]
+      },
+      {
+        "id": "text_58",
+        "role": "body",
+        "text": "more",
+        "bbox": [
+          387.99,
+          241.39,
+          398.35,
+          259.11
+        ]
+      },
+      {
+        "id": "text_59",
+        "role": "body",
+        "text": "difficult",
+        "bbox": [
+          399.66,
+          241.39,
+          410.01,
+          265.45
+        ]
+      },
+      {
+        "id": "text_60",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          411.33,
+          241.38,
+          421.68,
+          243.55
+        ]
+      },
+      {
+        "id": "text_61",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          423.0,
+          241.38,
+          433.35,
+          266.9
+        ]
+      },
+      {
+        "id": "text_62",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          434.67,
+          241.39,
+          445.02,
+          263.45
+        ]
+      },
+      {
+        "id": "text_63",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          446.33,
+          241.39,
+          456.69,
+          263.45
+        ]
+      },
+      {
+        "id": "text_64",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          458.0,
+          241.39,
+          468.36,
+          263.45
+        ]
+      },
+      {
+        "id": "text_65",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          469.67,
+          241.39,
+          480.02,
+          263.45
+        ]
+      },
+      {
+        "id": "text_66",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          481.34,
+          241.39,
+          491.69,
+          263.45
+        ]
+      },
+      {
+        "id": "text_67",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          493.01,
+          241.39,
+          503.36,
+          263.45
+        ]
+      },
+      {
+        "id": "text_68",
+        "role": "body",
+        "text": "Figure 3: An example of the attention mechanism following long-distance dependencies in the\nencoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of\nthe verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for\nthe word ‘making’. Different colors represent different heads. Best viewed in color.",
+        "bbox": [
+          108.0,
+          312.31,
+          504.17,
+          355.08
+        ]
+      },
+      {
+        "id": "text_69",
+        "role": "body",
+        "text": "13",
+        "bbox": [
+          301.02,
+          742.33,
+          310.98,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [
+      {
+        "id": "visualization",
+        "source": "extracted_figures/page_13_visualization.png",
+        "caption": "Figure from page 13",
+        "kind": "diagram",
+        "strategy": "redraw_candidate",
+        "redraw_candidate": true,
+        "reason": "疑似流程图、架构图或示意图，后续可交给多模态模型重绘。"
+      }
+    ],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 14,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "extracted_image_count=1",
+      "text_block_count=110"
+    ],
+    "ocr": {
+      "page_text": "The\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nFigure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:\nFull attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5\nand 6. Note that the attentions are very sharp for this word.\n\n14",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "will",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          121.92,
+          199.16,
+          134.32,
+          215.22
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          135.9,
+          198.13,
+          148.3,
+          215.21
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          149.87,
+          202.28,
+          162.28,
+          215.21
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          163.85,
+          191.91,
+          176.25,
+          215.21
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          177.83,
+          204.85,
+          190.23,
+          215.21
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          191.8,
+          186.73,
+          204.21,
+          215.21
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          205.78,
+          212.62,
+          218.18,
+          215.21
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          219.76,
+          202.26,
+          232.16,
+          215.21
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          233.73,
+          205.9,
+          246.13,
+          215.21
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          247.71,
+          170.68,
+          260.11,
+          215.21
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          261.69,
+          187.76,
+          274.09,
+          215.21
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          275.66,
+          204.85,
+          288.06,
+          215.21
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          289.64,
+          200.72,
+          302.04,
+          215.21
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          303.62,
+          212.11,
+          316.02,
+          215.21
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          317.59,
+          200.72,
+          329.99,
+          215.21
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          331.57,
+          208.49,
+          343.97,
+          215.21
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          345.55,
+          195.54,
+          357.95,
+          215.21
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          359.52,
+          203.31,
+          371.92,
+          215.21
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          373.5,
+          201.75,
+          385.9,
+          215.21
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          387.47,
+          183.64,
+          399.88,
+          215.22
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          401.45,
+          212.62,
+          413.85,
+          215.21
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          415.43,
+          207.96,
+          427.83,
+          215.21
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          429.4,
+          202.79,
+          441.81,
+          215.21
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          443.38,
+          185.17,
+          455.78,
+          215.21
+        ]
+      },
+      {
+        "id": "text_25",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          457.36,
+          212.63,
+          469.76,
+          215.22
+        ]
+      },
+      {
+        "id": "text_26",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          471.33,
+          184.65,
+          483.74,
+          215.21
+        ]
+      },
+      {
+        "id": "text_27",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          485.31,
+          188.79,
+          497.71,
+          215.21
+        ]
+      },
+      {
+        "id": "text_28",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          121.92,
+          312.12,
+          134.32,
+          328.17
+        ]
+      },
+      {
+        "id": "text_29",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          135.9,
+          312.12,
+          148.3,
+          329.21
+        ]
+      },
+      {
+        "id": "text_30",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          149.87,
+          312.13,
+          162.28,
+          325.06
+        ]
+      },
+      {
+        "id": "text_31",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          163.85,
+          312.12,
+          176.25,
+          335.43
+        ]
+      },
+      {
+        "id": "text_32",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          177.83,
+          312.12,
+          190.23,
+          322.48
+        ]
+      },
+      {
+        "id": "text_33",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          191.8,
+          312.12,
+          204.21,
+          340.6
+        ]
+      },
+      {
+        "id": "text_34",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          205.78,
+          312.12,
+          218.18,
+          314.71
+        ]
+      },
+      {
+        "id": "text_35",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          219.76,
+          312.12,
+          232.16,
+          325.07
+        ]
+      },
+      {
+        "id": "text_36",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          233.73,
+          312.12,
+          246.13,
+          321.44
+        ]
+      },
+      {
+        "id": "text_37",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          247.71,
+          312.13,
+          260.11,
+          356.67
+        ]
+      },
+      {
+        "id": "text_38",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          261.69,
+          312.13,
+          274.09,
+          339.58
+        ]
+      },
+      {
+        "id": "text_39",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          275.66,
+          312.12,
+          288.06,
+          322.48
+        ]
+      },
+      {
+        "id": "text_40",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          289.64,
+          312.12,
+          302.04,
+          326.62
+        ]
+      },
+      {
+        "id": "text_41",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          303.62,
+          312.12,
+          316.02,
+          315.22
+        ]
+      },
+      {
+        "id": "text_42",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          317.59,
+          312.12,
+          329.99,
+          326.62
+        ]
+      },
+      {
+        "id": "text_43",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          331.57,
+          312.12,
+          343.97,
+          318.85
+        ]
+      },
+      {
+        "id": "text_44",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          345.55,
+          312.12,
+          357.95,
+          331.8
+        ]
+      },
+      {
+        "id": "text_45",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          359.52,
+          312.12,
+          371.92,
+          324.03
+        ]
+      },
+      {
+        "id": "text_46",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          373.5,
+          312.12,
+          385.9,
+          325.59
+        ]
+      },
+      {
+        "id": "text_47",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          387.47,
+          312.12,
+          399.88,
+          343.7
+        ]
+      },
+      {
+        "id": "text_48",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          401.45,
+          312.12,
+          413.85,
+          314.71
+        ]
+      },
+      {
+        "id": "text_49",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          415.43,
+          312.12,
+          427.83,
+          319.37
+        ]
+      },
+      {
+        "id": "text_50",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          429.4,
+          312.12,
+          441.81,
+          324.54
+        ]
+      },
+      {
+        "id": "text_51",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          443.38,
+          312.13,
+          455.78,
+          342.17
+        ]
+      },
+      {
+        "id": "text_52",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          457.36,
+          312.12,
+          469.76,
+          314.71
+        ]
+      },
+      {
+        "id": "text_53",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          471.33,
+          312.12,
+          483.74,
+          342.68
+        ]
+      },
+      {
+        "id": "text_54",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          485.31,
+          312.12,
+          497.71,
+          338.55
+        ]
+      },
+      {
+        "id": "text_55",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          122.08,
+          416.23,
+          134.62,
+          432.47
+        ]
+      },
+      {
+        "id": "text_56",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          136.21,
+          415.19,
+          148.75,
+          432.47
+        ]
+      },
+      {
+        "id": "text_57",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          150.34,
+          419.39,
+          162.89,
+          432.47
+        ]
+      },
+      {
+        "id": "text_58",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          164.48,
+          408.9,
+          177.02,
+          432.47
+        ]
+      },
+      {
+        "id": "text_59",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          178.61,
+          421.99,
+          191.15,
+          432.47
+        ]
+      },
+      {
+        "id": "text_60",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          192.75,
+          403.66,
+          205.29,
+          432.47
+        ]
+      },
+      {
+        "id": "text_61",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          206.88,
+          429.85,
+          219.42,
+          432.47
+        ]
+      },
+      {
+        "id": "text_62",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          221.01,
+          419.37,
+          233.55,
+          432.47
+        ]
+      },
+      {
+        "id": "text_63",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          235.15,
+          423.04,
+          247.69,
+          432.47
+        ]
+      },
+      {
+        "id": "text_64",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          249.28,
+          387.43,
+          261.82,
+          432.47
+        ]
+      },
+      {
+        "id": "text_65",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          263.41,
+          404.71,
+          275.95,
+          432.47
+        ]
+      },
+      {
+        "id": "text_66",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          277.55,
+          421.99,
+          290.09,
+          432.47
+        ]
+      },
+      {
+        "id": "text_67",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          291.68,
+          417.8,
+          304.22,
+          432.47
+        ]
+      },
+      {
+        "id": "text_68",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          305.81,
+          429.33,
+          318.35,
+          432.47
+        ]
+      },
+      {
+        "id": "text_69",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          319.95,
+          417.81,
+          332.49,
+          432.47
+        ]
+      },
+      {
+        "id": "text_70",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          334.08,
+          425.66,
+          346.62,
+          432.47
+        ]
+      },
+      {
+        "id": "text_71",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          348.21,
+          412.57,
+          360.76,
+          432.47
+        ]
+      },
+      {
+        "id": "text_72",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          362.35,
+          420.42,
+          374.89,
+          432.47
+        ]
+      },
+      {
+        "id": "text_73",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          376.48,
+          418.85,
+          389.02,
+          432.47
+        ]
+      },
+      {
+        "id": "text_74",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          390.61,
+          400.54,
+          403.16,
+          432.47
+        ]
+      },
+      {
+        "id": "text_75",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          404.75,
+          429.85,
+          417.29,
+          432.47
+        ]
+      },
+      {
+        "id": "text_76",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          418.88,
+          425.14,
+          431.42,
+          432.47
+        ]
+      },
+      {
+        "id": "text_77",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          433.02,
+          419.91,
+          445.56,
+          432.47
+        ]
+      },
+      {
+        "id": "text_78",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          447.15,
+          402.09,
+          459.69,
+          432.47
+        ]
+      },
+      {
+        "id": "text_79",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          461.28,
+          429.85,
+          473.82,
+          432.47
+        ]
+      },
+      {
+        "id": "text_80",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          475.42,
+          401.56,
+          487.96,
+          432.47
+        ]
+      },
+      {
+        "id": "text_81",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          489.55,
+          405.74,
+          502.09,
+          432.47
+        ]
+      },
+      {
+        "id": "text_82",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          122.08,
+          530.46,
+          134.62,
+          546.69
+        ]
+      },
+      {
+        "id": "text_83",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          136.21,
+          530.46,
+          148.75,
+          547.74
+        ]
+      },
+      {
+        "id": "text_84",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          150.34,
+          530.47,
+          162.89,
+          543.54
+        ]
+      },
+      {
+        "id": "text_85",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          164.48,
+          530.46,
+          177.02,
+          554.03
+        ]
+      },
+      {
+        "id": "text_86",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          178.61,
+          530.46,
+          191.15,
+          540.94
+        ]
+      },
+      {
+        "id": "text_87",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          192.75,
+          530.46,
+          205.29,
+          559.26
+        ]
+      },
+      {
+        "id": "text_88",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          206.88,
+          530.46,
+          219.42,
+          533.08
+        ]
+      },
+      {
+        "id": "text_89",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          221.01,
+          530.46,
+          233.55,
+          543.56
+        ]
+      },
+      {
+        "id": "text_90",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          235.15,
+          530.46,
+          247.69,
+          539.88
+        ]
+      },
+      {
+        "id": "text_91",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          249.28,
+          530.47,
+          261.82,
+          575.51
+        ]
+      },
+      {
+        "id": "text_92",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          263.41,
+          530.47,
+          275.95,
+          558.22
+        ]
+      },
+      {
+        "id": "text_93",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          277.55,
+          530.46,
+          290.09,
+          540.94
+        ]
+      },
+      {
+        "id": "text_94",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          291.68,
+          530.46,
+          304.22,
+          545.12
+        ]
+      },
+      {
+        "id": "text_95",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          305.81,
+          530.46,
+          318.36,
+          533.6
+        ]
+      },
+      {
+        "id": "text_96",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          319.95,
+          530.46,
+          332.49,
+          545.12
+        ]
+      },
+      {
+        "id": "text_97",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          334.08,
+          530.46,
+          346.62,
+          537.26
+        ]
+      },
+      {
+        "id": "text_98",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          348.21,
+          530.46,
+          360.76,
+          550.36
+        ]
+      },
+      {
+        "id": "text_99",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          362.35,
+          530.46,
+          374.89,
+          542.51
+        ]
+      },
+      {
+        "id": "text_100",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          376.48,
+          530.46,
+          389.02,
+          544.08
+        ]
+      },
+      {
+        "id": "text_101",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          390.61,
+          530.46,
+          403.16,
+          562.4
+        ]
+      },
+      {
+        "id": "text_102",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          404.75,
+          530.46,
+          417.29,
+          533.08
+        ]
+      },
+      {
+        "id": "text_103",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          418.88,
+          530.46,
+          431.42,
+          537.79
+        ]
+      },
+      {
+        "id": "text_104",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          433.02,
+          530.46,
+          445.56,
+          543.02
+        ]
+      },
+      {
+        "id": "text_105",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          447.15,
+          530.47,
+          459.69,
+          560.85
+        ]
+      },
+      {
+        "id": "text_106",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          461.28,
+          530.46,
+          473.82,
+          533.08
+        ]
+      },
+      {
+        "id": "text_107",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          475.42,
+          530.46,
+          487.96,
+          561.36
+        ]
+      },
+      {
+        "id": "text_108",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          489.55,
+          530.46,
+          502.09,
+          557.19
+        ]
+      },
+      {
+        "id": "text_109",
+        "role": "body",
+        "text": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:\nFull attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5\nand 6. Note that the attentions are very sharp for this word.",
+        "bbox": [
+          108.0,
+          614.28,
+          505.39,
+          646.06
+        ]
+      },
+      {
+        "id": "text_110",
+        "role": "body",
+        "text": "14",
+        "bbox": [
+          301.02,
+          742.33,
+          310.98,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [
+      {
+        "id": "visualization",
+        "source": "extracted_figures/page_14_visualization.png",
+        "caption": "Figure from page 14",
+        "kind": "illustration",
+        "strategy": "preserve_original",
+        "redraw_candidate": false,
+        "reason": "普通插图默认保留原图。"
+      }
+    ],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  },
+  {
+    "page_number": 15,
+    "page_type": "complex_layout",
+    "classification_reasons": [
+      "extracted_image_count=1",
+      "text_block_count=110"
+    ],
+    "ocr": {
+      "page_text": "The\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nFigure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the\nsentence. We give two such examples above, from two different heads from the encoder self-attention\nat layer 5 of 6. The heads clearly learned to perform different tasks.\n\n15",
+      "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+    },
+    "title": "will",
+    "body_blocks": [
+      {
+        "id": "text_1",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          120.93,
+          213.67,
+          133.37,
+          229.77
+        ]
+      },
+      {
+        "id": "text_2",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          134.94,
+          212.63,
+          147.38,
+          229.77
+        ]
+      },
+      {
+        "id": "text_3",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          148.96,
+          216.8,
+          161.39,
+          229.77
+        ]
+      },
+      {
+        "id": "text_4",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          162.97,
+          206.4,
+          175.41,
+          229.77
+        ]
+      },
+      {
+        "id": "text_5",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          176.99,
+          219.38,
+          189.42,
+          229.77
+        ]
+      },
+      {
+        "id": "text_6",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          191.0,
+          201.21,
+          203.43,
+          229.77
+        ]
+      },
+      {
+        "id": "text_7",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          205.01,
+          227.17,
+          217.45,
+          229.77
+        ]
+      },
+      {
+        "id": "text_8",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          219.03,
+          216.78,
+          231.46,
+          229.77
+        ]
+      },
+      {
+        "id": "text_9",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          233.04,
+          220.42,
+          245.47,
+          229.77
+        ]
+      },
+      {
+        "id": "text_10",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          247.05,
+          185.11,
+          259.49,
+          229.77
+        ]
+      },
+      {
+        "id": "text_11",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          261.07,
+          202.24,
+          273.5,
+          229.77
+        ]
+      },
+      {
+        "id": "text_12",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          275.08,
+          219.38,
+          287.51,
+          229.77
+        ]
+      },
+      {
+        "id": "text_13",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          289.09,
+          215.23,
+          301.53,
+          229.77
+        ]
+      },
+      {
+        "id": "text_14",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          303.11,
+          226.66,
+          315.54,
+          229.77
+        ]
+      },
+      {
+        "id": "text_15",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          317.12,
+          215.23,
+          329.55,
+          229.77
+        ]
+      },
+      {
+        "id": "text_16",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          331.13,
+          223.02,
+          343.57,
+          229.77
+        ]
+      },
+      {
+        "id": "text_17",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          345.15,
+          210.04,
+          357.58,
+          229.77
+        ]
+      },
+      {
+        "id": "text_18",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          359.16,
+          217.83,
+          371.59,
+          229.77
+        ]
+      },
+      {
+        "id": "text_19",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          373.17,
+          216.27,
+          385.61,
+          229.77
+        ]
+      },
+      {
+        "id": "text_20",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          387.19,
+          198.11,
+          399.62,
+          229.77
+        ]
+      },
+      {
+        "id": "text_21",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          401.2,
+          227.17,
+          413.63,
+          229.77
+        ]
+      },
+      {
+        "id": "text_22",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          415.21,
+          222.5,
+          427.65,
+          229.77
+        ]
+      },
+      {
+        "id": "text_23",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          429.23,
+          217.31,
+          441.66,
+          229.77
+        ]
+      },
+      {
+        "id": "text_24",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          443.24,
+          199.65,
+          455.68,
+          229.77
+        ]
+      },
+      {
+        "id": "text_25",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          457.25,
+          227.17,
+          469.69,
+          229.77
+        ]
+      },
+      {
+        "id": "text_26",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          471.27,
+          199.12,
+          483.7,
+          229.77
+        ]
+      },
+      {
+        "id": "text_27",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          485.28,
+          203.27,
+          497.72,
+          229.77
+        ]
+      },
+      {
+        "id": "text_28",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          120.93,
+          326.93,
+          133.37,
+          343.02
+        ]
+      },
+      {
+        "id": "text_29",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          134.94,
+          326.93,
+          147.38,
+          344.06
+        ]
+      },
+      {
+        "id": "text_30",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          148.96,
+          326.93,
+          161.39,
+          339.9
+        ]
+      },
+      {
+        "id": "text_31",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          162.97,
+          326.93,
+          175.41,
+          350.3
+        ]
+      },
+      {
+        "id": "text_32",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          176.99,
+          326.93,
+          189.42,
+          337.32
+        ]
+      },
+      {
+        "id": "text_33",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          191.0,
+          326.93,
+          203.43,
+          355.49
+        ]
+      },
+      {
+        "id": "text_34",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          205.01,
+          326.92,
+          217.45,
+          329.52
+        ]
+      },
+      {
+        "id": "text_35",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          219.03,
+          326.93,
+          231.46,
+          339.91
+        ]
+      },
+      {
+        "id": "text_36",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          233.04,
+          326.93,
+          245.47,
+          336.27
+        ]
+      },
+      {
+        "id": "text_37",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          247.05,
+          326.94,
+          259.49,
+          371.59
+        ]
+      },
+      {
+        "id": "text_38",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          261.07,
+          326.93,
+          273.5,
+          354.46
+        ]
+      },
+      {
+        "id": "text_39",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          275.08,
+          326.93,
+          287.51,
+          337.32
+        ]
+      },
+      {
+        "id": "text_40",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          289.09,
+          326.93,
+          301.53,
+          341.47
+        ]
+      },
+      {
+        "id": "text_41",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          303.11,
+          326.93,
+          315.54,
+          330.04
+        ]
+      },
+      {
+        "id": "text_42",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          317.12,
+          326.93,
+          329.55,
+          341.46
+        ]
+      },
+      {
+        "id": "text_43",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          331.13,
+          326.93,
+          343.57,
+          333.67
+        ]
+      },
+      {
+        "id": "text_44",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          345.15,
+          326.93,
+          357.58,
+          346.66
+        ]
+      },
+      {
+        "id": "text_45",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          359.16,
+          326.93,
+          371.59,
+          338.87
+        ]
+      },
+      {
+        "id": "text_46",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          373.17,
+          326.93,
+          385.61,
+          340.43
+        ]
+      },
+      {
+        "id": "text_47",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          387.19,
+          326.93,
+          399.62,
+          358.59
+        ]
+      },
+      {
+        "id": "text_48",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          401.2,
+          326.92,
+          413.64,
+          329.52
+        ]
+      },
+      {
+        "id": "text_49",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          415.21,
+          326.93,
+          427.65,
+          334.2
+        ]
+      },
+      {
+        "id": "text_50",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          429.23,
+          326.93,
+          441.66,
+          339.38
+        ]
+      },
+      {
+        "id": "text_51",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          443.24,
+          326.94,
+          455.68,
+          357.06
+        ]
+      },
+      {
+        "id": "text_52",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          457.25,
+          326.92,
+          469.69,
+          329.52
+        ]
+      },
+      {
+        "id": "text_53",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          471.27,
+          326.92,
+          483.7,
+          357.57
+        ]
+      },
+      {
+        "id": "text_54",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          485.28,
+          326.93,
+          497.72,
+          353.43
+        ]
+      },
+      {
+        "id": "text_55",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          120.73,
+          431.97,
+          133.17,
+          448.07
+        ]
+      },
+      {
+        "id": "text_56",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          134.75,
+          430.93,
+          147.19,
+          448.07
+        ]
+      },
+      {
+        "id": "text_57",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          148.77,
+          435.1,
+          161.21,
+          448.07
+        ]
+      },
+      {
+        "id": "text_58",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          162.79,
+          424.7,
+          175.23,
+          448.07
+        ]
+      },
+      {
+        "id": "text_59",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          176.81,
+          437.68,
+          189.25,
+          448.07
+        ]
+      },
+      {
+        "id": "text_60",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          190.83,
+          419.5,
+          203.27,
+          448.07
+        ]
+      },
+      {
+        "id": "text_61",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          204.85,
+          445.48,
+          217.29,
+          448.07
+        ]
+      },
+      {
+        "id": "text_62",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          218.87,
+          435.08,
+          231.31,
+          448.07
+        ]
+      },
+      {
+        "id": "text_63",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          232.89,
+          438.73,
+          245.33,
+          448.07
+        ]
+      },
+      {
+        "id": "text_64",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          246.91,
+          403.4,
+          259.35,
+          448.07
+        ]
+      },
+      {
+        "id": "text_65",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          260.93,
+          420.54,
+          273.37,
+          448.07
+        ]
+      },
+      {
+        "id": "text_66",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          274.95,
+          437.68,
+          287.39,
+          448.07
+        ]
+      },
+      {
+        "id": "text_67",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          288.97,
+          433.53,
+          301.41,
+          448.07
+        ]
+      },
+      {
+        "id": "text_68",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          302.99,
+          444.96,
+          315.44,
+          448.07
+        ]
+      },
+      {
+        "id": "text_69",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          317.01,
+          433.53,
+          329.46,
+          448.07
+        ]
+      },
+      {
+        "id": "text_70",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          331.04,
+          441.32,
+          343.48,
+          448.07
+        ]
+      },
+      {
+        "id": "text_71",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          345.06,
+          428.33,
+          357.5,
+          448.07
+        ]
+      },
+      {
+        "id": "text_72",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          359.08,
+          436.13,
+          371.52,
+          448.07
+        ]
+      },
+      {
+        "id": "text_73",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          373.1,
+          434.57,
+          385.54,
+          448.07
+        ]
+      },
+      {
+        "id": "text_74",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          387.12,
+          416.4,
+          399.56,
+          448.07
+        ]
+      },
+      {
+        "id": "text_75",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          401.14,
+          445.47,
+          413.58,
+          448.07
+        ]
+      },
+      {
+        "id": "text_76",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          415.16,
+          440.8,
+          427.6,
+          448.07
+        ]
+      },
+      {
+        "id": "text_77",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          429.18,
+          435.61,
+          441.62,
+          448.07
+        ]
+      },
+      {
+        "id": "text_78",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          443.2,
+          417.94,
+          455.64,
+          448.07
+        ]
+      },
+      {
+        "id": "text_79",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          457.22,
+          445.48,
+          469.66,
+          448.07
+        ]
+      },
+      {
+        "id": "text_80",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          471.24,
+          417.42,
+          483.68,
+          448.07
+        ]
+      },
+      {
+        "id": "text_81",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          485.26,
+          421.56,
+          497.7,
+          448.07
+        ]
+      },
+      {
+        "id": "text_82",
+        "role": "body",
+        "text": "The",
+        "bbox": [
+          120.73,
+          545.28,
+          133.17,
+          561.39
+        ]
+      },
+      {
+        "id": "text_83",
+        "role": "body",
+        "text": "Law",
+        "bbox": [
+          134.75,
+          545.29,
+          147.19,
+          562.43
+        ]
+      },
+      {
+        "id": "text_84",
+        "role": "body",
+        "text": "will",
+        "bbox": [
+          148.77,
+          545.29,
+          161.21,
+          558.26
+        ]
+      },
+      {
+        "id": "text_85",
+        "role": "body",
+        "text": "never",
+        "bbox": [
+          162.79,
+          545.29,
+          175.23,
+          568.66
+        ]
+      },
+      {
+        "id": "text_86",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          176.81,
+          545.28,
+          189.25,
+          555.68
+        ]
+      },
+      {
+        "id": "text_87",
+        "role": "body",
+        "text": "perfect",
+        "bbox": [
+          190.83,
+          545.28,
+          203.27,
+          573.86
+        ]
+      },
+      {
+        "id": "text_88",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          204.85,
+          545.28,
+          217.29,
+          547.88
+        ]
+      },
+      {
+        "id": "text_89",
+        "role": "body",
+        "text": "but",
+        "bbox": [
+          218.87,
+          545.28,
+          231.31,
+          558.28
+        ]
+      },
+      {
+        "id": "text_90",
+        "role": "body",
+        "text": "its",
+        "bbox": [
+          232.89,
+          545.28,
+          245.33,
+          554.63
+        ]
+      },
+      {
+        "id": "text_91",
+        "role": "body",
+        "text": "application",
+        "bbox": [
+          246.91,
+          545.29,
+          259.35,
+          589.97
+        ]
+      },
+      {
+        "id": "text_92",
+        "role": "body",
+        "text": "should",
+        "bbox": [
+          260.93,
+          545.29,
+          273.37,
+          572.82
+        ]
+      },
+      {
+        "id": "text_93",
+        "role": "body",
+        "text": "be",
+        "bbox": [
+          274.95,
+          545.28,
+          287.39,
+          555.68
+        ]
+      },
+      {
+        "id": "text_94",
+        "role": "body",
+        "text": "just",
+        "bbox": [
+          288.97,
+          545.28,
+          301.41,
+          559.83
+        ]
+      },
+      {
+        "id": "text_95",
+        "role": "body",
+        "text": "-",
+        "bbox": [
+          302.99,
+          545.28,
+          315.44,
+          548.39
+        ]
+      },
+      {
+        "id": "text_96",
+        "role": "body",
+        "text": "this",
+        "bbox": [
+          317.02,
+          545.28,
+          329.46,
+          559.83
+        ]
+      },
+      {
+        "id": "text_97",
+        "role": "body",
+        "text": "is",
+        "bbox": [
+          331.04,
+          545.28,
+          343.48,
+          552.03
+        ]
+      },
+      {
+        "id": "text_98",
+        "role": "body",
+        "text": "what",
+        "bbox": [
+          345.06,
+          545.28,
+          357.5,
+          565.02
+        ]
+      },
+      {
+        "id": "text_99",
+        "role": "body",
+        "text": "we",
+        "bbox": [
+          359.08,
+          545.29,
+          371.52,
+          557.23
+        ]
+      },
+      {
+        "id": "text_100",
+        "role": "body",
+        "text": "are",
+        "bbox": [
+          373.1,
+          545.28,
+          385.54,
+          558.79
+        ]
+      },
+      {
+        "id": "text_101",
+        "role": "body",
+        "text": "missing",
+        "bbox": [
+          387.12,
+          545.29,
+          399.56,
+          576.96
+        ]
+      },
+      {
+        "id": "text_102",
+        "role": "body",
+        "text": ",",
+        "bbox": [
+          401.14,
+          545.28,
+          413.58,
+          547.88
+        ]
+      },
+      {
+        "id": "text_103",
+        "role": "body",
+        "text": "in",
+        "bbox": [
+          415.16,
+          545.28,
+          427.6,
+          552.56
+        ]
+      },
+      {
+        "id": "text_104",
+        "role": "body",
+        "text": "my",
+        "bbox": [
+          429.18,
+          545.28,
+          441.62,
+          557.74
+        ]
+      },
+      {
+        "id": "text_105",
+        "role": "body",
+        "text": "opinion",
+        "bbox": [
+          443.2,
+          545.29,
+          455.64,
+          575.43
+        ]
+      },
+      {
+        "id": "text_106",
+        "role": "body",
+        "text": ".",
+        "bbox": [
+          457.22,
+          545.28,
+          469.66,
+          547.88
+        ]
+      },
+      {
+        "id": "text_107",
+        "role": "body",
+        "text": "<EOS>",
+        "bbox": [
+          471.24,
+          545.28,
+          483.68,
+          575.94
+        ]
+      },
+      {
+        "id": "text_108",
+        "role": "body",
+        "text": "<pad>",
+        "bbox": [
+          485.26,
+          545.29,
+          497.7,
+          571.79
+        ]
+      },
+      {
+        "id": "text_109",
+        "role": "body",
+        "text": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the\nsentence. We give two such examples above, from two different heads from the encoder self-attention\nat layer 5 of 6. The heads clearly learned to perform different tasks.",
+        "bbox": [
+          108.0,
+          602.32,
+          504.0,
+          634.18
+        ]
+      },
+      {
+        "id": "text_110",
+        "role": "body",
+        "text": "15",
+        "bbox": [
+          301.02,
+          742.33,
+          310.98,
+          752.3
+        ]
+      }
+    ],
+    "image_blocks": [
+      {
+        "id": "visualization",
+        "source": "extracted_figures/page_15_visualization.png",
+        "caption": "Figure from page 15",
+        "kind": "diagram",
+        "strategy": "redraw_candidate",
+        "redraw_candidate": true,
+        "reason": "疑似流程图、架构图或示意图，后续可交给多模态模型重绘。"
+      }
+    ],
+    "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+    "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+  }
+]

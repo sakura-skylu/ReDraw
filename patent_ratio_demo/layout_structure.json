@@ -1,0 +1,56 @@
+{
+  "experiment": "16:9 landscape image-text poster to 9:16 mobile poster",
+  "source_ratio": "16:9",
+  "target_ratio": "9:16",
+  "llm_role": [
+    "generate a clean main visual image",
+    "parse semantic elements and visual hierarchy",
+    "plan mobile-first layout reconstruction",
+    "create/verbalize generation and correction prompts",
+    "audit the output against readability and preservation rules"
+  ],
+  "element_table": [
+    {
+      "id": "visual_hero",
+      "type": "image",
+      "importance": 1.0,
+      "source_position": "left 57% canvas",
+      "portrait_strategy": "move to top hero image, crop/extend to cover width"
+    },
+    {
+      "id": "brand_title",
+      "type": "text",
+      "importance": 0.98,
+      "source_position": "right upper",
+      "portrait_strategy": "place below hero, enlarge and split into two lines"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "importance": 0.8,
+      "source_position": "under title",
+      "portrait_strategy": "single concise line below title"
+    },
+    {
+      "id": "feature_cards",
+      "type": "text blocks",
+      "importance": 0.72,
+      "source_position": "2x plus 1 card grid",
+      "portrait_strategy": "stack vertically in reading order"
+    },
+    {
+      "id": "cta",
+      "type": "button",
+      "importance": 0.9,
+      "source_position": "lower right",
+      "portrait_strategy": "full-width bottom action within safe zone"
+    }
+  ],
+  "quality_check": {
+    "not_simple_crop": true,
+    "main_visual_present": true,
+    "reading_path_changed": "landscape left-to-right -> portrait top-to-bottom",
+    "text_legibility": "manual text layer retained; no model-garbled text",
+    "brand_style_preserved": "same product image, palette, title, cards, and CTA"
+  }
+}

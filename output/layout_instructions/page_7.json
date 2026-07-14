@@ -1,0 +1,204 @@
+{
+  "page_number": 7,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=17"
+  ],
+  "ocr": {
+    "page_text": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\n\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\n\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n\n5\nTraining\n\nThis section describes the training regime for our models.\n\n5.1\nTraining Data and Batching\n\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.\n\n5.2\nHardware and Schedule\n\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).\n\n5.3\nOptimizer\n\nWe used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning\nrate over the course of training, according to the formula:\n\nlrate = d−0.5\n\nmodel · min(step_num−0.5, step_num · warmup_steps−1.5)\n(3)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.\n\n5.4\nRegularization\n\nWe employ three types of regularization during training:\n\n7",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "length n is smaller than the representation dimensionality d, which is most often the case with",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.",
+      "bbox": [
+        107.75,
+        74.18,
+        504.0,
+        138.92
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "A single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.",
+      "bbox": [
+        107.64,
+        145.11,
+        505.25,
+        231.67
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "As side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.",
+      "bbox": [
+        107.64,
+        238.17,
+        504.0,
+        280.78
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "5\nTraining",
+      "bbox": [
+        108.0,
+        299.91,
+        170.23,
+        311.87
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "This section describes the training regime for our models.",
+      "bbox": [
+        107.69,
+        326.04,
+        337.48,
+        336.0
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "5.1\nTraining Data and Batching",
+      "bbox": [
+        108.0,
+        352.73,
+        249.53,
+        362.69
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.",
+      "bbox": [
+        107.53,
+        373.65,
+        505.65,
+        449.14
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "5.2\nHardware and Schedule",
+      "bbox": [
+        108.0,
+        465.86,
+        233.04,
+        475.83
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).",
+      "bbox": [
+        107.53,
+        486.78,
+        504.0,
+        540.46
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "5.3\nOptimizer",
+      "bbox": [
+        108.0,
+        557.18,
+        174.13,
+        567.15
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning\nrate over the course of training, according to the formula:",
+      "bbox": [
+        107.53,
+        576.58,
+        504.0,
+        599.05
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "lrate = d−0.5",
+      "bbox": [
+        162.89,
+        617.23,
+        219.34,
+        629.21
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "model · min(step_num−0.5, step_num · warmup_steps−1.5)\n(3)",
+      "bbox": [
+        202.8,
+        617.38,
+        504.67,
+        631.97
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "This corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.",
+      "bbox": [
+        107.69,
+        642.71,
+        505.24,
+        674.73
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "5.4\nRegularization",
+      "bbox": [
+        108.0,
+        691.45,
+        193.51,
+        701.41
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "We employ three types of regularization during training:",
+      "bbox": [
+        107.53,
+        712.44,
+        331.99,
+        722.41
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "7",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

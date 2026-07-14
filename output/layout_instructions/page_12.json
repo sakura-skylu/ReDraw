@@ -1,0 +1,391 @@
+{
+  "page_number": 12,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=34"
+  ],
+  "ocr": {
+    "page_text": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\n\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313–330, 1993.\n\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\n\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152–159. ACL, June 2006.\n\n[27] Ankur Parikh, Oscar Täckström, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\n\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\n\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\n\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433–440. ACL, July\n2006.\n\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\n\npreprint arXiv:1608.05859, 2016.\n\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\n\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\n\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\n\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929–1958, 2014.\n\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\n\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates,\n\nInc., 2015.\n\n[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural\n\nnetworks. In Advances in Neural Information Processing Systems, pages 3104–3112, 2014.\n\n[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna.\n\nRethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.\n\n[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In\n\nAdvances in Neural Information Processing Systems, 2015.\n\n[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang\n\nMacherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google’s neural machine\ntranslation system: Bridging the gap between human and machine translation. arXiv preprint\narXiv:1609.08144, 2016.\n\n[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with\n\nfast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.\n\n[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate\n\nshift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume\n1: Long Papers), pages 434–443. ACL, August 2013.\n\n12",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated",
+      "bbox": [
+        108.0,
+        74.41,
+        504.0,
+        84.37
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "corpus of english: The penn treebank. Computational linguistics, 19(2):313–330, 1993.",
+      "bbox": [
+        129.58,
+        85.14,
+        479.12,
+        95.28
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In",
+      "bbox": [
+        108.0,
+        108.79,
+        504.0,
+        118.77
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "Proceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152–159. ACL, June 2006.",
+      "bbox": [
+        129.27,
+        119.56,
+        505.25,
+        140.58
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "[27] Ankur Parikh, Oscar Täckström, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention",
+      "bbox": [
+        108.0,
+        154.1,
+        504.0,
+        164.06
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "model. In Empirical Methods in Natural Language Processing, 2016.",
+      "bbox": [
+        129.58,
+        164.83,
+        407.45,
+        174.97
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive",
+      "bbox": [
+        108.0,
+        188.49,
+        504.0,
+        198.46
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "summarization. arXiv preprint arXiv:1705.04304, 2017.",
+      "bbox": [
+        129.58,
+        199.22,
+        354.45,
+        209.36
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,",
+      "bbox": [
+        108.0,
+        222.81,
+        505.24,
+        232.87
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "and interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433–440. ACL, July\n2006.",
+      "bbox": [
+        129.25,
+        233.54,
+        504.35,
+        265.57
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv",
+      "bbox": [
+        108.0,
+        278.84,
+        504.0,
+        289.08
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "preprint arXiv:1608.05859, 2016.",
+      "bbox": [
+        129.58,
+        289.83,
+        264.53,
+        299.97
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words",
+      "bbox": [
+        108.0,
+        313.49,
+        504.0,
+        323.45
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "with subword units. arXiv preprint arXiv:1508.07909, 2015.",
+      "bbox": [
+        129.22,
+        324.22,
+        371.16,
+        334.36
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,",
+      "bbox": [
+        108.0,
+        347.88,
+        505.25,
+        357.84
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "and Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.",
+      "bbox": [
+        129.58,
+        358.71,
+        504.0,
+        379.66
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-",
+      "bbox": [
+        108.0,
+        393.18,
+        505.65,
+        403.14
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "nov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929–1958, 2014.",
+      "bbox": [
+        129.3,
+        403.86,
+        504.0,
+        424.96
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory",
+      "bbox": [
+        108.0,
+        438.41,
+        504.35,
+        448.47
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "networks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates,",
+      "bbox": [
+        128.97,
+        449.32,
+        505.25,
+        470.26
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": "Inc., 2015.",
+      "bbox": [
+        129.58,
+        471.21,
+        172.19,
+        481.17
+      ]
+    },
+    {
+      "id": "text_22",
+      "role": "body",
+      "text": "[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural",
+      "bbox": [
+        108.0,
+        494.62,
+        504.0,
+        504.68
+      ]
+    },
+    {
+      "id": "text_23",
+      "role": "body",
+      "text": "networks. In Advances in Neural Information Processing Systems, pages 3104–3112, 2014.",
+      "bbox": [
+        129.58,
+        505.42,
+        494.13,
+        515.56
+      ]
+    },
+    {
+      "id": "text_24",
+      "role": "body",
+      "text": "[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna.",
+      "bbox": [
+        108.0,
+        529.01,
+        505.74,
+        539.07
+      ]
+    },
+    {
+      "id": "text_25",
+      "role": "body",
+      "text": "Rethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.",
+      "bbox": [
+        129.58,
+        539.82,
+        484.32,
+        549.96
+      ]
+    },
+    {
+      "id": "text_26",
+      "role": "body",
+      "text": "[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In",
+      "bbox": [
+        108.0,
+        563.4,
+        504.0,
+        573.46
+      ]
+    },
+    {
+      "id": "text_27",
+      "role": "body",
+      "text": "Advances in Neural Information Processing Systems, 2015.",
+      "bbox": [
+        128.97,
+        574.21,
+        365.24,
+        584.35
+      ]
+    },
+    {
+      "id": "text_28",
+      "role": "body",
+      "text": "[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang",
+      "bbox": [
+        108.0,
+        597.79,
+        504.0,
+        607.85
+      ]
+    },
+    {
+      "id": "text_29",
+      "role": "body",
+      "text": "Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google’s neural machine\ntranslation system: Bridging the gap between human and machine translation. arXiv preprint\narXiv:1609.08144, 2016.",
+      "bbox": [
+        129.58,
+        608.85,
+        504.0,
+        640.56
+      ]
+    },
+    {
+      "id": "text_30",
+      "role": "body",
+      "text": "[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with",
+      "bbox": [
+        108.0,
+        654.0,
+        504.0,
+        664.06
+      ]
+    },
+    {
+      "id": "text_31",
+      "role": "body",
+      "text": "fast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.",
+      "bbox": [
+        129.58,
+        664.81,
+        476.61,
+        674.95
+      ]
+    },
+    {
+      "id": "text_32",
+      "role": "body",
+      "text": "[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate",
+      "bbox": [
+        108.0,
+        688.39,
+        504.0,
+        698.46
+      ]
+    },
+    {
+      "id": "text_33",
+      "role": "body",
+      "text": "shift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume\n1: Long Papers), pages 434–443. ACL, August 2013.",
+      "bbox": [
+        128.83,
+        699.28,
+        504.0,
+        720.25
+      ]
+    },
+    {
+      "id": "text_34",
+      "role": "body",
+      "text": "12",
+      "bbox": [
+        301.02,
+        742.33,
+        310.98,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

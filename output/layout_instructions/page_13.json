@@ -1,0 +1,787 @@
+{
+  "page_number": 13,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "extracted_image_count=1",
+    "text_block_count=69"
+  ],
+  "ocr": {
+    "page_text": "Attention Visualizations\n\nIt\n\nis\n\nin\n\nthis\n\nspirit\n\nthat\n\na\n\nmajority\n\nof\n\nAmerican\n\ngovernments\n\nhave\n\npassed\n\nnew\n\nlaws\n\nsince\n\n2009\n\nmaking\n\nthe\n\nregistration\n\nor\n\nvoting\n\nprocess\n\nmore\n\ndifficult\n\n.\n\n<EOS>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\nIt\n\nis\n\nin\n\nthis\n\nspirit\n\nthat\n\na\n\nmajority\n\nof\n\nAmerican\n\ngovernments\n\nhave\n\npassed\n\nnew\n\nlaws\n\nsince\n\n2009\n\nmaking\n\nthe\n\nregistration\n\nor\n\nvoting\n\nprocess\n\nmore\n\ndifficult\n\n.\n\n<EOS>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\n<pad>\n\nFigure 3: An example of the attention mechanism following long-distance dependencies in the\nencoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of\nthe verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for\nthe word ‘making’. Different colors represent different heads. Best viewed in color.\n\n13",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Attention Visualizations",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Attention Visualizations",
+      "bbox": [
+        108.0,
+        72.79,
+        230.77,
+        84.74
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "It",
+      "bbox": [
+        119.62,
+        156.16,
+        129.98,
+        160.49
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "is",
+      "bbox": [
+        131.29,
+        154.87,
+        141.64,
+        160.48
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "in",
+      "bbox": [
+        142.96,
+        154.43,
+        153.31,
+        160.48
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "this",
+      "bbox": [
+        154.63,
+        148.38,
+        164.98,
+        160.48
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "spirit",
+      "bbox": [
+        166.29,
+        144.06,
+        176.65,
+        160.48
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "that",
+      "bbox": [
+        177.96,
+        147.51,
+        188.32,
+        160.48
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "a",
+      "bbox": [
+        189.63,
+        156.16,
+        199.99,
+        160.48
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "majority",
+      "bbox": [
+        201.3,
+        133.26,
+        211.65,
+        160.48
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "of",
+      "bbox": [
+        212.97,
+        154.0,
+        223.32,
+        160.48
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "American",
+      "bbox": [
+        224.64,
+        127.63,
+        234.99,
+        160.48
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "governments",
+      "bbox": [
+        236.3,
+        115.52,
+        246.66,
+        160.48
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "have",
+      "bbox": [
+        247.97,
+        143.62,
+        258.33,
+        160.48
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "passed",
+      "bbox": [
+        259.64,
+        135.41,
+        269.99,
+        160.48
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "new",
+      "bbox": [
+        271.31,
+        146.22,
+        281.66,
+        160.48
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "laws",
+      "bbox": [
+        282.98,
+        144.93,
+        293.33,
+        160.48
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "since",
+      "bbox": [
+        294.65,
+        142.33,
+        305.0,
+        160.48
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "2009",
+      "bbox": [
+        306.31,
+        143.18,
+        316.67,
+        160.48
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "making",
+      "bbox": [
+        317.98,
+        135.41,
+        328.34,
+        160.48
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "the",
+      "bbox": [
+        329.65,
+        149.67,
+        340.0,
+        160.48
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": "registration",
+      "bbox": [
+        341.32,
+        122.01,
+        351.67,
+        160.49
+      ]
+    },
+    {
+      "id": "text_22",
+      "role": "body",
+      "text": "or",
+      "bbox": [
+        352.99,
+        153.57,
+        363.34,
+        160.48
+      ]
+    },
+    {
+      "id": "text_23",
+      "role": "body",
+      "text": "voting",
+      "bbox": [
+        364.66,
+        139.73,
+        375.01,
+        160.48
+      ]
+    },
+    {
+      "id": "text_24",
+      "role": "body",
+      "text": "process",
+      "bbox": [
+        376.32,
+        133.25,
+        386.68,
+        160.48
+      ]
+    },
+    {
+      "id": "text_25",
+      "role": "body",
+      "text": "more",
+      "bbox": [
+        387.99,
+        142.76,
+        398.35,
+        160.48
+      ]
+    },
+    {
+      "id": "text_26",
+      "role": "body",
+      "text": "difficult",
+      "bbox": [
+        399.66,
+        136.42,
+        410.01,
+        160.49
+      ]
+    },
+    {
+      "id": "text_27",
+      "role": "body",
+      "text": ".",
+      "bbox": [
+        411.33,
+        158.32,
+        421.68,
+        160.48
+      ]
+    },
+    {
+      "id": "text_28",
+      "role": "body",
+      "text": "<EOS>",
+      "bbox": [
+        423.0,
+        134.97,
+        433.35,
+        160.48
+      ]
+    },
+    {
+      "id": "text_29",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        434.67,
+        138.42,
+        445.02,
+        160.48
+      ]
+    },
+    {
+      "id": "text_30",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        446.33,
+        138.42,
+        456.69,
+        160.48
+      ]
+    },
+    {
+      "id": "text_31",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        458.0,
+        138.42,
+        468.36,
+        160.49
+      ]
+    },
+    {
+      "id": "text_32",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        469.67,
+        138.42,
+        480.02,
+        160.48
+      ]
+    },
+    {
+      "id": "text_33",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        481.34,
+        138.42,
+        491.69,
+        160.48
+      ]
+    },
+    {
+      "id": "text_34",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        493.01,
+        138.42,
+        503.36,
+        160.48
+      ]
+    },
+    {
+      "id": "text_35",
+      "role": "body",
+      "text": "It",
+      "bbox": [
+        119.62,
+        241.38,
+        129.98,
+        245.71
+      ]
+    },
+    {
+      "id": "text_36",
+      "role": "body",
+      "text": "is",
+      "bbox": [
+        131.29,
+        241.39,
+        141.64,
+        247.0
+      ]
+    },
+    {
+      "id": "text_37",
+      "role": "body",
+      "text": "in",
+      "bbox": [
+        142.96,
+        241.39,
+        153.31,
+        247.44
+      ]
+    },
+    {
+      "id": "text_38",
+      "role": "body",
+      "text": "this",
+      "bbox": [
+        154.63,
+        241.39,
+        164.98,
+        253.49
+      ]
+    },
+    {
+      "id": "text_39",
+      "role": "body",
+      "text": "spirit",
+      "bbox": [
+        166.29,
+        241.39,
+        176.65,
+        257.81
+      ]
+    },
+    {
+      "id": "text_40",
+      "role": "body",
+      "text": "that",
+      "bbox": [
+        177.96,
+        241.38,
+        188.32,
+        254.36
+      ]
+    },
+    {
+      "id": "text_41",
+      "role": "body",
+      "text": "a",
+      "bbox": [
+        189.63,
+        241.39,
+        199.99,
+        245.71
+      ]
+    },
+    {
+      "id": "text_42",
+      "role": "body",
+      "text": "majority",
+      "bbox": [
+        201.3,
+        241.39,
+        211.65,
+        268.62
+      ]
+    },
+    {
+      "id": "text_43",
+      "role": "body",
+      "text": "of",
+      "bbox": [
+        212.97,
+        241.38,
+        223.32,
+        247.87
+      ]
+    },
+    {
+      "id": "text_44",
+      "role": "body",
+      "text": "American",
+      "bbox": [
+        224.64,
+        241.39,
+        234.99,
+        274.24
+      ]
+    },
+    {
+      "id": "text_45",
+      "role": "body",
+      "text": "governments",
+      "bbox": [
+        236.3,
+        241.39,
+        246.66,
+        286.35
+      ]
+    },
+    {
+      "id": "text_46",
+      "role": "body",
+      "text": "have",
+      "bbox": [
+        247.97,
+        241.39,
+        258.33,
+        258.25
+      ]
+    },
+    {
+      "id": "text_47",
+      "role": "body",
+      "text": "passed",
+      "bbox": [
+        259.64,
+        241.39,
+        269.99,
+        266.47
+      ]
+    },
+    {
+      "id": "text_48",
+      "role": "body",
+      "text": "new",
+      "bbox": [
+        271.31,
+        241.39,
+        281.66,
+        255.65
+      ]
+    },
+    {
+      "id": "text_49",
+      "role": "body",
+      "text": "laws",
+      "bbox": [
+        282.98,
+        241.39,
+        293.33,
+        256.95
+      ]
+    },
+    {
+      "id": "text_50",
+      "role": "body",
+      "text": "since",
+      "bbox": [
+        294.65,
+        241.39,
+        305.0,
+        259.54
+      ]
+    },
+    {
+      "id": "text_51",
+      "role": "body",
+      "text": "2009",
+      "bbox": [
+        306.31,
+        241.39,
+        316.67,
+        258.69
+      ]
+    },
+    {
+      "id": "text_52",
+      "role": "body",
+      "text": "making",
+      "bbox": [
+        317.98,
+        241.39,
+        328.34,
+        266.46
+      ]
+    },
+    {
+      "id": "text_53",
+      "role": "body",
+      "text": "the",
+      "bbox": [
+        329.65,
+        241.39,
+        340.0,
+        252.2
+      ]
+    },
+    {
+      "id": "text_54",
+      "role": "body",
+      "text": "registration",
+      "bbox": [
+        341.32,
+        241.39,
+        351.67,
+        279.86
+      ]
+    },
+    {
+      "id": "text_55",
+      "role": "body",
+      "text": "or",
+      "bbox": [
+        352.99,
+        241.39,
+        363.34,
+        248.3
+      ]
+    },
+    {
+      "id": "text_56",
+      "role": "body",
+      "text": "voting",
+      "bbox": [
+        364.66,
+        241.39,
+        375.01,
+        262.14
+      ]
+    },
+    {
+      "id": "text_57",
+      "role": "body",
+      "text": "process",
+      "bbox": [
+        376.32,
+        241.39,
+        386.68,
+        268.62
+      ]
+    },
+    {
+      "id": "text_58",
+      "role": "body",
+      "text": "more",
+      "bbox": [
+        387.99,
+        241.39,
+        398.35,
+        259.11
+      ]
+    },
+    {
+      "id": "text_59",
+      "role": "body",
+      "text": "difficult",
+      "bbox": [
+        399.66,
+        241.39,
+        410.01,
+        265.45
+      ]
+    },
+    {
+      "id": "text_60",
+      "role": "body",
+      "text": ".",
+      "bbox": [
+        411.33,
+        241.38,
+        421.68,
+        243.55
+      ]
+    },
+    {
+      "id": "text_61",
+      "role": "body",
+      "text": "<EOS>",
+      "bbox": [
+        423.0,
+        241.38,
+        433.35,
+        266.9
+      ]
+    },
+    {
+      "id": "text_62",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        434.67,
+        241.39,
+        445.02,
+        263.45
+      ]
+    },
+    {
+      "id": "text_63",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        446.33,
+        241.39,
+        456.69,
+        263.45
+      ]
+    },
+    {
+      "id": "text_64",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        458.0,
+        241.39,
+        468.36,
+        263.45
+      ]
+    },
+    {
+      "id": "text_65",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        469.67,
+        241.39,
+        480.02,
+        263.45
+      ]
+    },
+    {
+      "id": "text_66",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        481.34,
+        241.39,
+        491.69,
+        263.45
+      ]
+    },
+    {
+      "id": "text_67",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        493.01,
+        241.39,
+        503.36,
+        263.45
+      ]
+    },
+    {
+      "id": "text_68",
+      "role": "body",
+      "text": "Figure 3: An example of the attention mechanism following long-distance dependencies in the\nencoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of\nthe verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for\nthe word ‘making’. Different colors represent different heads. Best viewed in color.",
+      "bbox": [
+        108.0,
+        312.31,
+        504.17,
+        355.08
+      ]
+    },
+    {
+      "id": "text_69",
+      "role": "body",
+      "text": "13",
+      "bbox": [
+        301.02,
+        742.33,
+        310.98,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [
+    {
+      "id": "visualization",
+      "source": "extracted_figures/page_13_visualization.png",
+      "caption": "Figure from page 13",
+      "kind": "diagram",
+      "strategy": "redraw_candidate",
+      "redraw_candidate": true,
+      "reason": "疑似流程图、架构图或示意图，后续可交给多模态模型重绘。"
+    }
+  ],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

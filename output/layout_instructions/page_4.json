@@ -1,0 +1,213 @@
+{
+  "page_number": 4,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "extracted_image_count=2",
+    "text_block_count=16"
+  ],
+  "ocr": {
+    "page_text": "Scaled Dot-Product Attention\nMulti-Head Attention\n\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.\n\nof the values, where the weight assigned to each value is computed by a compatibility function of the\nquery with the corresponding key.\n\n3.2.1\nScaled Dot-Product Attention\n\nWe call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of\nqueries and keys of dimension dk, and values of dimension dv. We compute the dot products of the\nquery with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the\nvalues.\n\nIn practice, we compute the attention function on a set of queries simultaneously, packed together\ninto a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:\n\nAttention(Q, K, V ) = softmax(QKT\n\n√dk\n\n)V\n(1)\n\nThe two most commonly used attention functions are additive attention [2], and dot-product (multi-\nplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor\nof\n1\n√dk . Additive attention computes the compatibility function using a feed-forward network with\na single hidden layer. While the two are similar in theoretical complexity, dot-product attention is\nmuch faster and more space-efficient in practice, since it can be implemented using highly optimized\nmatrix multiplication code.\n\nWhile for small values of dk the two mechanisms perform similarly, additive attention outperforms\ndot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it has\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n√dk .\n\n3.2.2\nMulti-Head Attention\n\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q · k = Pdk\n\ni=1 qiki, has mean 0 and variance dk.\n\n4",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Scaled Dot-Product Attention",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Scaled Dot-Product Attention\nMulti-Head Attention",
+      "bbox": [
+        147.78,
+        71.2,
+        450.2,
+        81.16
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.",
+      "bbox": [
+        108.0,
+        274.39,
+        504.0,
+        295.34
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "of the values, where the weight assigned to each value is computed by a compatibility function of the\nquery with the corresponding key.",
+      "bbox": [
+        108.0,
+        317.25,
+        504.0,
+        338.05
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "3.2.1\nScaled Dot-Product Attention",
+      "bbox": [
+        108.0,
+        351.06,
+        263.88,
+        361.02
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of\nqueries and keys of dimension dk, and values of dimension dv. We compute the dot products of the\nquery with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the\nvalues.",
+      "bbox": [
+        107.53,
+        369.7,
+        504.0,
+        412.47
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "In practice, we compute the attention function on a set of queries simultaneously, packed together\ninto a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:",
+      "bbox": [
+        108.0,
+        418.82,
+        504.17,
+        450.67
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "Attention(Q, K, V ) = softmax(QKT",
+      "bbox": [
+        219.97,
+        464.97,
+        377.37,
+        482.95
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "√dk",
+      "bbox": [
+        358.08,
+        472.56,
+        375.8,
+        491.23
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": ")V\n(1)",
+      "bbox": [
+        380.13,
+        472.99,
+        504.67,
+        483.18
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "The two most commonly used attention functions are additive attention [2], and dot-product (multi-\nplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor\nof\n1\n√dk . Additive attention computes the compatibility function using a feed-forward network with\na single hidden layer. While the two are similar in theoretical complexity, dot-product attention is\nmuch faster and more space-efficient in practice, since it can be implemented using highly optimized\nmatrix multiplication code.",
+      "bbox": [
+        107.69,
+        499.5,
+        505.65,
+        566.29
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms\ndot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it has\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n√dk .",
+      "bbox": [
+        107.53,
+        572.48,
+        504.0,
+        620.67
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "3.2.2\nMulti-Head Attention",
+      "bbox": [
+        108.0,
+        630.78,
+        230.59,
+        640.74
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional",
+      "bbox": [
+        107.64,
+        649.27,
+        505.24,
+        692.8
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q · k = Pdk",
+      "bbox": [
+        107.78,
+        700.31,
+        504.0,
+        728.38
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "i=1 qiki, has mean 0 and variance dk.",
+      "bbox": [
+        368.58,
+        712.99,
+        503.88,
+        724.7
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "4",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [
+    {
+      "id": "figure_1",
+      "source": "extracted_figures/page_4_figure_1.png",
+      "caption": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel. of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.",
+      "kind": "illustration",
+      "strategy": "preserve_original",
+      "redraw_candidate": false,
+      "reason": "普通插图默认保留原图。"
+    },
+    {
+      "id": "figure_2",
+      "source": "extracted_figures/page_4_figure_2.png",
+      "caption": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel. of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.",
+      "kind": "illustration",
+      "strategy": "preserve_original",
+      "redraw_candidate": false,
+      "reason": "普通插图默认保留原图。"
+    }
+  ],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

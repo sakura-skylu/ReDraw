@@ -1,0 +1,215 @@
+{
+  "page_number": 9,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=18"
+  ],
+  "ocr": {
+    "page_text": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Listed\nperplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to\nper-word perplexities.\n\nN\ndmodel\ndff\nh\ndk\ndv\nPdrop\nϵls\ntrain\nPPL\nBLEU\nparams\nsteps\n(dev)\n(dev)\n×106\n\nbase\n6\n512\n2048\n8\n64\n64\n0.1\n0.1\n100K\n4.92\n25.8\n65\n\n(A)\n\n1\n512\n512\n5.29\n24.9\n4\n128\n128\n5.00\n25.5\n16\n32\n32\n4.91\n25.8\n32\n16\n16\n5.01\n25.4\n\n(B)\n16\n5.16\n25.1\n58\n32\n5.01\n25.4\n60\n\n(C)\n\n2\n6.11\n23.7\n36\n4\n5.19\n25.3\n50\n8\n4.88\n25.5\n80\n256\n32\n32\n5.75\n24.5\n28\n1024\n128\n128\n4.66\n26.0\n168\n1024\n5.12\n25.4\n53\n4096\n4.75\n26.2\n90\n\n(D)\n\n0.0\n5.77\n24.6\n0.2\n4.95\n25.5\n0.0\n4.67\n25.3\n0.2\n5.47\n25.7\n(E)\npositional embedding instead of sinusoids\n4.92\n25.7\nbig\n6\n1024\n4096\n16\n0.3\n300K\n4.33\n26.4\n213\n\ndevelopment set, newstest2013. We used beam search as described in the previous section, but no\ncheckpoint averaging. We present these results in Table 3.\n\nIn Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,\nkeeping the amount of computation constant, as described in Section 3.2.2. While single-head\nattention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.\n\nIn Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This\nsuggests that determining compatibility is not easy and that a more sophisticated compatibility\nfunction than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected,\nbigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical\nresults to the base model.\n\n6.3\nEnglish Constituency Parsing\n\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\n\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\n\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we\n\n9",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Listed\nperplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to\nper-word perplexities.",
+      "bbox": [
+        107.69,
+        71.26,
+        504.0,
+        113.89
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "N\ndmodel\ndff\nh\ndk\ndv\nPdrop\nϵls\ntrain\nPPL\nBLEU\nparams\nsteps\n(dev)\n(dev)\n×106",
+      "bbox": [
+        146.13,
+        131.48,
+        502.76,
+        152.83
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "base\n6\n512\n2048\n8\n64\n64\n0.1\n0.1\n100K\n4.92\n25.8\n65",
+      "bbox": [
+        116.47,
+        155.5,
+        493.35,
+        165.47
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "(A)",
+      "bbox": [
+        118.41,
+        184.5,
+        132.23,
+        194.47
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "1\n512\n512\n5.29\n24.9\n4\n128\n128\n5.00\n25.5\n16\n32\n32\n4.91\n25.8\n32\n16\n16\n5.01\n25.4",
+      "bbox": [
+        234.13,
+        168.14,
+        457.74,
+        210.83
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "(B)\n16\n5.16\n25.1\n58\n32\n5.01\n25.4\n60",
+      "bbox": [
+        118.68,
+        213.5,
+        493.35,
+        234.38
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "(C)",
+      "bbox": [
+        118.68,
+        269.78,
+        131.96,
+        279.74
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "2\n6.11\n23.7\n36\n4\n5.19\n25.3\n50\n8\n4.88\n25.5\n80\n256\n32\n32\n5.75\n24.5\n28\n1024\n128\n128\n4.66\n26.0\n168\n1024\n5.12\n25.4\n53\n4096\n4.75\n26.2\n90",
+      "bbox": [
+        148.18,
+        237.05,
+        495.84,
+        312.47
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "(D)",
+      "bbox": [
+        118.41,
+        331.51,
+        132.23,
+        341.47
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "0.0\n5.77\n24.6\n0.2\n4.95\n25.5\n0.0\n4.67\n25.3\n0.2\n5.47\n25.7\n(E)\npositional embedding instead of sinusoids\n4.92\n25.7\nbig\n6\n1024\n4096\n16\n0.3\n300K\n4.33\n26.4\n213",
+      "bbox": [
+        118.95,
+        315.14,
+        495.85,
+        383.11
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "development set, newstest2013. We used beam search as described in the previous section, but no\ncheckpoint averaging. We present these results in Table 3.",
+      "bbox": [
+        108.0,
+        413.68,
+        504.0,
+        434.62
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,\nkeeping the amount of computation constant, as described in Section 3.2.2. While single-head\nattention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.",
+      "bbox": [
+        108.0,
+        441.12,
+        505.24,
+        472.83
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This\nsuggests that determining compatibility is not easy and that a more sophisticated compatibility\nfunction than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected,\nbigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical\nresults to the base model.",
+      "bbox": [
+        108.0,
+        479.02,
+        505.24,
+        543.76
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "6.3\nEnglish Constituency Parsing",
+      "bbox": [
+        108.0,
+        560.49,
+        255.97,
+        570.45
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].",
+      "bbox": [
+        107.69,
+        581.43,
+        504.0,
+        624.18
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.",
+      "bbox": [
+        107.53,
+        630.37,
+        505.24,
+        684.2
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "We performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we",
+      "bbox": [
+        107.53,
+        690.64,
+        504.0,
+        722.43
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "9",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

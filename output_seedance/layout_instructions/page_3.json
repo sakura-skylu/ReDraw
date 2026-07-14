@@ -1,0 +1,115 @@
+{
+  "page_number": 3,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "extracted_image_count=1",
+    "llm_analysis=qwen:qwen-vl-plus"
+  ],
+  "ocr": {
+    "page_text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.\n\n3.1\nEncoder and Decoder Stacks\n\nEncoder:\nThe encoder is composed of a stack of N = 6 identical layers. Each layer has two\nsub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-\nwise fully connected feed-forward network. We employ a residual connection [11] around each of\nthe two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is\nLayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer\nitself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\n\nDecoder:\nThe decoder is also composed of a stack of N = 6 identical layers. In addition to the two\nsub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head\nattention over the output of the encoder stack. Similar to the encoder, we employ residual connections\naround each of the sub-layers, followed by layer normalization. We also modify the self-attention\nsub-layer in the decoder stack to prevent positions from attending to subsequent positions. This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position i can depend only on the known outputs at positions less than i.\n\n3.2\nAttention\n\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as a weighted sum\n\n3",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Figure 1: The Transformer - model architecture.",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+      "bbox": [
+        107.69,
+        436.75,
+        505.25,
+        468.58
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "3.1 Encoder and Decoder Stacks",
+      "bbox": [
+        108.0,
+        482.99,
+        253.01,
+        492.95
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "Encoder:\nThe encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+      "bbox": [
+        107.64,
+        502.83,
+        505.66,
+        579.74
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "Decoder:\nThe decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.",
+      "bbox": [
+        108.0,
+        591.41,
+        504.0,
+        667.05
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "3.2 Attention",
+      "bbox": [
+        108.0,
+        681.47,
+        170.81,
+        691.43
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum",
+      "bbox": [
+        107.64,
+        701.54,
+        505.25,
+        722.4
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "3",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [
+    {
+      "id": "figure_1",
+      "source": "extracted_figures/page_3_figure_1.png",
+      "caption": "Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+      "kind": "diagram",
+      "strategy": "redraw_candidate",
+      "redraw_candidate": true,
+      "reason": "流程图、架构图、示意图可标记为 redraw_candidate"
+    }
+  ],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。",
+  "llm_analysis": {
+    "provider": "qwen",
+    "model": "qwen-vl-plus",
+    "status": "ok",
+    "summary": "页面包含Transformer模型架构的描述性文本和结构示意图，重点介绍了编码器和解码器堆栈的组成及注意力机制。",
+    "notes": [
+      "初稿中的 caption 内容与 PDF 文本层一致，建议保留。",
+      "图像内容为架构图，标记为 redraw_candidate 合理。"
+    ]
+  }
+}

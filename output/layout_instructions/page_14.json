@@ -1,0 +1,1238 @@
+{
+  "page_number": 14,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "extracted_image_count=1",
+    "text_block_count=110"
+  ],
+  "ocr": {
+    "page_text": "The\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nThe\n\nLaw\n\nwill\n\nnever\n\nbe\n\nperfect\n\n,\n\nbut\n\nits\n\napplication\n\nshould\n\nbe\n\njust\n\n-\n\nthis\n\nis\n\nwhat\n\nwe\n\nare\n\nmissing\n\n,\n\nin\n\nmy\n\nopinion\n\n.\n\n<EOS>\n\n<pad>\n\nFigure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:\nFull attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5\nand 6. Note that the attentions are very sharp for this word.\n\n14",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "will",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "The",
+      "bbox": [
+        121.92,
+        199.16,
+        134.32,
+        215.22
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Law",
+      "bbox": [
+        135.9,
+        198.13,
+        148.3,
+        215.21
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "will",
+      "bbox": [
+        149.87,
+        202.28,
+        162.28,
+        215.21
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "never",
+      "bbox": [
+        163.85,
+        191.91,
+        176.25,
+        215.21
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        177.83,
+        204.85,
+        190.23,
+        215.21
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "perfect",
+      "bbox": [
+        191.8,
+        186.73,
+        204.21,
+        215.21
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        205.78,
+        212.62,
+        218.18,
+        215.21
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "but",
+      "bbox": [
+        219.76,
+        202.26,
+        232.16,
+        215.21
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "its",
+      "bbox": [
+        233.73,
+        205.9,
+        246.13,
+        215.21
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "application",
+      "bbox": [
+        247.71,
+        170.68,
+        260.11,
+        215.21
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "should",
+      "bbox": [
+        261.69,
+        187.76,
+        274.09,
+        215.21
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        275.66,
+        204.85,
+        288.06,
+        215.21
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "just",
+      "bbox": [
+        289.64,
+        200.72,
+        302.04,
+        215.21
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "-",
+      "bbox": [
+        303.62,
+        212.11,
+        316.02,
+        215.21
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "this",
+      "bbox": [
+        317.59,
+        200.72,
+        329.99,
+        215.21
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "is",
+      "bbox": [
+        331.57,
+        208.49,
+        343.97,
+        215.21
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "what",
+      "bbox": [
+        345.55,
+        195.54,
+        357.95,
+        215.21
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "we",
+      "bbox": [
+        359.52,
+        203.31,
+        371.92,
+        215.21
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "are",
+      "bbox": [
+        373.5,
+        201.75,
+        385.9,
+        215.21
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "missing",
+      "bbox": [
+        387.47,
+        183.64,
+        399.88,
+        215.22
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        401.45,
+        212.62,
+        413.85,
+        215.21
+      ]
+    },
+    {
+      "id": "text_22",
+      "role": "body",
+      "text": "in",
+      "bbox": [
+        415.43,
+        207.96,
+        427.83,
+        215.21
+      ]
+    },
+    {
+      "id": "text_23",
+      "role": "body",
+      "text": "my",
+      "bbox": [
+        429.4,
+        202.79,
+        441.81,
+        215.21
+      ]
+    },
+    {
+      "id": "text_24",
+      "role": "body",
+      "text": "opinion",
+      "bbox": [
+        443.38,
+        185.17,
+        455.78,
+        215.21
+      ]
+    },
+    {
+      "id": "text_25",
+      "role": "body",
+      "text": ".",
+      "bbox": [
+        457.36,
+        212.63,
+        469.76,
+        215.22
+      ]
+    },
+    {
+      "id": "text_26",
+      "role": "body",
+      "text": "<EOS>",
+      "bbox": [
+        471.33,
+        184.65,
+        483.74,
+        215.21
+      ]
+    },
+    {
+      "id": "text_27",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        485.31,
+        188.79,
+        497.71,
+        215.21
+      ]
+    },
+    {
+      "id": "text_28",
+      "role": "body",
+      "text": "The",
+      "bbox": [
+        121.92,
+        312.12,
+        134.32,
+        328.17
+      ]
+    },
+    {
+      "id": "text_29",
+      "role": "body",
+      "text": "Law",
+      "bbox": [
+        135.9,
+        312.12,
+        148.3,
+        329.21
+      ]
+    },
+    {
+      "id": "text_30",
+      "role": "body",
+      "text": "will",
+      "bbox": [
+        149.87,
+        312.13,
+        162.28,
+        325.06
+      ]
+    },
+    {
+      "id": "text_31",
+      "role": "body",
+      "text": "never",
+      "bbox": [
+        163.85,
+        312.12,
+        176.25,
+        335.43
+      ]
+    },
+    {
+      "id": "text_32",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        177.83,
+        312.12,
+        190.23,
+        322.48
+      ]
+    },
+    {
+      "id": "text_33",
+      "role": "body",
+      "text": "perfect",
+      "bbox": [
+        191.8,
+        312.12,
+        204.21,
+        340.6
+      ]
+    },
+    {
+      "id": "text_34",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        205.78,
+        312.12,
+        218.18,
+        314.71
+      ]
+    },
+    {
+      "id": "text_35",
+      "role": "body",
+      "text": "but",
+      "bbox": [
+        219.76,
+        312.12,
+        232.16,
+        325.07
+      ]
+    },
+    {
+      "id": "text_36",
+      "role": "body",
+      "text": "its",
+      "bbox": [
+        233.73,
+        312.12,
+        246.13,
+        321.44
+      ]
+    },
+    {
+      "id": "text_37",
+      "role": "body",
+      "text": "application",
+      "bbox": [
+        247.71,
+        312.13,
+        260.11,
+        356.67
+      ]
+    },
+    {
+      "id": "text_38",
+      "role": "body",
+      "text": "should",
+      "bbox": [
+        261.69,
+        312.13,
+        274.09,
+        339.58
+      ]
+    },
+    {
+      "id": "text_39",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        275.66,
+        312.12,
+        288.06,
+        322.48
+      ]
+    },
+    {
+      "id": "text_40",
+      "role": "body",
+      "text": "just",
+      "bbox": [
+        289.64,
+        312.12,
+        302.04,
+        326.62
+      ]
+    },
+    {
+      "id": "text_41",
+      "role": "body",
+      "text": "-",
+      "bbox": [
+        303.62,
+        312.12,
+        316.02,
+        315.22
+      ]
+    },
+    {
+      "id": "text_42",
+      "role": "body",
+      "text": "this",
+      "bbox": [
+        317.59,
+        312.12,
+        329.99,
+        326.62
+      ]
+    },
+    {
+      "id": "text_43",
+      "role": "body",
+      "text": "is",
+      "bbox": [
+        331.57,
+        312.12,
+        343.97,
+        318.85
+      ]
+    },
+    {
+      "id": "text_44",
+      "role": "body",
+      "text": "what",
+      "bbox": [
+        345.55,
+        312.12,
+        357.95,
+        331.8
+      ]
+    },
+    {
+      "id": "text_45",
+      "role": "body",
+      "text": "we",
+      "bbox": [
+        359.52,
+        312.12,
+        371.92,
+        324.03
+      ]
+    },
+    {
+      "id": "text_46",
+      "role": "body",
+      "text": "are",
+      "bbox": [
+        373.5,
+        312.12,
+        385.9,
+        325.59
+      ]
+    },
+    {
+      "id": "text_47",
+      "role": "body",
+      "text": "missing",
+      "bbox": [
+        387.47,
+        312.12,
+        399.88,
+        343.7
+      ]
+    },
+    {
+      "id": "text_48",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        401.45,
+        312.12,
+        413.85,
+        314.71
+      ]
+    },
+    {
+      "id": "text_49",
+      "role": "body",
+      "text": "in",
+      "bbox": [
+        415.43,
+        312.12,
+        427.83,
+        319.37
+      ]
+    },
+    {
+      "id": "text_50",
+      "role": "body",
+      "text": "my",
+      "bbox": [
+        429.4,
+        312.12,
+        441.81,
+        324.54
+      ]
+    },
+    {
+      "id": "text_51",
+      "role": "body",
+      "text": "opinion",
+      "bbox": [
+        443.38,
+        312.13,
+        455.78,
+        342.17
+      ]
+    },
+    {
+      "id": "text_52",
+      "role": "body",
+      "text": ".",
+      "bbox": [
+        457.36,
+        312.12,
+        469.76,
+        314.71
+      ]
+    },
+    {
+      "id": "text_53",
+      "role": "body",
+      "text": "<EOS>",
+      "bbox": [
+        471.33,
+        312.12,
+        483.74,
+        342.68
+      ]
+    },
+    {
+      "id": "text_54",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        485.31,
+        312.12,
+        497.71,
+        338.55
+      ]
+    },
+    {
+      "id": "text_55",
+      "role": "body",
+      "text": "The",
+      "bbox": [
+        122.08,
+        416.23,
+        134.62,
+        432.47
+      ]
+    },
+    {
+      "id": "text_56",
+      "role": "body",
+      "text": "Law",
+      "bbox": [
+        136.21,
+        415.19,
+        148.75,
+        432.47
+      ]
+    },
+    {
+      "id": "text_57",
+      "role": "body",
+      "text": "will",
+      "bbox": [
+        150.34,
+        419.39,
+        162.89,
+        432.47
+      ]
+    },
+    {
+      "id": "text_58",
+      "role": "body",
+      "text": "never",
+      "bbox": [
+        164.48,
+        408.9,
+        177.02,
+        432.47
+      ]
+    },
+    {
+      "id": "text_59",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        178.61,
+        421.99,
+        191.15,
+        432.47
+      ]
+    },
+    {
+      "id": "text_60",
+      "role": "body",
+      "text": "perfect",
+      "bbox": [
+        192.75,
+        403.66,
+        205.29,
+        432.47
+      ]
+    },
+    {
+      "id": "text_61",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        206.88,
+        429.85,
+        219.42,
+        432.47
+      ]
+    },
+    {
+      "id": "text_62",
+      "role": "body",
+      "text": "but",
+      "bbox": [
+        221.01,
+        419.37,
+        233.55,
+        432.47
+      ]
+    },
+    {
+      "id": "text_63",
+      "role": "body",
+      "text": "its",
+      "bbox": [
+        235.15,
+        423.04,
+        247.69,
+        432.47
+      ]
+    },
+    {
+      "id": "text_64",
+      "role": "body",
+      "text": "application",
+      "bbox": [
+        249.28,
+        387.43,
+        261.82,
+        432.47
+      ]
+    },
+    {
+      "id": "text_65",
+      "role": "body",
+      "text": "should",
+      "bbox": [
+        263.41,
+        404.71,
+        275.95,
+        432.47
+      ]
+    },
+    {
+      "id": "text_66",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        277.55,
+        421.99,
+        290.09,
+        432.47
+      ]
+    },
+    {
+      "id": "text_67",
+      "role": "body",
+      "text": "just",
+      "bbox": [
+        291.68,
+        417.8,
+        304.22,
+        432.47
+      ]
+    },
+    {
+      "id": "text_68",
+      "role": "body",
+      "text": "-",
+      "bbox": [
+        305.81,
+        429.33,
+        318.35,
+        432.47
+      ]
+    },
+    {
+      "id": "text_69",
+      "role": "body",
+      "text": "this",
+      "bbox": [
+        319.95,
+        417.81,
+        332.49,
+        432.47
+      ]
+    },
+    {
+      "id": "text_70",
+      "role": "body",
+      "text": "is",
+      "bbox": [
+        334.08,
+        425.66,
+        346.62,
+        432.47
+      ]
+    },
+    {
+      "id": "text_71",
+      "role": "body",
+      "text": "what",
+      "bbox": [
+        348.21,
+        412.57,
+        360.76,
+        432.47
+      ]
+    },
+    {
+      "id": "text_72",
+      "role": "body",
+      "text": "we",
+      "bbox": [
+        362.35,
+        420.42,
+        374.89,
+        432.47
+      ]
+    },
+    {
+      "id": "text_73",
+      "role": "body",
+      "text": "are",
+      "bbox": [
+        376.48,
+        418.85,
+        389.02,
+        432.47
+      ]
+    },
+    {
+      "id": "text_74",
+      "role": "body",
+      "text": "missing",
+      "bbox": [
+        390.61,
+        400.54,
+        403.16,
+        432.47
+      ]
+    },
+    {
+      "id": "text_75",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        404.75,
+        429.85,
+        417.29,
+        432.47
+      ]
+    },
+    {
+      "id": "text_76",
+      "role": "body",
+      "text": "in",
+      "bbox": [
+        418.88,
+        425.14,
+        431.42,
+        432.47
+      ]
+    },
+    {
+      "id": "text_77",
+      "role": "body",
+      "text": "my",
+      "bbox": [
+        433.02,
+        419.91,
+        445.56,
+        432.47
+      ]
+    },
+    {
+      "id": "text_78",
+      "role": "body",
+      "text": "opinion",
+      "bbox": [
+        447.15,
+        402.09,
+        459.69,
+        432.47
+      ]
+    },
+    {
+      "id": "text_79",
+      "role": "body",
+      "text": ".",
+      "bbox": [
+        461.28,
+        429.85,
+        473.82,
+        432.47
+      ]
+    },
+    {
+      "id": "text_80",
+      "role": "body",
+      "text": "<EOS>",
+      "bbox": [
+        475.42,
+        401.56,
+        487.96,
+        432.47
+      ]
+    },
+    {
+      "id": "text_81",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        489.55,
+        405.74,
+        502.09,
+        432.47
+      ]
+    },
+    {
+      "id": "text_82",
+      "role": "body",
+      "text": "The",
+      "bbox": [
+        122.08,
+        530.46,
+        134.62,
+        546.69
+      ]
+    },
+    {
+      "id": "text_83",
+      "role": "body",
+      "text": "Law",
+      "bbox": [
+        136.21,
+        530.46,
+        148.75,
+        547.74
+      ]
+    },
+    {
+      "id": "text_84",
+      "role": "body",
+      "text": "will",
+      "bbox": [
+        150.34,
+        530.47,
+        162.89,
+        543.54
+      ]
+    },
+    {
+      "id": "text_85",
+      "role": "body",
+      "text": "never",
+      "bbox": [
+        164.48,
+        530.46,
+        177.02,
+        554.03
+      ]
+    },
+    {
+      "id": "text_86",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        178.61,
+        530.46,
+        191.15,
+        540.94
+      ]
+    },
+    {
+      "id": "text_87",
+      "role": "body",
+      "text": "perfect",
+      "bbox": [
+        192.75,
+        530.46,
+        205.29,
+        559.26
+      ]
+    },
+    {
+      "id": "text_88",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        206.88,
+        530.46,
+        219.42,
+        533.08
+      ]
+    },
+    {
+      "id": "text_89",
+      "role": "body",
+      "text": "but",
+      "bbox": [
+        221.01,
+        530.46,
+        233.55,
+        543.56
+      ]
+    },
+    {
+      "id": "text_90",
+      "role": "body",
+      "text": "its",
+      "bbox": [
+        235.15,
+        530.46,
+        247.69,
+        539.88
+      ]
+    },
+    {
+      "id": "text_91",
+      "role": "body",
+      "text": "application",
+      "bbox": [
+        249.28,
+        530.47,
+        261.82,
+        575.51
+      ]
+    },
+    {
+      "id": "text_92",
+      "role": "body",
+      "text": "should",
+      "bbox": [
+        263.41,
+        530.47,
+        275.95,
+        558.22
+      ]
+    },
+    {
+      "id": "text_93",
+      "role": "body",
+      "text": "be",
+      "bbox": [
+        277.55,
+        530.46,
+        290.09,
+        540.94
+      ]
+    },
+    {
+      "id": "text_94",
+      "role": "body",
+      "text": "just",
+      "bbox": [
+        291.68,
+        530.46,
+        304.22,
+        545.12
+      ]
+    },
+    {
+      "id": "text_95",
+      "role": "body",
+      "text": "-",
+      "bbox": [
+        305.81,
+        530.46,
+        318.36,
+        533.6
+      ]
+    },
+    {
+      "id": "text_96",
+      "role": "body",
+      "text": "this",
+      "bbox": [
+        319.95,
+        530.46,
+        332.49,
+        545.12
+      ]
+    },
+    {
+      "id": "text_97",
+      "role": "body",
+      "text": "is",
+      "bbox": [
+        334.08,
+        530.46,
+        346.62,
+        537.26
+      ]
+    },
+    {
+      "id": "text_98",
+      "role": "body",
+      "text": "what",
+      "bbox": [
+        348.21,
+        530.46,
+        360.76,
+        550.36
+      ]
+    },
+    {
+      "id": "text_99",
+      "role": "body",
+      "text": "we",
+      "bbox": [
+        362.35,
+        530.46,
+        374.89,
+        542.51
+      ]
+    },
+    {
+      "id": "text_100",
+      "role": "body",
+      "text": "are",
+      "bbox": [
+        376.48,
+        530.46,
+        389.02,
+        544.08
+      ]
+    },
+    {
+      "id": "text_101",
+      "role": "body",
+      "text": "missing",
+      "bbox": [
+        390.61,
+        530.46,
+        403.16,
+        562.4
+      ]
+    },
+    {
+      "id": "text_102",
+      "role": "body",
+      "text": ",",
+      "bbox": [
+        404.75,
+        530.46,
+        417.29,
+        533.08
+      ]
+    },
+    {
+      "id": "text_103",
+      "role": "body",
+      "text": "in",
+      "bbox": [
+        418.88,
+        530.46,
+        431.42,
+        537.79
+      ]
+    },
+    {
+      "id": "text_104",
+      "role": "body",
+      "text": "my",
+      "bbox": [
+        433.02,
+        530.46,
+        445.56,
+        543.02
+      ]
+    },
+    {
+      "id": "text_105",
+      "role": "body",
+      "text": "opinion",
+      "bbox": [
+        447.15,
+        530.47,
+        459.69,
+        560.85
+      ]
+    },
+    {
+      "id": "text_106",
+      "role": "body",
+      "text": ".",
+      "bbox": [
+        461.28,
+        530.46,
+        473.82,
+        533.08
+      ]
+    },
+    {
+      "id": "text_107",
+      "role": "body",
+      "text": "<EOS>",
+      "bbox": [
+        475.42,
+        530.46,
+        487.96,
+        561.36
+      ]
+    },
+    {
+      "id": "text_108",
+      "role": "body",
+      "text": "<pad>",
+      "bbox": [
+        489.55,
+        530.46,
+        502.09,
+        557.19
+      ]
+    },
+    {
+      "id": "text_109",
+      "role": "body",
+      "text": "Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:\nFull attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5\nand 6. Note that the attentions are very sharp for this word.",
+      "bbox": [
+        108.0,
+        614.28,
+        505.39,
+        646.06
+      ]
+    },
+    {
+      "id": "text_110",
+      "role": "body",
+      "text": "14",
+      "bbox": [
+        301.02,
+        742.33,
+        310.98,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [
+    {
+      "id": "visualization",
+      "source": "extracted_figures/page_14_visualization.png",
+      "caption": "Figure from page 14",
+      "kind": "illustration",
+      "strategy": "preserve_original",
+      "redraw_candidate": false,
+      "reason": "普通插图默认保留原图。"
+    }
+  ],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

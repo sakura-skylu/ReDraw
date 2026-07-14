@@ -1,0 +1,248 @@
+{
+  "page_number": 10,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=21"
+  ],
+  "ocr": {
+    "page_text": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23\nof WSJ)\n\nParser\nTraining\nWSJ 23 F1\nVinyals & Kaiser el al. (2014) [37]\nWSJ only, discriminative\n88.3\nPetrov et al. (2006) [29]\nWSJ only, discriminative\n90.4\nZhu et al. (2013) [40]\nWSJ only, discriminative\n90.4\nDyer et al. (2016) [8]\nWSJ only, discriminative\n91.7\nTransformer (4 layers)\nWSJ only, discriminative\n91.3\nZhu et al. (2013) [40]\nsemi-supervised\n91.3\nHuang & Harper (2009) [14]\nsemi-supervised\n91.3\nMcClosky et al. (2006) [26]\nsemi-supervised\n92.1\nVinyals & Kaiser el al. (2014) [37]\nsemi-supervised\n92.1\nTransformer (4 layers)\nsemi-supervised\n92.7\nLuong et al. (2015) [23]\nmulti-task\n93.0\nDyer et al. (2016) [8]\ngenerative\n93.3\n\nincreased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3\nfor both WSJ only and the semi-supervised setting.\n\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all previously reported models with the exception of the\nRecurrent Neural Network Grammar [8].\n\nIn contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley-\nParser [29] even when training only on the WSJ training set of 40K sentences.\n\n7\nConclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on\nattention, replacing the recurrent layers most commonly used in encoder-decoder architectures with\nmulti-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based\non recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We\nplan to extend the Transformer to problems involving input and output modalities other than text and\nto investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs\nsuch as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/\ntensorflow/tensor2tensor.\n\nAcknowledgements\nWe are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful\ncomments, corrections and inspiration.\n\nReferences\n\n[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint\n\narXiv:1607.06450, 2016.\n\n[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly\n\nlearning to align and translate. CoRR, abs/1409.0473, 2014.\n\n[3] Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le. Massive exploration of neural\n\nmachine translation architectures. CoRR, abs/1703.03906, 2017.\n\n[4] Jianpeng Cheng, Li Dong, and Mirella Lapata. Long short-term memory-networks for machine\n\nreading. arXiv preprint arXiv:1601.06733, 2016.\n\n10",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23\nof WSJ)",
+      "bbox": [
+        107.69,
+        71.28,
+        504.0,
+        92.07
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Parser\nTraining\nWSJ 23 F1\nVinyals & Kaiser el al. (2014) [37]\nWSJ only, discriminative\n88.3\nPetrov et al. (2006) [29]\nWSJ only, discriminative\n90.4\nZhu et al. (2013) [40]\nWSJ only, discriminative\n90.4\nDyer et al. (2016) [8]\nWSJ only, discriminative\n91.7\nTransformer (4 layers)\nWSJ only, discriminative\n91.3\nZhu et al. (2013) [40]\nsemi-supervised\n91.3\nHuang & Harper (2009) [14]\nsemi-supervised\n91.3\nMcClosky et al. (2006) [26]\nsemi-supervised\n92.1\nVinyals & Kaiser el al. (2014) [37]\nsemi-supervised\n92.1\nTransformer (4 layers)\nsemi-supervised\n92.7\nLuong et al. (2015) [23]\nmulti-task\n93.0\nDyer et al. (2016) [8]\ngenerative\n93.3",
+      "bbox": [
+        151.03,
+        94.14,
+        460.97,
+        235.5
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "increased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3\nfor both WSJ only and the semi-supervised setting.",
+      "bbox": [
+        108.0,
+        261.85,
+        504.25,
+        282.95
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "Our results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all previously reported models with the exception of the\nRecurrent Neural Network Grammar [8].",
+      "bbox": [
+        108.0,
+        289.31,
+        505.65,
+        321.16
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley-\nParser [29] even when training only on the WSJ training set of 40K sentences.",
+      "bbox": [
+        108.0,
+        327.53,
+        505.66,
+        348.46
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "7\nConclusion",
+      "bbox": [
+        108.0,
+        364.82,
+        183.07,
+        376.78
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "In this work, we presented the Transformer, the first sequence transduction model based entirely on\nattention, replacing the recurrent layers most commonly used in encoder-decoder architectures with\nmulti-headed self-attention.",
+      "bbox": [
+        108.0,
+        389.1,
+        504.0,
+        420.89
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "For translation tasks, the Transformer can be trained significantly faster than architectures based\non recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperforms even all previously reported ensembles.",
+      "bbox": [
+        108.0,
+        427.24,
+        504.0,
+        470.0
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "We are excited about the future of attention-based models and plan to apply them to other tasks. We\nplan to extend the Transformer to problems involving input and output modalities other than text and\nto investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs\nsuch as images, audio and video. Making generation less sequential is another research goals of ours.",
+      "bbox": [
+        107.53,
+        476.44,
+        505.61,
+        519.1
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "The code we used to train and evaluate our models is available at https://github.com/\ntensorflow/tensor2tensor.",
+      "bbox": [
+        107.69,
+        525.47,
+        505.07,
+        546.66
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "Acknowledgements\nWe are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful\ncomments, corrections and inspiration.",
+      "bbox": [
+        108.0,
+        558.95,
+        504.0,
+        579.99
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "References",
+      "bbox": [
+        108.0,
+        596.35,
+        163.54,
+        608.31
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint",
+      "bbox": [
+        112.98,
+        615.04,
+        504.0,
+        625.12
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "arXiv:1607.06450, 2016.",
+      "bbox": [
+        129.58,
+        625.89,
+        229.75,
+        636.03
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly",
+      "bbox": [
+        112.98,
+        643.95,
+        504.35,
+        653.91
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "learning to align and translate. CoRR, abs/1409.0473, 2014.",
+      "bbox": [
+        129.58,
+        654.68,
+        368.65,
+        664.82
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "[3] Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le. Massive exploration of neural",
+      "bbox": [
+        112.98,
+        672.74,
+        504.0,
+        682.71
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "machine translation architectures. CoRR, abs/1703.03906, 2017.",
+      "bbox": [
+        129.58,
+        683.48,
+        386.9,
+        693.62
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "[4] Jianpeng Cheng, Li Dong, and Mirella Lapata. Long short-term memory-networks for machine",
+      "bbox": [
+        112.98,
+        701.54,
+        504.0,
+        711.5
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "reading. arXiv preprint arXiv:1601.06733, 2016.",
+      "bbox": [
+        129.58,
+        712.27,
+        325.11,
+        722.41
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": "10",
+      "bbox": [
+        301.02,
+        742.33,
+        310.98,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

@@ -1,0 +1,281 @@
+{
+  "page_number": 8,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=24"
+  ],
+  "ocr": {
+    "page_text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\n\nModel\n\nBLEU\nTraining Cost (FLOPs)\n\nEN-DE\nEN-FR\nEN-DE\nEN-FR\nByteNet [18]\n23.75\nDeep-Att + PosUnk [39]\n39.2\n1.0 · 1020\n\nGNMT + RL [38]\n24.6\n39.92\n2.3 · 1019\n1.4 · 1020\n\nConvS2S [9]\n25.16\n40.46\n9.6 · 1018\n1.5 · 1020\n\nMoE [32]\n26.03\n40.56\n2.0 · 1019\n1.2 · 1020\n\nDeep-Att + PosUnk Ensemble [39]\n40.4\n8.0 · 1020\n\nGNMT + RL Ensemble [38]\n26.30\n41.16\n1.8 · 1020\n1.1 · 1021\n\nConvS2S Ensemble [9]\n26.36\n41.29\n7.7 · 1019\n1.2 · 1021\n\nTransformer (base model)\n27.3\n38.1\n3.3 · 1018\n\nTransformer (big)\n28.4\n41.8\n2.3 · 1019\n\nResidual Dropout\nWe apply dropout [33] to the output of each sub-layer, before it is added to the\nsub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPdrop = 0.1.\n\nLabel Smoothing\nDuring training, we employed label smoothing of value ϵls = 0.1 [36]. This\nhurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.\n\n6\nResults\n\n6.1\nMachine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which\nwere written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We\nused beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].\n\nTable 2 summarizes our results and compares our translation quality and training costs to other model\narchitectures from the literature. We estimate the number of floating point operations used to train a\nmodel by multiplying the training time, the number of GPUs used, and an estimate of the sustained\nsingle-precision floating-point capacity of each GPU 5.\n\n6.2\nModel Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model\nin different ways, measuring the change in performance on English-to-German translation on the\n\n5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.\n\n8",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+      "bbox": [
+        107.69,
+        71.2,
+        504.0,
+        92.07
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Model",
+      "bbox": [
+        136.67,
+        106.2,
+        162.68,
+        116.17
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "BLEU\nTraining Cost (FLOPs)",
+      "bbox": [
+        311.02,
+        97.91,
+        475.32,
+        107.88
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "EN-DE\nEN-FR\nEN-DE\nEN-FR\nByteNet [18]\n23.75\nDeep-Att + PosUnk [39]\n39.2\n1.0 · 1020",
+      "bbox": [
+        136.67,
+        113.83,
+        473.1,
+        146.48
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "GNMT + RL [38]\n24.6\n39.92\n2.3 · 1019\n1.4 · 1020",
+      "bbox": [
+        136.67,
+        146.39,
+        473.1,
+        157.86
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "ConvS2S [9]\n25.16\n40.46\n9.6 · 1018\n1.5 · 1020",
+      "bbox": [
+        136.67,
+        157.77,
+        473.1,
+        169.25
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "MoE [32]\n26.03\n40.56\n2.0 · 1019\n1.2 · 1020",
+      "bbox": [
+        136.67,
+        169.16,
+        473.1,
+        180.63
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "Deep-Att + PosUnk Ensemble [39]\n40.4\n8.0 · 1020",
+      "bbox": [
+        136.67,
+        181.79,
+        473.1,
+        193.27
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "GNMT + RL Ensemble [38]\n26.30\n41.16\n1.8 · 1020\n1.1 · 1021",
+      "bbox": [
+        136.67,
+        193.18,
+        473.1,
+        204.65
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "ConvS2S Ensemble [9]\n26.36\n41.29\n7.7 · 1019\n1.2 · 1021",
+      "bbox": [
+        136.67,
+        204.56,
+        473.1,
+        216.03
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "Transformer (base model)\n27.3\n38.1\n3.3 · 1018",
+      "bbox": [
+        136.67,
+        217.69,
+        450.73,
+        229.17
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "Transformer (big)\n28.4\n41.8\n2.3 · 1019",
+      "bbox": [
+        136.67,
+        229.08,
+        447.96,
+        240.55
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "Residual Dropout\nWe apply dropout [33] to the output of each sub-layer, before it is added to the\nsub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPdrop = 0.1.",
+      "bbox": [
+        108.0,
+        273.23,
+        504.0,
+        317.25
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "Label Smoothing\nDuring training, we employed label smoothing of value ϵls = 0.1 [36]. This\nhurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.",
+      "bbox": [
+        108.0,
+        331.14,
+        504.0,
+        352.24
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "6\nResults",
+      "bbox": [
+        108.0,
+        371.29,
+        163.13,
+        383.24
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "6.1\nMachine Translation",
+      "bbox": [
+        108.0,
+        397.27,
+        219.07,
+        407.23
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.",
+      "bbox": [
+        108.0,
+        418.3,
+        504.67,
+        482.73
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.3.",
+      "bbox": [
+        108.0,
+        488.93,
+        505.25,
+        533.11
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "For the base models, we used a single model obtained by averaging the last 5 checkpoints, which\nwere written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We\nused beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].",
+      "bbox": [
+        107.64,
+        538.2,
+        504.0,
+        591.87
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "Table 2 summarizes our results and compares our translation quality and training costs to other model\narchitectures from the literature. We estimate the number of floating point operations used to train a\nmodel by multiplying the training time, the number of GPUs used, and an estimate of the sustained\nsingle-precision floating-point capacity of each GPU 5.",
+      "bbox": [
+        107.69,
+        598.38,
+        504.0,
+        640.99
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": "6.2\nModel Variations",
+      "bbox": [
+        108.0,
+        657.63,
+        203.94,
+        667.59
+      ]
+    },
+    {
+      "id": "text_22",
+      "role": "body",
+      "text": "To evaluate the importance of different components of the Transformer, we varied our base model\nin different ways, measuring the change in performance on English-to-German translation on the",
+      "bbox": [
+        107.69,
+        678.51,
+        504.0,
+        699.48
+      ]
+    },
+    {
+      "id": "text_23",
+      "role": "body",
+      "text": "5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.",
+      "bbox": [
+        120.65,
+        711.66,
+        453.56,
+        722.17
+      ]
+    },
+    {
+      "id": "text_24",
+      "role": "body",
+      "text": "8",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

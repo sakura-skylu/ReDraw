@@ -1,0 +1,193 @@
+{
+  "page_number": 6,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=16"
+  ],
+  "ocr": {
+    "page_text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.\n\nLayer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 · d)\nO(1)\nO(1)\nRecurrent\nO(n · d2)\nO(n)\nO(n)\nConvolutional\nO(k · n · d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r · n · d)\nO(1)\nO(n/r)\n\n3.5\nPositional Encoding\n\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\n\nIn this work, we use sine and cosine functions of different frequencies:\n\nPE(pos,2i) = sin(pos/100002i/dmodel)\n\nPE(pos,2i+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\n\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n\n4\nWhy Self-Attention\n\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi ∈Rd, such as a hidden\n\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\n\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\n\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\n\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n\n6",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.",
+      "bbox": [
+        107.69,
+        71.28,
+        504.0,
+        102.98
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "Layer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 · d)\nO(1)\nO(1)\nRecurrent\nO(n · d2)\nO(n)\nO(n)\nConvolutional\nO(k · n · d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r · n · d)\nO(1)\nO(n/r)",
+      "bbox": [
+        124.55,
+        116.64,
+        487.45,
+        183.82
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "3.5\nPositional Encoding",
+      "bbox": [
+        108.0,
+        213.79,
+        215.2,
+        223.75
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "Since our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].",
+      "bbox": [
+        108.0,
+        233.93,
+        505.25,
+        298.36
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "In this work, we use sine and cosine functions of different frequencies:",
+      "bbox": [
+        108.0,
+        304.79,
+        389.86,
+        314.75
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "PE(pos,2i) = sin(pos/100002i/dmodel)",
+      "bbox": [
+        235.51,
+        336.17,
+        386.31,
+        349.71
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "PE(pos,2i+1) = cos(pos/100002i/dmodel)",
+      "bbox": [
+        225.69,
+        353.04,
+        386.31,
+        366.58
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "where pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.",
+      "bbox": [
+        107.64,
+        377.29,
+        504.34,
+        431.73
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "We also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.",
+      "bbox": [
+        107.53,
+        437.54,
+        504.0,
+        480.24
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "4\nWhy Self-Attention",
+      "bbox": [
+        108.0,
+        496.89,
+        225.04,
+        508.84
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "In this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi ∈Rd, such as a hidden",
+      "bbox": [
+        106.83,
+        521.39,
+        505.65,
+        554.38
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "layer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.",
+      "bbox": [
+        108.0,
+        554.2,
+        504.0,
+        575.06
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "One is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.",
+      "bbox": [
+        108.0,
+        581.48,
+        504.0,
+        602.36
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "The third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.",
+      "bbox": [
+        107.69,
+        608.74,
+        504.0,
+        684.2
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence",
+      "bbox": [
+        107.64,
+        690.7,
+        504.35,
+        722.43
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "6",
+      "bbox": [
+        303.51,
+        742.33,
+        308.49,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}

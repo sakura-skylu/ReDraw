@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通用文档页面图像化重构结果</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f6f2;
+      --paper: #ffffff;
+      --text: #1e252b;
+      --muted: #69727d;
+      --line: #d9dfd2;
+      --accent: #2d6a5f;
+      --accent-soft: #e9f3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 18px;
+      line-height: 1.78;
+      letter-spacing: 0;
+    }
+    article.reader {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 22px 16px 42px;
+    }
+    .phone-page {
+      margin: 0 0 18px;
+      padding: 24px 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      break-inside: avoid;
+    }
+    .phone-page.title-page {
+      padding-top: 34px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.35;
+      color: #162d3a;
+      letter-spacing: 0;
+    }
+    h1 {
+      margin: 0 0 18px;
+      padding: 8px 2px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 2rem;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.34rem;
+    }
+    p {
+      margin: 0 0 15px;
+      overflow-wrap: anywhere;
+    }
+    .source-mark {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .authors {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .reference {
+      color: #3e4851;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .rebuilt-figure {
+      margin: 16px 0 18px;
+    }
+    .rebuilt-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .rebuilt-figure figcaption {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .empty {
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      article.reader { padding: 14px 10px 28px; }
+      .phone-page { padding: 20px 15px; }
+      h1 { font-size: 1.72rem; }
+      h2 { font-size: 1.22rem; }
+    }
+    </style>
+</head>
+<body>
+  <article class="reader">
+    <section class="phone-page title-page"><h1>Attention Is All You Need</h1><p class="authors">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin</p><h2>Abstract</h2><p>The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.</p></section>
+<section class="phone-page complex-layout" data-page="3"><figure class="rebuilt-figure"><img src="extracted_figures/page_3_figure_1.png" alt="Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively."><figcaption>Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.</figcaption></figure><p>The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.</p>
+<h3>3.1 Encoder and Decoder Stacks</h3>
+<p>Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.</p>
+<p>Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.</p>
+<h3>3.2 Attention</h3>
+<p>An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum</p></section>
+  </article>
+</body>
+</html>

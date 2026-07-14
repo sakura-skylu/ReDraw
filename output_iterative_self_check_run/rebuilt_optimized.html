@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>迭代自查优化版</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #16202a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 34px;
+      line-height: 1.62;
+      letter-spacing: 0;
+    }
+    article { width: 100%; margin: 0; padding: 0; }
+    section {
+      break-after: page;
+      page-break-after: always;
+      padding: 0;
+    }
+    h1 {
+      font-size: 70px;
+      line-height: 1.16;
+      margin: 0 0 26px;
+      color: #0f2633;
+    }
+    h2 {
+      font-size: 46px;
+      line-height: 1.24;
+      margin: 0 0 24px;
+      color: #17384a;
+    }
+    h3 {
+      font-size: 38px;
+      line-height: 1.25;
+      margin: 0 0 18px;
+      color: #17384a;
+    }
+    p { margin: 0 0 24px; }
+    .authors { color: #4c5965; font-size: 28px; line-height: 1.48; }
+    .note { color: #65717e; font-size: 24px; }
+    figure {
+      margin: 0 0 26px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid #d8e0e7;
+    }
+    figcaption {
+      margin-top: 16px;
+      color: #536170;
+      font-size: 24px;
+      line-height: 1.35;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<article>
+  <section>
+    <h1>Attention Is All You Need</h1>
+    <p class="authors">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin</p>
+    <h2>Abstract</h2>
+    <p>The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.</p>
+  </section>
+  <section>
+    <figure>
+      <img src="extracted_figures/page_3_figure_1.png" alt="Transformer architecture">
+      <figcaption>Figure 1: The Transformer - model architecture. The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.</figcaption>
+    </figure>
+    <p>The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.</p>
+  </section>
+  <section>
+    <h2>3.1 Encoder and Decoder Stacks</h2>
+    <p>Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.</p>
+  </section>
+  <section>
+    <h3>Decoder</h3>
+    <p>Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.</p>
+    <h2>3.2 Attention</h2>
+    <p>An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum</p>
+  </section>
+</article>
+</body>
+</html>

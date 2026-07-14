@@ -1,0 +1,446 @@
+{
+  "page_number": 11,
+  "page_type": "complex_layout",
+  "classification_reasons": [
+    "text_block_count=39"
+  ],
+  "ocr": {
+    "page_text": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,\n\nand Yoshua Bengio. Learning phrase representations using rnn encoder-decoder for statistical\nmachine translation. CoRR, abs/1406.1078, 2014.\n\n[6] Francois Chollet. Xception: Deep learning with depthwise separable convolutions. arXiv\n\npreprint arXiv:1610.02357, 2016.\n\n[7] Junyoung Chung, Çaglar Gülçehre, Kyunghyun Cho, and Yoshua Bengio. Empirical evaluation\n\nof gated recurrent neural networks on sequence modeling. CoRR, abs/1412.3555, 2014.\n\n[8] Chris Dyer, Adhiguna Kuncoro, Miguel Ballesteros, and Noah A. Smith. Recurrent neural\n\nnetwork grammars. In Proc. of NAACL, 2016.\n\n[9] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N. Dauphin. Convolu-\n\ntional sequence to sequence learning. arXiv preprint arXiv:1705.03122v2, 2017.\n\n[10] Alex Graves.\nGenerating sequences with recurrent neural networks.\narXiv preprint\narXiv:1308.0850, 2013.\n\n[11] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for im-\n\nage recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern\nRecognition, pages 770–778, 2016.\n\n[12] Sepp Hochreiter, Yoshua Bengio, Paolo Frasconi, and Jürgen Schmidhuber. Gradient flow in\n\nrecurrent nets: the difficulty of learning long-term dependencies, 2001.\n\n[13] Sepp Hochreiter and Jürgen Schmidhuber. Long short-term memory. Neural computation,\n\n9(8):1735–1780, 1997.\n\n[14] Zhongqiang Huang and Mary Harper. Self-training PCFG grammars with latent annotations\n\nacross languages. In Proceedings of the 2009 Conference on Empirical Methods in Natural\nLanguage Processing, pages 832–841. ACL, August 2009.\n\n[15] Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring\n\nthe limits of language modeling. arXiv preprint arXiv:1602.02410, 2016.\n\n[16] Łukasz Kaiser and Samy Bengio. Can active memory replace attention? In Advances in Neural\n\nInformation Processing Systems, (NIPS), 2016.\n\n[17] Łukasz Kaiser and Ilya Sutskever. Neural GPUs learn algorithms. In International Conference\n\non Learning Representations (ICLR), 2016.\n\n[18] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, and Ko-\n\nray Kavukcuoglu. Neural machine translation in linear time. arXiv preprint arXiv:1610.10099v2,\n2017.\n\n[19] Yoon Kim, Carl Denton, Luong Hoang, and Alexander M. Rush. Structured attention networks.\n\nIn International Conference on Learning Representations, 2017.\n\n[20] Diederik Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In ICLR, 2015.\n\n[21] Oleksii Kuchaiev and Boris Ginsburg. Factorization tricks for LSTM networks. arXiv preprint\n\narXiv:1703.10722, 2017.\n\n[22] Zhouhan Lin, Minwei Feng, Cicero Nogueira dos Santos, Mo Yu, Bing Xiang, Bowen\n\nZhou, and Yoshua Bengio. A structured self-attentive sentence embedding. arXiv preprint\narXiv:1703.03130, 2017.\n\n[23] Minh-Thang Luong, Quoc V. Le, Ilya Sutskever, Oriol Vinyals, and Lukasz Kaiser. Multi-task\n\nsequence to sequence learning. arXiv preprint arXiv:1511.06114, 2015.\n\n[24] Minh-Thang Luong, Hieu Pham, and Christopher D Manning. Effective approaches to attention-\n\nbased neural machine translation. arXiv preprint arXiv:1508.04025, 2015.\n\n11",
+    "note": "第一版使用 PDF 文本层模拟 OCR 结果。"
+  },
+  "title": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,",
+  "body_blocks": [
+    {
+      "id": "text_1",
+      "role": "body",
+      "text": "[5] Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Fethi Bougares, Holger Schwenk,",
+      "bbox": [
+        112.98,
+        74.33,
+        505.24,
+        84.39
+      ]
+    },
+    {
+      "id": "text_2",
+      "role": "body",
+      "text": "and Yoshua Bengio. Learning phrase representations using rnn encoder-decoder for statistical\nmachine translation. CoRR, abs/1406.1078, 2014.",
+      "bbox": [
+        129.58,
+        85.31,
+        504.0,
+        106.19
+      ]
+    },
+    {
+      "id": "text_3",
+      "role": "body",
+      "text": "[6] Francois Chollet. Xception: Deep learning with depthwise separable convolutions. arXiv",
+      "bbox": [
+        112.98,
+        115.77,
+        504.0,
+        126.01
+      ]
+    },
+    {
+      "id": "text_4",
+      "role": "body",
+      "text": "preprint arXiv:1610.02357, 2016.",
+      "bbox": [
+        129.58,
+        126.76,
+        264.53,
+        136.9
+      ]
+    },
+    {
+      "id": "text_5",
+      "role": "body",
+      "text": "[7] Junyoung Chung, Çaglar Gülçehre, Kyunghyun Cho, and Yoshua Bengio. Empirical evaluation",
+      "bbox": [
+        112.98,
+        146.74,
+        504.0,
+        156.7
+      ]
+    },
+    {
+      "id": "text_6",
+      "role": "body",
+      "text": "of gated recurrent neural networks on sequence modeling. CoRR, abs/1412.3555, 2014.",
+      "bbox": [
+        129.58,
+        157.47,
+        478.88,
+        167.61
+      ]
+    },
+    {
+      "id": "text_7",
+      "role": "body",
+      "text": "[8] Chris Dyer, Adhiguna Kuncoro, Miguel Ballesteros, and Noah A. Smith. Recurrent neural",
+      "bbox": [
+        112.98,
+        177.37,
+        504.0,
+        187.43
+      ]
+    },
+    {
+      "id": "text_8",
+      "role": "body",
+      "text": "network grammars. In Proc. of NAACL, 2016.",
+      "bbox": [
+        129.58,
+        188.18,
+        313.3,
+        198.32
+      ]
+    },
+    {
+      "id": "text_9",
+      "role": "body",
+      "text": "[9] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N. Dauphin. Convolu-",
+      "bbox": [
+        112.98,
+        208.11,
+        505.65,
+        218.13
+      ]
+    },
+    {
+      "id": "text_10",
+      "role": "body",
+      "text": "tional sequence to sequence learning. arXiv preprint arXiv:1705.03122v2, 2017.",
+      "bbox": [
+        129.58,
+        218.89,
+        450.72,
+        229.03
+      ]
+    },
+    {
+      "id": "text_11",
+      "role": "body",
+      "text": "[10] Alex Graves.\nGenerating sequences with recurrent neural networks.\narXiv preprint\narXiv:1308.0850, 2013.",
+      "bbox": [
+        108.0,
+        238.61,
+        504.0,
+        259.74
+      ]
+    },
+    {
+      "id": "text_12",
+      "role": "body",
+      "text": "[11] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for im-",
+      "bbox": [
+        108.0,
+        269.5,
+        505.65,
+        279.56
+      ]
+    },
+    {
+      "id": "text_13",
+      "role": "body",
+      "text": "age recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern\nRecognition, pages 770–778, 2016.",
+      "bbox": [
+        129.27,
+        280.23,
+        504.0,
+        301.36
+      ]
+    },
+    {
+      "id": "text_14",
+      "role": "body",
+      "text": "[12] Sepp Hochreiter, Yoshua Bengio, Paolo Frasconi, and Jürgen Schmidhuber. Gradient flow in",
+      "bbox": [
+        108.0,
+        311.14,
+        504.0,
+        321.18
+      ]
+    },
+    {
+      "id": "text_15",
+      "role": "body",
+      "text": "recurrent nets: the difficulty of learning long-term dependencies, 2001.",
+      "bbox": [
+        129.58,
+        322.11,
+        412.15,
+        332.07
+      ]
+    },
+    {
+      "id": "text_16",
+      "role": "body",
+      "text": "[13] Sepp Hochreiter and Jürgen Schmidhuber. Long short-term memory. Neural computation,",
+      "bbox": [
+        108.0,
+        341.65,
+        505.25,
+        351.89
+      ]
+    },
+    {
+      "id": "text_17",
+      "role": "body",
+      "text": "9(8):1735–1780, 1997.",
+      "bbox": [
+        129.58,
+        352.82,
+        221.18,
+        362.78
+      ]
+    },
+    {
+      "id": "text_18",
+      "role": "body",
+      "text": "[14] Zhongqiang Huang and Mary Harper. Self-training PCFG grammars with latent annotations",
+      "bbox": [
+        108.0,
+        372.54,
+        504.0,
+        382.6
+      ]
+    },
+    {
+      "id": "text_19",
+      "role": "body",
+      "text": "across languages. In Proceedings of the 2009 Conference on Empirical Methods in Natural\nLanguage Processing, pages 832–841. ACL, August 2009.",
+      "bbox": [
+        129.3,
+        383.27,
+        504.0,
+        404.4
+      ]
+    },
+    {
+      "id": "text_20",
+      "role": "body",
+      "text": "[15] Rafal Jozefowicz, Oriol Vinyals, Mike Schuster, Noam Shazeer, and Yonghui Wu. Exploring",
+      "bbox": [
+        108.0,
+        414.19,
+        504.0,
+        424.21
+      ]
+    },
+    {
+      "id": "text_21",
+      "role": "body",
+      "text": "the limits of language modeling. arXiv preprint arXiv:1602.02410, 2016.",
+      "bbox": [
+        129.58,
+        424.97,
+        421.98,
+        435.11
+      ]
+    },
+    {
+      "id": "text_22",
+      "role": "body",
+      "text": "[16] Łukasz Kaiser and Samy Bengio. Can active memory replace attention? In Advances in Neural",
+      "bbox": [
+        108.0,
+        444.84,
+        504.0,
+        454.91
+      ]
+    },
+    {
+      "id": "text_23",
+      "role": "body",
+      "text": "Information Processing Systems, (NIPS), 2016.",
+      "bbox": [
+        129.41,
+        455.68,
+        317.4,
+        465.82
+      ]
+    },
+    {
+      "id": "text_24",
+      "role": "body",
+      "text": "[17] Łukasz Kaiser and Ilya Sutskever. Neural GPUs learn algorithms. In International Conference",
+      "bbox": [
+        108.0,
+        475.51,
+        504.0,
+        485.62
+      ]
+    },
+    {
+      "id": "text_25",
+      "role": "body",
+      "text": "on Learning Representations (ICLR), 2016.",
+      "bbox": [
+        129.58,
+        486.39,
+        303.0,
+        496.53
+      ]
+    },
+    {
+      "id": "text_26",
+      "role": "body",
+      "text": "[18] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves, and Ko-",
+      "bbox": [
+        108.0,
+        506.37,
+        505.65,
+        516.33
+      ]
+    },
+    {
+      "id": "text_27",
+      "role": "body",
+      "text": "ray Kavukcuoglu. Neural machine translation in linear time. arXiv preprint arXiv:1610.10099v2,\n2017.",
+      "bbox": [
+        129.58,
+        517.18,
+        505.24,
+        538.15
+      ]
+    },
+    {
+      "id": "text_28",
+      "role": "body",
+      "text": "[19] Yoon Kim, Carl Denton, Luong Hoang, and Alexander M. Rush. Structured attention networks.",
+      "bbox": [
+        108.0,
+        547.98,
+        505.75,
+        557.95
+      ]
+    },
+    {
+      "id": "text_29",
+      "role": "body",
+      "text": "In International Conference on Learning Representations, 2017.",
+      "bbox": [
+        129.58,
+        558.72,
+        386.19,
+        568.86
+      ]
+    },
+    {
+      "id": "text_30",
+      "role": "body",
+      "text": "[20] Diederik Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In ICLR, 2015.",
+      "bbox": [
+        108.0,
+        578.56,
+        505.75,
+        588.66
+      ]
+    },
+    {
+      "id": "text_31",
+      "role": "body",
+      "text": "[21] Oleksii Kuchaiev and Boris Ginsburg. Factorization tricks for LSTM networks. arXiv preprint",
+      "bbox": [
+        108.0,
+        598.35,
+        504.0,
+        608.46
+      ]
+    },
+    {
+      "id": "text_32",
+      "role": "body",
+      "text": "arXiv:1703.10722, 2017.",
+      "bbox": [
+        129.58,
+        609.23,
+        229.75,
+        619.37
+      ]
+    },
+    {
+      "id": "text_33",
+      "role": "body",
+      "text": "[22] Zhouhan Lin, Minwei Feng, Cicero Nogueira dos Santos, Mo Yu, Bing Xiang, Bowen",
+      "bbox": [
+        108.0,
+        629.13,
+        504.0,
+        639.19
+      ]
+    },
+    {
+      "id": "text_34",
+      "role": "body",
+      "text": "Zhou, and Yoshua Bengio. A structured self-attentive sentence embedding. arXiv preprint\narXiv:1703.03130, 2017.",
+      "bbox": [
+        129.58,
+        639.86,
+        504.0,
+        660.99
+      ]
+    },
+    {
+      "id": "text_35",
+      "role": "body",
+      "text": "[23] Minh-Thang Luong, Quoc V. Le, Ilya Sutskever, Oriol Vinyals, and Lukasz Kaiser. Multi-task",
+      "bbox": [
+        108.0,
+        670.83,
+        504.25,
+        680.79
+      ]
+    },
+    {
+      "id": "text_36",
+      "role": "body",
+      "text": "sequence to sequence learning. arXiv preprint arXiv:1511.06114, 2015.",
+      "bbox": [
+        129.58,
+        681.56,
+        416.13,
+        691.7
+      ]
+    },
+    {
+      "id": "text_37",
+      "role": "body",
+      "text": "[24] Minh-Thang Luong, Hieu Pham, and Christopher D Manning. Effective approaches to attention-",
+      "bbox": [
+        108.0,
+        701.54,
+        505.65,
+        711.5
+      ]
+    },
+    {
+      "id": "text_38",
+      "role": "body",
+      "text": "based neural machine translation. arXiv preprint arXiv:1508.04025, 2015.",
+      "bbox": [
+        129.58,
+        712.27,
+        426.1,
+        722.41
+      ]
+    },
+    {
+      "id": "text_39",
+      "role": "body",
+      "text": "11",
+      "bbox": [
+        301.02,
+        742.33,
+        310.98,
+        752.3
+      ]
+    }
+  ],
+  "image_blocks": [],
+  "recommended_reflow": "按标题、正文块、关键插图的顺序重组为手机单列页面；后续可替换为多模态大模型生成更精细的重排方案。",
+  "image_processing_strategy": "普通插图默认保留原图；流程图、架构图、示意图可标记为 redraw_candidate；数据图表不自动重绘，只保留原图，避免数据失真。"
+}
