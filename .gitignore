@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+
+# Local rendering and validation artifacts
+/tmp/
+/output/pdf/
+/output_hybrid/
+/output_three_model_hybrid/
+

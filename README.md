@@ -137,6 +137,33 @@ $env:SEEDANCE_MODEL="你的 Seedance 模型名"
 - `SEEDANCE_API_BASE`：Seedance 图片生成接口地址。若以 `/v1` 或 `/api/v3` 结尾，程序会自动补 `/images/generations`。
 - `SEEDANCE_MODEL`：Seedance/图片大模型模型名。
 
+### 启用高准确度混合链路
+
+混合模式把语义决策和最终渲染分开：
+
+1. Qwen 多模态模型查看页面截图并识别标题、正文、表格、公式、插图、书衣面板和漫画画格。
+2. Qwen 生成带 `source_page`、内容块 ID 和归一化 `crop_box` 的分页方案。
+3. 程序校验内容块覆盖率、裁切区域覆盖率、重复裁切和漫画/书衣的结构约束；失败时触发模型自纠错或确定性安全回退。
+4. 文字、数字、表格和公式由本地 PDF 引擎使用原始内容块渲染，模型不能改写正文。
+5. 数据图表和带文字的视觉内容保留原图；图片模型只处理明确标记为安全的普通插画。
+6. 最终生成 `hybrid_validation.json`，记录文本块、图片块和源页面裁切覆盖率。
+
+运行命令：
+
+```powershell
+.\.venv\Scripts\python.exe .\main.py input.pdf --llm-analysis --llm-pages all --llm-layout --image-render hybrid --require-llm --out output_hybrid
+```
+
+除 Qwen 配置外，混合模式的图片模型步骤仍需要：
+
+```powershell
+$env:SEEDANCE_API_KEY="你的图片模型 API key"
+$env:SEEDANCE_API_BASE="图片生成 endpoint"
+$env:SEEDANCE_MODEL="图片模型名"
+```
+
+若页面中的所有视觉内容都包含原稿文字、数据或叙事画格，安全策略会将其全部标记为 `preserve_original`，图片生成阶段不会替换这些素材。
+
 如果单页模型请求失败，程序会在对应 `layout_instruction.json` 中写入 `llm_analysis.status=fallback_to_rules`，并保留本地规则结果继续生成 HTML 和 PDF。
 
 ## 输出结构

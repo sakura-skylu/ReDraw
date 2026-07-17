@@ -1,0 +1,112 @@
+{
+  "source": "multi_asset_reflow/sources/book_there_is_confusion.png",
+  "strategy": "logical_panel_pagination",
+  "page_size": [
+    941,
+    1672
+  ],
+  "reading_order": [
+    "front_cover",
+    "front_flap",
+    "spine",
+    "back_cover",
+    "back_flap"
+  ],
+  "panels": [
+    {
+      "id": "front_cover",
+      "label": "正封面",
+      "reading_order": 1,
+      "box": [
+        0.527,
+        0.0,
+        0.817,
+        1.0
+      ],
+      "pixel_box": [
+        3889,
+        0,
+        6029,
+        3077
+      ],
+      "output": "multi_asset_reflow/mobile/02_book_sequence/01_front_cover.png",
+      "content_policy": "lossless_panel_crop_no_generated_text"
+    },
+    {
+      "id": "front_flap",
+      "label": "作者折口",
+      "reading_order": 2,
+      "box": [
+        0.804,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "pixel_box": [
+        5934,
+        0,
+        7380,
+        3077
+      ],
+      "output": "multi_asset_reflow/mobile/02_book_sequence/02_front_flap.png",
+      "content_policy": "lossless_panel_crop_no_generated_text"
+    },
+    {
+      "id": "spine",
+      "label": "书脊",
+      "reading_order": 3,
+      "box": [
+        0.458,
+        0.0,
+        0.545,
+        1.0
+      ],
+      "pixel_box": [
+        3380,
+        0,
+        4022,
+        3077
+      ],
+      "output": "multi_asset_reflow/mobile/02_book_sequence/03_spine.png",
+      "content_policy": "lossless_panel_crop_no_generated_text"
+    },
+    {
+      "id": "back_cover",
+      "label": "封底推荐",
+      "reading_order": 4,
+      "box": [
+        0.185,
+        0.0,
+        0.475,
+        1.0
+      ],
+      "pixel_box": [
+        1365,
+        0,
+        3506,
+        3077
+      ],
+      "output": "multi_asset_reflow/mobile/02_book_sequence/04_back_cover.png",
+      "content_policy": "lossless_panel_crop_no_generated_text"
+    },
+    {
+      "id": "back_flap",
+      "label": "书评折口",
+      "reading_order": 5,
+      "box": [
+        0.0,
+        0.0,
+        0.198,
+        1.0
+      ],
+      "pixel_box": [
+        0,
+        0,
+        1461,
+        3077
+      ],
+      "output": "multi_asset_reflow/mobile/02_book_sequence/05_back_flap.png",
+      "content_policy": "lossless_panel_crop_no_generated_text"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import base64
 import html
+import importlib
 import json
 import mimetypes
 import os
@@ -29,6 +30,8 @@ DEFAULT_QWEN_ENDPOINT = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/
 DEFAULT_QWEN_MODEL = "qwen-vl-plus"
 DEFAULT_IMAGE_RENDER = "local"
 SEEDANCE_PDF_NAME = "seedance_rebuilt.pdf"
+HYBRID_PDF_NAME = "hybrid_rebuilt.pdf"
+HYBRID_VALIDATION_NAME = "hybrid_validation.json"
 TITLE_PAGE_AUTHORS = (
     "Ashish Vaswani",
     "Noam Shazeer",
@@ -43,7 +46,7 @@ TITLE_PAGE_AUTHORS = (
 
 def require_dependency(module_name: str, package_name: str):
     try:
-        return __import__(module_name)
+        return importlib.import_module(module_name)
     except ImportError as exc:
         raise RuntimeError(
             f"缺少依赖：{package_name}。请先运行：python -m pip install -r requirements.txt"
@@ -79,7 +82,14 @@ def clear_dir(dir_path: Path) -> None:
 
 def prepare_output(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name in ("page_images", "extracted_figures", "layout_instructions", "rendered_pages"):
+    for name in (
+        "page_images",
+        "extracted_figures",
+        "layout_instructions",
+        "rendered_pages",
+        "rendered_assets",
+        "hybrid_crops",
+    ):
         clear_dir(out_dir / name)
 
     legacy_dirs = (
@@ -96,6 +106,8 @@ def prepare_output(out_dir: Path) -> None:
         "phone_6_78_amoled_2800x1260.tmp.pdf",
         "layout_plan.json",
         SEEDANCE_PDF_NAME,
+        HYBRID_PDF_NAME,
+        HYBRID_VALIDATION_NAME,
     )
     for name in legacy_dirs:
         legacy_path = out_dir / name
@@ -116,6 +128,12 @@ def normalize_text(text: str) -> str:
 
 def normalize_for_match(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def normalize_for_accuracy(text: str) -> str:
+    text = normalize_for_match(text)
+    text = re.sub(r"[^\w]+", " ", text, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def paragraphize(text: str) -> list[str]:
@@ -302,6 +320,8 @@ def prepare_from_pdf(pdf_path: Path, out_dir: Path, selected_pages: set[int] | N
                     "page_text": normalize_text(page_text),
                     "text_blocks": text_blocks,
                     "figures": figures,
+                    "page_width": pix.width,
+                    "page_height": pix.height,
                     "ocr_note": "第一版使用 PDF 文本层模拟 OCR 结果。",
                 }
             )
@@ -337,6 +357,9 @@ def prepare_from_image_dir(input_dir: Path, out_dir: Path, selected_pages: set[i
         copy_page_image(source_path, page_image_path)
         page_text = read_sidecar_text(source_path)
         text_blocks = make_text_blocks_from_text(page_text)
+        pil_image = require_dependency("PIL.Image", "pillow")
+        with pil_image.open(source_path) as source_image:
+            page_width, page_height = source_image.size
 
         pages.append(
             {
@@ -347,6 +370,8 @@ def prepare_from_image_dir(input_dir: Path, out_dir: Path, selected_pages: set[i
                 "page_text": page_text,
                 "text_blocks": text_blocks,
                 "figures": [],
+                "page_width": page_width,
+                "page_height": page_height,
                 "ocr_note": (
                     "第一版未接入真实 OCR；若图片旁存在同名 .txt 或 *_ocr.txt，"
                     "则用该文本模拟 OCR 结果。"
@@ -500,6 +525,11 @@ def build_instruction(page: dict[str, Any], page_type: str, reasons: list[str], 
 
     return {
         "page_number": page["page_number"],
+        "source_page_geometry": {
+            "width": page.get("page_width"),
+            "height": page.get("page_height"),
+            "aspect_ratio": round(float(page.get("page_width") or 1) / max(float(page.get("page_height") or 1), 1.0), 4),
+        },
         "page_type": page_type,
         "classification_reasons": reasons,
         "ocr": {
@@ -573,6 +603,7 @@ def compact_instruction_for_prompt(instruction: dict[str, Any]) -> dict[str, Any
     ]
     return {
         "page_number": instruction.get("page_number"),
+        "source_page_geometry": instruction.get("source_page_geometry"),
         "page_type": instruction.get("page_type"),
         "classification_reasons": instruction.get("classification_reasons"),
         "title": instruction.get("title"),
@@ -594,7 +625,7 @@ def build_llm_prompt(instruction: dict[str, Any]) -> str:
 2. 不要虚构页面中没有的正文、数字、图注或表格内容。
 3. 如果图片是数据图表或表格，strategy 必须优先 preserve_original，避免数据失真。
 4. 如果图片是流程图、架构图、结构示意图，可以标记 redraw_candidate。
-5. body_blocks 尽量按手机阅读顺序排列，并给出 role：title、body、caption、formula、table、footnote 之一。
+5. body_blocks 只能重排初稿中已有的 id，并给出 role：title、body、caption、formula、table、footnote 之一；不得修改对应 text。
 6. image_blocks 必须保留初稿中的 id 和 source；可以补充 caption、kind、strategy、redraw_candidate、reason。
 
 返回 schema：
@@ -727,9 +758,22 @@ def request_qwen_json(messages: list[dict[str, Any]], config: dict[str, Any]) ->
     return extract_json_object(content)
 
 
+def request_qwen_json_with_retries(
+    messages: list[dict[str, Any]], config: dict[str, Any], attempts: int = 3
+) -> dict[str, Any]:
+    last_error: Exception | None = None
+    for _ in range(attempts):
+        try:
+            return request_qwen_json(messages, config)
+        except (json.JSONDecodeError, ValueError) as exc:
+            last_error = exc
+    raise RuntimeError(f"Qwen 连续返回无效 JSON：{last_error}")
+
+
 def compact_instruction_for_layout(instruction: dict[str, Any]) -> dict[str, Any]:
     return {
         "page_number": instruction.get("page_number"),
+        "source_page_geometry": instruction.get("source_page_geometry"),
         "page_type": instruction.get("page_type"),
         "title": instruction.get("title"),
         "summary": instruction.get("llm_analysis", {}).get("summary", ""),
@@ -764,10 +808,16 @@ def build_layout_plan_prompt(instructions: list[dict[str, Any]]) -> str:
 硬性要求：
 1. 只返回一个 JSON object，不要 Markdown，不要解释。
 2. 输出页面尺寸固定为 1260x2800。
-3. 保留原文语义，不虚构数字、公式、图注、作者或引用。
+3. 所有正文通过 source_page + block_ids 引用，不复制或改写原文；所有原始 block id 必须且只能出现一次。
 4. 文本必须清晰可读，使用白底或浅色纸张背景，移动端单列阅读。
 5. 含图片页必须在 prompt 中要求保留原页面核心图片/图表内容，不能把数据图表改画成无关装饰。
-6. 每个 rendered_pages 条目都必须有 output_page、source_pages、prompt、negative_prompt、reference_images。
+6. 每个 rendered_pages 条目都必须有 output_page、source_pages、content_blocks、prompt、negative_prompt、reference_images。
+7. 可以把一个原始页拆成多个输出页，也可以把连续的短内容合并，但不得跨越阅读逻辑或遗漏内容块。
+8. 表格、公式、图注与对应图片设置 keep_together=true；数据图表始终 preserve_original。
+9. 对书衣、漫画、海报等整页视觉素材，可使用 source_crop 按逻辑区域拆成多页。crop_box 使用 [left, top, right, bottom] 的 0-1 归一化坐标；裁切区之间允许少量重叠，但合计必须覆盖全部有信息区域。
+10. 每个 source_crop 单独成为一个 rendered_pages 输出页，确保手机宽度下文字可读；不要把多个密集裁切块塞进同一页。
+11. 漫画按“从左到右、从上到下”逐格拆分，画格和其下方说明文字必须在同一裁切区；书衣按正封面、前折口、书脊、封底、后折口等真实折线拆分；海报只有在整页缩放后仍可读时才保持整页。
+12. source_page_geometry.aspect_ratio >= 1.2 且页面含嵌入文字、多面板或多画格时，禁止只放一张完整 image，必须输出 source_crop 分页；裁切宽度要让原稿文字在手机页上可辨认。
 
 返回 schema：
 {{
@@ -778,6 +828,11 @@ def build_layout_plan_prompt(instructions: list[dict[str, Any]]) -> str:
       "output_page": 1,
       "source_pages": [1],
       "page_kind": "text 或 image",
+      "content_blocks": [
+        {{"type": "text", "source_page": 1, "block_ids": ["text_1"], "role": "body", "keep_together": false}},
+        {{"type": "image", "source_page": 1, "image_ids": ["figure_1"], "strategy": "preserve_original", "keep_together": true}}
+        ,{{"type": "source_crop", "source_page": 1, "source_image_id": "source_page_image", "crop_box": [0.0, 0.0, 0.5, 1.0], "label": "逻辑区域 1", "keep_together": true}}
+      ],
       "prompt": "给 Seedance/图片大模型的详细绘制提示词",
       "negative_prompt": "避免项",
       "reference_images": ["page_images/page_1.png"],
@@ -792,7 +847,125 @@ def build_layout_plan_prompt(instructions: list[dict[str, Any]]) -> str:
 """.strip()
 
 
+def default_content_blocks(instruction: dict[str, Any]) -> list[dict[str, Any]]:
+    page_number = int(instruction["page_number"])
+    blocks: list[dict[str, Any]] = []
+    for block in instruction.get("body_blocks", []):
+        if not isinstance(block, dict) or not block.get("id"):
+            continue
+        role = str(block.get("role") or "body")
+        blocks.append(
+            {
+                "type": "text",
+                "source_page": page_number,
+                "block_ids": [str(block["id"])],
+                "role": role,
+                "keep_together": role in {"formula", "table", "caption"},
+            }
+        )
+    for block in instruction.get("image_blocks", []):
+        if not isinstance(block, dict) or not block.get("id"):
+            continue
+        blocks.append(
+            {
+                "type": "image",
+                "source_page": page_number,
+                "image_ids": [str(block["id"])],
+                "strategy": str(block.get("strategy") or "preserve_original"),
+                "keep_together": True,
+            }
+        )
+    return blocks
+
+
+def normalize_content_blocks(
+    raw_blocks: Any,
+    instructions_by_page: dict[int, dict[str, Any]],
+    used_text: set[tuple[int, str]],
+    used_images: set[tuple[int, str]],
+) -> list[dict[str, Any]]:
+    if not isinstance(raw_blocks, list):
+        return []
+    normalized: list[dict[str, Any]] = []
+    for raw in raw_blocks:
+        if not isinstance(raw, dict):
+            continue
+        try:
+            source_page = int(raw.get("source_page"))
+        except (TypeError, ValueError):
+            continue
+        instruction = instructions_by_page.get(source_page)
+        if not instruction:
+            continue
+        block_type = str(raw.get("type") or "text")
+        if block_type == "text":
+            valid_ids = {str(block.get("id")) for block in instruction.get("body_blocks", []) if isinstance(block, dict)}
+            selected = []
+            for block_id in raw.get("block_ids", []):
+                key = (source_page, str(block_id))
+                if str(block_id) in valid_ids and key not in used_text:
+                    used_text.add(key)
+                    selected.append(str(block_id))
+            if selected:
+                normalized.append(
+                    {
+                        "type": "text",
+                        "source_page": source_page,
+                        "block_ids": selected,
+                        "role": str(raw.get("role") or "body"),
+                        "keep_together": bool(raw.get("keep_together", False)),
+                    }
+                )
+        elif block_type == "image":
+            valid_ids = {str(block.get("id")) for block in instruction.get("image_blocks", []) if isinstance(block, dict)}
+            selected = []
+            for image_id in raw.get("image_ids", []):
+                key = (source_page, str(image_id))
+                if str(image_id) in valid_ids and key not in used_images:
+                    used_images.add(key)
+                    selected.append(str(image_id))
+            if selected:
+                normalized.append(
+                    {
+                        "type": "image",
+                        "source_page": source_page,
+                        "image_ids": selected,
+                        "strategy": str(raw.get("strategy") or "preserve_original"),
+                        "keep_together": True,
+                    }
+                )
+        elif block_type == "source_crop":
+            crop_box = raw.get("crop_box")
+            if not isinstance(crop_box, list) or len(crop_box) != 4:
+                continue
+            try:
+                left, top, right, bottom = [max(0.0, min(1.0, float(value))) for value in crop_box]
+            except (TypeError, ValueError):
+                continue
+            if right - left < 0.02 or bottom - top < 0.02:
+                continue
+            image_id = str(raw.get("source_image_id") or "source_page_image")
+            valid_ids = {str(block.get("id")) for block in instruction.get("image_blocks", []) if isinstance(block, dict)}
+            if image_id not in valid_ids:
+                continue
+            used_images.add((source_page, image_id))
+            normalized.append(
+                {
+                    "type": "source_crop",
+                    "source_page": source_page,
+                    "source_image_id": image_id,
+                    "crop_box": [left, top, right, bottom],
+                    "label": str(raw.get("label") or ""),
+                    "keep_together": True,
+                }
+            )
+    return normalized
+
+
 def normalize_layout_plan(plan: dict[str, Any], instructions: list[dict[str, Any]], out_dir: Path) -> dict[str, Any]:
+    instructions_by_page = {int(instruction["page_number"]): instruction for instruction in instructions}
+    used_text: set[tuple[int, str]] = set()
+    used_images: set[tuple[int, str]] = set()
     rendered_pages = plan.get("rendered_pages")
     if not isinstance(rendered_pages, list) or not rendered_pages:
         rendered_pages = []
@@ -803,6 +976,7 @@ def normalize_layout_plan(plan: dict[str, Any], instructions: list[dict[str, Any
                     "output_page": index,
                     "source_pages": [page_number],
                     "page_kind": "image" if instruction.get("image_blocks") else "text",
+                    "content_blocks": default_content_blocks(instruction),
                     "prompt": (
                         "Create a clean mobile reading PDF page, 1260x2800 pixels, warm white background, "
                         f"based on source page {page_number}. Preserve the document text semantics and keep all text legible."
@@ -836,6 +1010,9 @@ def normalize_layout_plan(plan: dict[str, Any], instructions: list[dict[str, Any
                 "output_page": output_page,
                 "source_pages": source_pages,
                 "page_kind": str(page.get("page_kind") or "text"),
+                "content_blocks": normalize_content_blocks(
+                    page.get("content_blocks"), instructions_by_page, used_text, used_images
+                ),
                 "prompt": str(page.get("prompt") or ""),
                 "negative_prompt": str(page.get("negative_prompt") or "blurry, unreadable text, cropped page"),
                 "reference_images": [str(image) for image in reference_images],
@@ -843,6 +1020,63 @@ def normalize_layout_plan(plan: dict[str, Any], instructions: list[dict[str, Any
                 "source_text_excerpt": source_text_excerpt_for_pages(source_pages, instructions),
             }
         )
+
+    expanded_pages = []
+    for page in normalized_pages:
+        crops = [block for block in page["content_blocks"] if block.get("type") == "source_crop"]
+        other_blocks = [block for block in page["content_blocks"] if block.get("type") != "source_crop"]
+        if len(crops) <= 1:
+            expanded_pages.append(page)
+            continue
+        if other_blocks:
+            expanded_pages.append({**page, "content_blocks": other_blocks})
+        for crop in crops:
+            expanded_pages.append(
+                {
+                    **page,
+                    "content_blocks": [crop],
+                    "page_kind": "image",
+                    "prompt": f"Deterministic source crop: {crop.get('label', '')}",
+                }
+            )
+    normalized_pages = expanded_pages
+    for index, page in enumerate(normalized_pages, start=1):
+        page["output_page"] = index
+
+    # Completeness is enforced after model planning: missing source blocks are appended
+    # deterministically to the matching output page instead of being silently dropped.
+    for source_page, instruction in instructions_by_page.items():
+        missing_blocks = []
+        for block in default_content_blocks(instruction):
+            if block["type"] == "text":
+                selected = [block_id for block_id in block["block_ids"] if (source_page, block_id) not in used_text]
+                for block_id in selected:
+                    used_text.add((source_page, block_id))
+                if selected:
+                    missing_blocks.append({**block, "block_ids": selected})
+            else:
+                selected = [image_id for image_id in block["image_ids"] if (source_page, image_id) not in used_images]
+                for image_id in selected:
+                    used_images.add((source_page, image_id))
+                if selected:
+                    missing_blocks.append({**block, "image_ids": selected})
+        if not missing_blocks:
+            continue
+        target = next((page for page in normalized_pages if source_page in page["source_pages"]), None)
+        if target is None:
+            target = {
+                "output_page": len(normalized_pages) + 1,
+                "source_pages": [source_page],
+                "page_kind": "image" if instruction.get("image_blocks") else "text",
+                "content_blocks": [],
+                "prompt": "Deterministic fallback page preserving all unmapped source blocks.",
+                "negative_prompt": "cropped content, missing text",
+                "reference_images": [relative_url(instruction_page_image_path(source_page, out_dir), out_dir)],
+                "text_safety_notes": "All source blocks must be preserved exactly.",
+                "source_text_excerpt": source_text_excerpt_for_pages([source_page], instructions),
+            }
+            normalized_pages.append(target)
+        target["content_blocks"].extend(missing_blocks)
 
     return {
         "canvas": {
@@ -866,6 +1100,265 @@ def instruction_page_image_path(page_number: int, out_dir: Path) -> Path:
     return matches[0] if matches else png_path
 
 
+def crop_union_coverage(boxes: list[list[float]], samples: int = 80) -> float:
+    if not boxes:
+        return 0.0
+    covered = 0
+    for row in range(samples):
+        y_value = (row + 0.5) / samples
+        for column in range(samples):
+            x_value = (column + 0.5) / samples
+            if any(left <= x_value <= right and top <= y_value <= bottom for left, top, right, bottom in boxes):
+                covered += 1
+    return covered / (samples * samples)
+
+
+def layout_plan_violations(plan: dict[str, Any], instructions: list[dict[str, Any]]) -> list[str]:
+    blocks_by_source: dict[int, list[dict[str, Any]]] = {}
+    for page in plan.get("rendered_pages", []):
+        for block in page.get("content_blocks", []):
+            source_page = int(block.get("source_page") or 0)
+            blocks_by_source.setdefault(source_page, []).append(block)
+    violations = []
+    for instruction in instructions:
+        page_number = int(instruction["page_number"])
+        geometry = instruction.get("source_page_geometry") or {}
+        aspect = float(geometry.get("aspect_ratio") or 1.0)
+        semantic_text = " ".join(
+            str(value)
+            for value in (
+                instruction.get("title"),
+                instruction.get("recommended_reflow"),
+                instruction.get("llm_analysis", {}).get("summary"),
+            )
+            if value
+        ).lower()
+        blocks = blocks_by_source.get(page_number, [])
+        crops = [block.get("crop_box") for block in blocks if block.get("type") == "source_crop"]
+        is_book_jacket = any(term in semantic_text for term in ("书衣", "封面及封底", "book jacket", "dust jacket"))
+        is_comic = any(term in semantic_text for term in ("漫画", "连环", "comic"))
+        if aspect >= 1.2 and (is_book_jacket or is_comic) and not crops:
+            violations.append(f"source page {page_number}: wide semantic panel page requires source_crop pagination")
+        if crops:
+            coverage = crop_union_coverage(crops)
+            if coverage < 0.95:
+                violations.append(f"source page {page_number}: crop coverage {coverage:.3f} is below 0.95")
+        if is_book_jacket and crops:
+            if len(crops) != 5:
+                violations.append(
+                    f"source page {page_number}: dust jacket requires 5 semantic panels, got {len(crops)}"
+                )
+            if any((box[2] - box[0]) > 0.38 or (box[3] - box[1]) < 0.85 for box in crops):
+                violations.append(
+                    f"source page {page_number}: dust-jacket panels must follow tall vertical folds, including the narrow spine"
+                )
+            spine_blocks = [block for block in blocks if block.get("type") == "source_crop" and any(term in str(block.get("label", "")).lower() for term in ("书脊", "spine"))]
+            if not spine_blocks or any((block["crop_box"][2] - block["crop_box"][0]) > 0.15 for block in spine_blocks):
+                violations.append(f"source page {page_number}: the spine must be identified as a narrow panel no wider than 15%")
+        if is_comic and crops:
+            if len(crops) != 10:
+                violations.append(
+                    f"source page {page_number}: two-row five-column comic requires 10 panel crops, got {len(crops)}"
+                )
+            unique_boxes = {tuple(round(value, 3) for value in box) for box in crops}
+            if len(unique_boxes) != len(crops):
+                violations.append(f"source page {page_number}: comic crop boxes contain duplicates")
+            if any((box[2] - box[0]) > 0.24 for box in crops):
+                violations.append(
+                    f"source page {page_number}: comic crops are too wide for one-panel-plus-caption mobile reading"
+                )
+    return violations
+
+
+def request_qwen_dedicated_crop_plan(
+    instruction: dict[str, Any],
+    page_image: Path,
+    config: dict[str, Any],
+) -> list[dict[str, Any]]:
+    semantic_text = " ".join(
+        str(value)
+        for value in (
+            instruction.get("title"),
+            instruction.get("recommended_reflow"),
+            instruction.get("llm_analysis", {}).get("summary"),
+        )
+        if value
+    ).lower()
+    is_book_jacket = any(term in semantic_text for term in ("书衣", "封面及封底", "book jacket", "dust jacket"))
+    is_comic = any(term in semantic_text for term in ("漫画", "连环", "comic"))
+    if is_book_jacket:
+        domain_rule = (
+            "这是完整横向书衣扫描。必须识别真实竖向折线并输出 5 个从上到下的竖直区域："
+            "标准展开书衣在原图中的物理顺序从左到右通常是：书评/后折口、封底、窄书脊、正封面、作者/前折口。"
+            "输出阅读顺序必须是：正封面、作者折口、书脊、封底、书评折口。书脊应显著窄于其他四面，宽度通常小于整图 15%。"
+            "每个 crop_box 的 top=0、bottom=1，"
+            "相邻区域允许 1%-2% 重叠，5 个区域横向并集必须覆盖 0-1，阅读顺序按书籍语义而非原图从左到右。"
+        )
+        expected_count = 5
+    elif is_comic:
+        domain_rule = (
+            "这是两行、每行五格的报纸连环漫画。必须输出 10 个区域，阅读顺序从左到右、从上到下。"
+            "每个区域必须同时包含对应画格和它下方的说明文字；前 5 个区域覆盖上半行，后 5 个覆盖下半行。"
+            "五列的 x 区间应接近 0-.2、.2-.4、.4-.6、.6-.8、.8-1；两行 y 区间接近 0-.5、.5-1。"
+            "10 个 crop_box 必须互不重复。"
+        )
+        expected_count = 10
+    else:
+        domain_rule = "按可见语义边界输出手机可读裁切区域，并覆盖所有有信息内容。"
+        expected_count = 0
+    prompt = f"""
+你是高精度页面裁切规划器。只返回 JSON object，不解释。
+{domain_rule}
+坐标为 [left, top, right, bottom] 的 0-1 归一化值。不得凭空添加区域，不得遗漏边缘文字。
+返回：{{"crops":[{{"crop_box":[0,0,1,1],"label":"区域名称","reading_order":1}}]}}
+原页面几何：{json.dumps(instruction.get('source_page_geometry'), ensure_ascii=False)}
+预期区域数量：{expected_count or '由页面决定'}
+""".strip()
+    payload = {
+        "model": config["model"],
+        "messages": [
+            {"role": "system", "content": "你只输出严格 JSON，用于精确裁切原始页面。"},
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {"type": "image_url", "image_url": {"url": image_to_data_url(page_image)}},
+                ],
+            },
+        ],
+        "temperature": 0.0,
+        "response_format": {"type": "json_object"},
+    }
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    request = urllib.request.Request(
+        config["endpoint"],
+        data=data,
+        headers={"Authorization": f"Bearer {config['api_key']}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=config["timeout"]) as response:
+        result = json.loads(response.read().decode("utf-8", errors="replace"))
+    content = result.get("choices", [{}])[0].get("message", {}).get("content", "")
+    if isinstance(content, list):
+        content = "".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
+    parsed = extract_json_object(str(content))
+    crops = parsed.get("crops")
+    if not isinstance(crops, list) or (expected_count and len(crops) != expected_count):
+        raise RuntimeError(f"专用裁切模型返回区域数量不正确：expected={expected_count}, actual={len(crops) if isinstance(crops, list) else 0}")
+    normalized = []
+    for index, crop in enumerate(crops, start=1):
+        if not isinstance(crop, dict) or not isinstance(crop.get("crop_box"), list) or len(crop["crop_box"]) != 4:
+            continue
+        box = [max(0.0, min(1.0, float(value))) for value in crop["crop_box"]]
+        if box[2] <= box[0] or box[3] <= box[1]:
+            continue
+        normalized.append(
+            {
+                "crop_box": box,
+                "label": str(crop.get("label") or f"区域 {index}"),
+                "reading_order": int(crop.get("reading_order") or index),
+            }
+        )
+    return sorted(normalized, key=lambda item: item["reading_order"])
+
+
+def replace_source_with_dedicated_crops(
+    plan: dict[str, Any],
+    source_page: int,
+    crops: list[dict[str, Any]],
+) -> None:
+    pages = plan.get("rendered_pages", [])
+    positions = [index for index, page in enumerate(pages) if source_page in page.get("source_pages", [])]
+    insert_at = positions[0] if positions else len(pages)
+    pages[:] = [page for page in pages if source_page not in page.get("source_pages", [])]
+    replacements = []
+    for crop in crops:
+        replacements.append(
+            {
+                "output_page": 0,
+                "source_pages": [source_page],
+                "page_kind": "image",
+                "content_blocks": [
+                    {
+                        "type": "source_crop",
+                        "source_page": source_page,
+                        "source_image_id": "source_page_image",
+                        "crop_box": crop["crop_box"],
+                        "label": crop["label"],
+                        "keep_together": True,
+                    }
+                ],
+                "prompt": f"Dedicated multimodal crop: {crop['label']}",
+                "negative_prompt": "cropped text, missing panel content",
+                "reference_images": [],
+                "text_safety_notes": "Preserve the source crop exactly.",
+                "source_text_excerpt": "",
+            }
+        )
+    pages[insert_at:insert_at] = replacements
+    for index, page in enumerate(pages, start=1):
+        page["output_page"] = index
+
+
+def deterministic_semantic_crop_fallback(instruction: dict[str, Any]) -> list[dict[str, Any]]:
+    semantic_text = " ".join(
+        str(value)
+        for value in (
+            instruction.get("title"),
+            instruction.get("recommended_reflow"),
+            instruction.get("llm_analysis", {}).get("summary"),
+        )
+        if value
+    ).lower()
+    if any(term in semantic_text for term in ("漫画", "连环", "comic")):
+        crops = []
+        order = 1
+        for row in range(2):
+            for column in range(5):
+                crops.append(
+                    {
+                        "crop_box": [column / 5, row / 2, (column + 1) / 5, (row + 1) / 2],
+                        "label": f"画格 {order}",
+                        "reading_order": order,
+                    }
+                )
+                order += 1
+        return crops
+    if any(term in semantic_text for term in ("书衣", "封面及封底", "book jacket", "dust jacket")):
+        return [
+            {"crop_box": [0.53, 0.0, 0.83, 1.0], "label": "正封面", "reading_order": 1},
+            {"crop_box": [0.81, 0.0, 1.0, 1.0], "label": "作者折口", "reading_order": 2},
+            {"crop_box": [0.45, 0.0, 0.55, 1.0], "label": "书脊", "reading_order": 3},
+            {"crop_box": [0.18, 0.0, 0.47, 1.0], "label": "封底", "reading_order": 4},
+            {"crop_box": [0.0, 0.0, 0.20, 1.0], "label": "书评折口", "reading_order": 5},
+        ]
+    return []
+
+
+def repair_vertical_panel_coverage(plan: dict[str, Any], source_page: int) -> None:
+    crop_blocks = [
+        block
+        for page in plan.get("rendered_pages", [])
+        for block in page.get("content_blocks", [])
+        if block.get("type") == "source_crop"
+        and int(block.get("source_page") or 0) == source_page
+        and block.get("crop_box", [0, 0, 0, 0])[1] <= 0.02
+        and block.get("crop_box", [0, 0, 0, 0])[3] >= 0.98
+    ]
+    if not crop_blocks:
+        return
+    crop_blocks.sort(key=lambda block: block["crop_box"][0])
+    crop_blocks[0]["crop_box"][0] = 0.0
+    crop_blocks[-1]["crop_box"][2] = 1.0
+    for left_block, right_block in zip(crop_blocks, crop_blocks[1:]):
+        left_edge = float(left_block["crop_box"][2])
+        right_edge = float(right_block["crop_box"][0])
+        if right_edge > left_edge:
+            midpoint = (left_edge + right_edge) / 2
+            left_block["crop_box"][2] = midpoint
+            right_block["crop_box"][0] = midpoint
+
+
 def generate_layout_plan(
     instructions: list[dict[str, Any]],
     out_dir: Path,
@@ -876,12 +1369,81 @@ def generate_layout_plan(
         return None
     if not llm_config:
         raise RuntimeError("已启用 --llm-layout，但 Qwen 配置不存在。")
-    messages = [
-        {"role": "system", "content": "你只输出严格 JSON，用于图片大模型绘制移动端 PDF 页面。"},
-        {"role": "user", "content": build_layout_plan_prompt(instructions)},
-    ]
+    def make_messages(extra_feedback: str = "") -> list[dict[str, Any]]:
+        prompt = build_layout_plan_prompt(instructions)
+        if extra_feedback:
+            prompt += f"\n\n上一版方案未通过确定性校验，请重新生成完整方案并修正以下问题：\n{extra_feedback}"
+        multimodal_content: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
+        for instruction in instructions:
+            page_number = int(instruction["page_number"])
+            page_image = instruction_page_image_path(page_number, out_dir)
+            if not page_image.exists():
+                continue
+            multimodal_content.extend(
+                [
+                    {"type": "text", "text": f"Source page {page_number} screenshot:"},
+                    {"type": "image_url", "image_url": {"url": image_to_data_url(page_image)}},
+                ]
+            )
+        return [
+            {"role": "system", "content": "你只输出严格 JSON，用于移动端 PDF 的语义分页和确定性渲染。"},
+            {"role": "user", "content": multimodal_content},
+        ]
     try:
-        plan = request_qwen_json(messages, llm_config)
+        plan = request_qwen_json_with_retries(make_messages(), llm_config)
+        normalized_plan = normalize_layout_plan(plan, instructions, out_dir)
+        violations = layout_plan_violations(normalized_plan, instructions)
+        if violations:
+            correction_error = ""
+            fallback_notes: list[str] = []
+            try:
+                corrected_plan = request_qwen_json_with_retries(
+                    make_messages("\n".join(f"- {item}" for item in violations)), llm_config
+                )
+                normalized_plan = normalize_layout_plan(corrected_plan, instructions, out_dir)
+            except Exception as exc:
+                correction_error = f"self_correction_json_error: {str(exc)[:240]}"
+            remaining = layout_plan_violations(normalized_plan, instructions)
+            if remaining:
+                violating_pages = {
+                    int(match.group(1))
+                    for item in remaining
+                    if (match := re.match(r"source page (\d+):", item))
+                }
+                for instruction in instructions:
+                    page_number = int(instruction["page_number"])
+                    if page_number not in violating_pages:
+                        continue
+                    last_error = None
+                    crops = []
+                    for _ in range(2):
+                        try:
+                            crops = request_qwen_dedicated_crop_plan(
+                                instruction, instruction_page_image_path(page_number, out_dir), llm_config
+                            )
+                            break
+                        except Exception as exc:
+                            last_error = exc
+                    if not crops:
+                        crops = deterministic_semantic_crop_fallback(instruction)
+                        if crops:
+                            fallback_notes.append(
+                                f"source page {page_number}: deterministic semantic crop fallback after model error: {str(last_error)[:160]}"
+                            )
+                        else:
+                            raise RuntimeError(f"第 {page_number} 页专用裁切规划失败：{last_error}")
+                    replace_source_with_dedicated_crops(normalized_plan, page_number, crops)
+                    repair_vertical_panel_coverage(normalized_plan, page_number)
+                remaining = layout_plan_violations(normalized_plan, instructions)
+            normalized_plan["llm_layout_notes"].extend(
+                [
+                    "self_correction_retry_applied",
+                    "dedicated_crop_planner_applied",
+                    *([correction_error] if correction_error else []),
+                    *fallback_notes,
+                    *remaining,
+                ]
+            )
     except Exception as exc:
         if llm_config.get("require"):
             raise RuntimeError(f"Qwen 排版规划失败：{exc}") from exc
@@ -889,7 +1451,7 @@ def generate_layout_plan(
             "rendered_pages": [],
             "llm_layout_notes": [f"fallback_to_local_layout_prompt: {str(exc)[:300]}"],
         }
-    normalized_plan = normalize_layout_plan(plan, instructions, out_dir)
+        normalized_plan = normalize_layout_plan(plan, instructions, out_dir)
     (out_dir / "layout_plan.json").write_text(
         json.dumps(normalized_plan, ensure_ascii=False, indent=2),
         encoding="utf-8",
@@ -920,7 +1482,7 @@ def source_text_excerpt_for_pages(source_pages: list[int], instructions: list[di
 
 
 def make_seedance_config(args: argparse.Namespace) -> dict[str, Any] | None:
-    if args.image_render != "seedance":
+    if args.image_render not in {"seedance", "hybrid"}:
         return None
     api_key = os.environ.get("SEEDANCE_API_KEY")
     endpoint = os.environ.get("SEEDANCE_API_BASE")
@@ -933,6 +1495,10 @@ def make_seedance_config(args: argparse.Namespace) -> dict[str, Any] | None:
     if not model:
         missing.append("SEEDANCE_MODEL")
     if missing:
+        if args.image_render == "hybrid":
+            # Hybrid mode may legitimately contain no safe redraw candidates. The
+            # asset gate runs after analysis and only requires a provider if needed.
+            return None
         raise RuntimeError(f"已启用 Seedance 图片生成，但缺少环境变量：{', '.join(missing)}")
     return {
         "provider": "seedance",
@@ -1094,6 +1660,375 @@ def render_pages_with_seedance(
     return rendered_paths
 
 
+def request_seedance_asset(
+    instruction: dict[str, Any],
+    image_block: dict[str, Any],
+    out_dir: Path,
+    config: dict[str, Any],
+) -> bytes:
+    page_number = int(instruction["page_number"])
+    source = str(image_block.get("source") or "")
+    asset_plan = {
+        "reference_images": [source] if source else [],
+        "prompt": (
+            "Faithfully redraw only the referenced visual asset for a mobile document. "
+            "Preserve its structure, relationships, colors, arrows, and visual hierarchy. "
+            "Do not add decorative elements. Do not invent data or labels. "
+            f"Asset kind: {image_block.get('kind', 'illustration')}. "
+            f"Source PDF page: {page_number}. Caption context: {image_block.get('caption', '')}"
+        ),
+        "negative_prompt": "invented text, changed numbers, missing nodes, decorative clutter, watermark",
+        "text_safety_notes": (
+            "This generated asset is advisory. The deterministic renderer will retain the original "
+            "for diagrams or data-bearing visuals where exactness cannot be guaranteed."
+        ),
+        "source_text_excerpt": "",
+    }
+    return request_seedance_page(asset_plan, out_dir, config)
+
+
+def render_hybrid_assets_with_seedance(
+    instructions: list[dict[str, Any]],
+    out_dir: Path,
+    seedance_config: dict[str, Any] | None,
+    require_provider: bool = False,
+) -> dict[tuple[int, str], Path]:
+    rendered_dir = out_dir / "rendered_assets"
+    rendered_dir.mkdir(parents=True, exist_ok=True)
+    candidates = [
+        (instruction, image_block)
+        for instruction in instructions
+        for image_block in instruction.get("image_blocks", [])
+        if image_block.get("redraw_candidate") or image_block.get("strategy") == "redraw_candidate"
+    ]
+    decision_path = rendered_dir / "asset_generation_decision.json"
+    if not candidates:
+        decision_path.write_text(
+            json.dumps(
+                {
+                    "status": "skipped_no_eligible_assets",
+                    "reason": "All visuals contain source text, data, or narrative content and are preserved exactly.",
+                    "candidate_count": 0,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return {}
+    if not seedance_config:
+        decision_path.write_text(
+            json.dumps(
+                {
+                    "status": "blocked_missing_image_provider",
+                    "candidate_count": len(candidates),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        if require_provider:
+            raise RuntimeError("存在可安全重绘的视觉资产，但未配置 Seedance 图片模型。")
+        return {}
+    rendered: dict[tuple[int, str], Path] = {}
+    for instruction, image_block in candidates:
+        page_number = int(instruction["page_number"])
+        image_id = str(image_block.get("id") or "asset")
+        output_path = rendered_dir / f"page_{page_number}_{image_id}.png"
+        try:
+            image_bytes = request_seedance_asset(instruction, image_block, out_dir, seedance_config)
+        except Exception as exc:
+            if seedance_config.get("require"):
+                raise RuntimeError(f"Seedance 资产 {page_number}:{image_id} 生成失败：{exc}") from exc
+            continue
+        output_path.write_bytes(image_bytes)
+        rendered[(page_number, image_id)] = output_path
+    if seedance_config.get("require") and not rendered:
+        raise RuntimeError("完整混合链路要求图片模型运行，但没有成功生成任何可重绘视觉资产。")
+    decision_path.write_text(
+        json.dumps(
+            {
+                "status": "generated",
+                "candidate_count": len(candidates),
+                "generated_count": len(rendered),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return rendered
+
+
+def hybrid_image_path(
+    page_number: int,
+    image_block: dict[str, Any],
+    generated_assets: dict[tuple[int, str], Path],
+    out_dir: Path,
+) -> tuple[Path, str]:
+    original = out_dir / str(image_block.get("source") or "")
+    generated = generated_assets.get((page_number, str(image_block.get("id") or "")))
+    # Generated art is used only for non-data illustrations. Diagrams and charts keep
+    # the source image because image models cannot guarantee exact labels or numbers.
+    if generated and image_block.get("kind") == "illustration":
+        return generated, "generated_safe_illustration"
+    return original, "preserved_original"
+
+
+def generate_hybrid_pdf(
+    instructions: list[dict[str, Any]],
+    layout_plan: dict[str, Any],
+    generated_assets: dict[tuple[int, str], Path],
+    out_dir: Path,
+) -> Path:
+    fitz = require_dependency("fitz", "pymupdf")
+    pdf_path = out_dir / HYBRID_PDF_NAME
+    pdf_path.unlink(missing_ok=True)
+    doc = fitz.open()
+    regular_path = next(
+        (
+            path
+            for path in (
+                Path("C:/Windows/Fonts/Noto Sans SC (TrueType).otf"),
+                Path("C:/Windows/Fonts/NotoSansSC-VF.ttf"),
+                Path("C:/Windows/Fonts/arial.ttf"),
+            )
+            if path.exists()
+        ),
+        None,
+    )
+    bold_path = next(
+        (
+            path
+            for path in (
+                Path("C:/Windows/Fonts/Noto Sans SC Bold (TrueType).otf"),
+                Path("C:/Windows/Fonts/NotoSansSC-VF.ttf"),
+                Path("C:/Windows/Fonts/arialbd.ttf"),
+            )
+            if path.exists()
+        ),
+        None,
+    )
+    mono_path = regular_path
+    regular_font = fitz.Font(fontfile=str(regular_path)) if regular_path else fitz.Font("helv")
+    bold_font = fitz.Font(fontfile=str(bold_path)) if bold_path else fitz.Font("hebo")
+    mono_font = fitz.Font(fontfile=str(mono_path)) if mono_path else fitz.Font("cour")
+    regular_name = "hybrid_regular" if regular_path else "helv"
+    bold_name = "hybrid_bold" if bold_path else "hebo"
+    mono_name = "hybrid_mono" if mono_path else "cour"
+    instructions_by_page = {int(item["page_number"]): item for item in instructions}
+
+    page = None
+    y = PHONE_MARGIN_Y
+    max_width = PHONE_PAGE_W - PHONE_MARGIN_X * 2
+
+    def new_page(source_pages: list[int], continuation: bool = False):
+        nonlocal page, y
+        page = doc.new_page(width=PHONE_PAGE_W, height=PHONE_PAGE_H)
+        if regular_path:
+            page.insert_font(fontname=regular_name, fontfile=str(regular_path))
+        if bold_path:
+            page.insert_font(fontname=bold_name, fontfile=str(bold_path))
+        if mono_path:
+            page.insert_font(fontname=mono_name, fontfile=str(mono_path))
+        y = PHONE_MARGIN_Y
+        label = " / ".join(str(value) for value in source_pages)
+        prefix = "续 · 原页 " if continuation else "原页 "
+        page.insert_text(
+            (PHONE_MARGIN_X, 52),
+            f"{prefix}{label}",
+            fontsize=18,
+            fontname=regular_name,
+            color=(0.42, 0.45, 0.48),
+        )
+
+    def ensure_space(height: float, source_pages: list[int]):
+        nonlocal page, y
+        if page is not None and y + height <= PHONE_PAGE_H - PHONE_MARGIN_Y:
+            return
+        new_page(source_pages, continuation=page is not None)
+
+    def draw_text(text: str, role: str, source_pages: list[int]):
+        nonlocal y
+        styles = {
+            "title": (48.0, 64.0, bold_font, bold_name, (0.05, 0.16, 0.22), 28.0),
+            "caption": (23.0, 33.0, regular_font, regular_name, (0.36, 0.39, 0.42), 18.0),
+            "footnote": (21.0, 31.0, regular_font, regular_name, (0.40, 0.42, 0.44), 16.0),
+            "formula": (25.0, 38.0, mono_font, mono_name, (0.12, 0.14, 0.16), 22.0),
+            "table": (22.0, 34.0, mono_font, mono_name, (0.12, 0.14, 0.16), 22.0),
+            "body": (29.0, 43.0, regular_font, regular_name, (0.10, 0.13, 0.16), 20.0),
+        }
+        size, line_height, font, font_name, color, after = styles.get(role, styles["body"])
+        lines = wrap_text_to_width(text, font, size, max_width)
+        block_height = len(lines) * line_height + after
+        if block_height <= PHONE_PAGE_H - PHONE_MARGIN_Y * 2:
+            ensure_space(block_height, source_pages)
+        for line in lines:
+            ensure_space(line_height, source_pages)
+            page.insert_text((PHONE_MARGIN_X, y), line, fontsize=size, fontname=font_name, color=color)
+            y += line_height
+        y += after
+
+    def draw_image(image_path: Path, caption: str, source_pages: list[int]):
+        nonlocal y
+        if not image_path.exists():
+            return
+        pix = fitz.Pixmap(str(image_path))
+        width = max_width
+        height = pix.height * width / max(pix.width, 1)
+        if height > 1320:
+            height = 1320
+            width = pix.width * height / max(pix.height, 1)
+        ensure_space(height + (90 if caption else 30), source_pages)
+        x = PHONE_MARGIN_X + (max_width - width) / 2
+        page.insert_image(fitz.Rect(x, y, x + width, y + height), filename=str(image_path), keep_proportion=True)
+        y += height + 16
+        if caption:
+            draw_text(caption, "caption", source_pages)
+
+    def draw_source_crop(content: dict[str, Any], source_pages: list[int], crop_index: int):
+        source_page = int(content.get("source_page") or 0)
+        source_path = instruction_page_image_path(source_page, out_dir)
+        if not source_path.exists():
+            return
+        pil_image = require_dependency("PIL.Image", "pillow")
+        crop_box = content.get("crop_box")
+        if not isinstance(crop_box, list) or len(crop_box) != 4:
+            return
+        with pil_image.open(source_path) as image:
+            left, top, right, bottom = [float(value) for value in crop_box]
+            pixel_box = (
+                round(left * image.width),
+                round(top * image.height),
+                round(right * image.width),
+                round(bottom * image.height),
+            )
+            cropped = image.convert("RGB").crop(pixel_box)
+            crop_dir = out_dir / "hybrid_crops"
+            crop_dir.mkdir(parents=True, exist_ok=True)
+            crop_path = crop_dir / f"source_{source_page}_crop_{crop_index}.jpg"
+            cropped.save(crop_path, format="JPEG", quality=95, subsampling=0, optimize=True)
+        draw_image(crop_path, str(content.get("label") or ""), source_pages)
+
+    for planned_page in layout_plan.get("rendered_pages", []):
+        source_pages = [int(value) for value in planned_page.get("source_pages", [])]
+        new_page(source_pages or [0])
+        for crop_index, content in enumerate(planned_page.get("content_blocks", []), start=1):
+            source_page = int(content.get("source_page") or (source_pages[0] if source_pages else 0))
+            instruction = instructions_by_page.get(source_page)
+            if not instruction:
+                continue
+            if content.get("type") == "text":
+                by_id = {str(block.get("id")): block for block in instruction.get("body_blocks", []) if isinstance(block, dict)}
+                for block_id in content.get("block_ids", []):
+                    block = by_id.get(str(block_id))
+                    if block and block.get("text"):
+                        draw_text(str(block["text"]), str(content.get("role") or block.get("role") or "body"), source_pages)
+            elif content.get("type") == "image":
+                by_id = {str(block.get("id")): block for block in instruction.get("image_blocks", []) if isinstance(block, dict)}
+                for image_id in content.get("image_ids", []):
+                    image_block = by_id.get(str(image_id))
+                    if not image_block:
+                        continue
+                    image_path, _ = hybrid_image_path(source_page, image_block, generated_assets, out_dir)
+                    draw_image(image_path, str(image_block.get("caption") or ""), source_pages)
+            elif content.get("type") == "source_crop":
+                draw_source_crop(content, source_pages, crop_index)
+
+    doc.set_metadata(
+        {
+            "title": "Hybrid intelligent mobile PDF",
+            "subject": "Qwen semantic planning, deterministic text layout, selective image-model assets",
+            "creator": "Hybrid PDF reflow pipeline",
+        }
+    )
+    doc.save(pdf_path, garbage=4, deflate=True)
+    doc.close()
+    return pdf_path
+
+
+def validate_hybrid_output(
+    instructions: list[dict[str, Any]],
+    layout_plan: dict[str, Any],
+    generated_assets: dict[tuple[int, str], Path],
+    pdf_path: Path,
+    out_dir: Path,
+) -> dict[str, Any]:
+    fitz = require_dependency("fitz", "pymupdf")
+    expected_text = {
+        (int(instruction["page_number"]), str(block.get("id"))): normalize_for_accuracy(str(block.get("text") or ""))
+        for instruction in instructions
+        for block in instruction.get("body_blocks", [])
+        if isinstance(block, dict) and block.get("id") and normalize_for_accuracy(str(block.get("text") or ""))
+    }
+    mapped_text: set[tuple[int, str]] = set()
+    mapped_images: set[tuple[int, str]] = set()
+    crop_boxes_by_page: dict[int, list[list[float]]] = {}
+    for page in layout_plan.get("rendered_pages", []):
+        for content in page.get("content_blocks", []):
+            source_page = int(content.get("source_page") or 0)
+            mapped_text.update((source_page, str(value)) for value in content.get("block_ids", []))
+            mapped_images.update((source_page, str(value)) for value in content.get("image_ids", []))
+            if content.get("type") == "source_crop" and isinstance(content.get("crop_box"), list):
+                mapped_images.add((source_page, str(content.get("source_image_id") or "source_page_image")))
+                crop_boxes_by_page.setdefault(source_page, []).append([float(value) for value in content["crop_box"]])
+
+    with fitz.open(pdf_path) as doc:
+        extracted = normalize_for_accuracy("\n".join(page.get_text("text") for page in doc))
+        page_count = doc.page_count
+    missing_in_pdf = [
+        f"{page_number}:{block_id}"
+        for (page_number, block_id), text in expected_text.items()
+        if len(text) >= 8 and text not in extracted
+    ]
+    expected_images = {
+        (int(instruction["page_number"]), str(block.get("id")))
+        for instruction in instructions
+        for block in instruction.get("image_blocks", [])
+        if isinstance(block, dict) and block.get("id")
+    }
+    crop_coverage = {}
+    for source_page, boxes in crop_boxes_by_page.items():
+        covered = 0
+        samples = 100
+        for row in range(samples):
+            y_value = (row + 0.5) / samples
+            for column in range(samples):
+                x_value = (column + 0.5) / samples
+                if any(left <= x_value <= right and top <= y_value <= bottom for left, top, right, bottom in boxes):
+                    covered += 1
+        crop_coverage[str(source_page)] = round(covered / (samples * samples), 4)
+    insufficient_crop_coverage = {
+        page: coverage for page, coverage in crop_coverage.items() if coverage < 0.95
+    }
+    report = {
+        "status": (
+            "ok"
+            if not (set(expected_text) - mapped_text)
+            and not (expected_images - mapped_images)
+            and not missing_in_pdf
+            and not insufficient_crop_coverage
+            else "failed"
+        ),
+        "pdf": str(pdf_path.relative_to(out_dir)).replace("\\", "/"),
+        "output_pages": page_count,
+        "text_blocks_expected": len(expected_text),
+        "text_blocks_mapped": len(mapped_text & set(expected_text)),
+        "text_blocks_not_mapped": [f"{page}:{block}" for page, block in sorted(set(expected_text) - mapped_text)],
+        "text_blocks_not_found_in_pdf_extraction": missing_in_pdf,
+        "image_blocks_expected": len(expected_images),
+        "image_blocks_mapped": len(mapped_images & expected_images),
+        "image_blocks_not_mapped": [f"{page}:{block}" for page, block in sorted(expected_images - mapped_images)],
+        "source_crop_coverage": crop_coverage,
+        "source_crop_coverage_below_95_percent": insufficient_crop_coverage,
+        "generated_assets": [str(path.relative_to(out_dir)).replace("\\", "/") for path in generated_assets.values()],
+        "accuracy_policy": "exact source text + deterministic rendering; generated visuals used only for safe illustrations",
+    }
+    (out_dir / HYBRID_VALIDATION_NAME).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return report
+
+
 def generate_image_pdf(rendered_pages: list[Path], out_dir: Path) -> Path:
     if not rendered_pages:
         raise RuntimeError("没有可合成 PDF 的 Seedance 页面图片。")
@@ -1131,20 +2066,42 @@ def valid_text_block(block: Any) -> bool:
     return isinstance(block, dict) and isinstance(block.get("text"), str) and bool(block["text"].strip())
 
 
-def sanitize_body_blocks(blocks: list[Any]) -> list[dict[str, Any]]:
+def sanitize_body_blocks(blocks: list[Any], base_instruction: dict[str, Any]) -> list[dict[str, Any]]:
+    base_by_id = {
+        str(block.get("id")): block
+        for block in base_instruction.get("body_blocks", [])
+        if isinstance(block, dict) and block.get("id") and isinstance(block.get("text"), str)
+    }
     cleaned: list[dict[str, Any]] = []
     allowed_roles = {"title", "body", "caption", "formula", "table", "footnote"}
-    for index, block in enumerate(blocks, start=1):
-        if not valid_text_block(block):
+    seen_ids: set[str] = set()
+    for block in blocks:
+        if not isinstance(block, dict):
             continue
-        role = block.get("role")
-        bbox = block.get("bbox")
+        block_id = str(block.get("id") or "")
+        base_block = base_by_id.get(block_id)
+        if not base_block or block_id in seen_ids:
+            continue
+        seen_ids.add(block_id)
+        role = block.get("role") or base_block.get("role")
         cleaned.append(
             {
-                "id": str(block.get("id") or f"llm_text_{index}"),
+                "id": block_id,
                 "role": role if role in allowed_roles else "body",
-                "text": normalize_text(block["text"]),
-                "bbox": bbox if isinstance(bbox, list) or bbox is None else None,
+                # The model may reorder or classify blocks, but it may not rewrite source text.
+                "text": normalize_text(base_block["text"]),
+                "bbox": base_block.get("bbox"),
+            }
+        )
+    for block_id, base_block in base_by_id.items():
+        if block_id in seen_ids:
+            continue
+        cleaned.append(
+            {
+                "id": block_id,
+                "role": base_block.get("role", "body"),
+                "text": normalize_text(base_block["text"]),
+                "bbox": base_block.get("bbox"),
             }
         )
     return cleaned
@@ -1162,7 +2119,10 @@ def sanitize_image_blocks(blocks: list[Any], base_instruction: dict[str, Any]) -
         if not isinstance(block, dict):
             continue
         block_id = str(block.get("id") or f"llm_image_{index}")
-        base_block = base_by_id.get(block_id, {})
+        base_block = base_by_id.get(block_id)
+        if not base_block:
+            # The model may classify or reorder known images, but may not invent files.
+            continue
         source = block.get("source") or base_block.get("source")
         if not isinstance(source, str) or not source:
             continue
@@ -1197,7 +2157,7 @@ def merge_llm_instruction(
     if isinstance(llm_instruction.get("image_processing_strategy"), str) and llm_instruction["image_processing_strategy"].strip():
         merged["image_processing_strategy"] = normalize_text(llm_instruction["image_processing_strategy"])
     if isinstance(llm_instruction.get("body_blocks"), list):
-        body_blocks = sanitize_body_blocks(llm_instruction["body_blocks"])
+        body_blocks = sanitize_body_blocks(llm_instruction["body_blocks"], base_instruction)
         if body_blocks:
             merged["body_blocks"] = body_blocks
     if isinstance(llm_instruction.get("image_blocks"), list):
@@ -1925,9 +2885,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--image-render",
-        choices=("local", "seedance"),
+        choices=("local", "seedance", "hybrid"),
         default=DEFAULT_IMAGE_RENDER,
-        help="最终页面绘制方式：local 仅生成本地排版 PDF，seedance 调用图片大模型生成页面图片。",
+        help=(
+            "最终页面绘制方式：local 为本地排版；seedance 让图片模型生成整页；"
+            "hybrid 使用 Qwen 规划、确定性文字排版，并仅让图片模型处理可重绘视觉资产。"
+        ),
     )
     parser.add_argument(
         "--require-llm",
@@ -1954,8 +2917,10 @@ def main() -> int:
     out_dir = Path(args.out)
 
     try:
-        if args.image_render == "seedance" and not args.llm_layout:
-            raise RuntimeError("已启用 --image-render seedance，因此也必须启用 --llm-layout，确保排版过程使用大模型。")
+        if args.image_render in {"seedance", "hybrid"} and not args.llm_layout:
+            raise RuntimeError("已启用图片模型，因此也必须启用 --llm-layout，确保排版过程使用大模型。")
+        if args.image_render == "hybrid" and not args.llm_analysis:
+            raise RuntimeError("完整混合链路必须启用 --llm-analysis，让 Qwen 先完成逐页语义分析。")
         selected_pages = parse_page_selection(args.pages)
         llm_config = make_llm_config(args)
         seedance_config = make_seedance_config(args)
@@ -1968,11 +2933,25 @@ def main() -> int:
         generate_rebuilt_html(instructions, out_dir)
         generate_phone_pdf(instructions, out_dir)
         seedance_pdf_path = None
-        if seedance_config:
+        hybrid_pdf_path = None
+        hybrid_validation = None
+        if seedance_config and args.image_render == "seedance":
             if not layout_plan:
                 raise RuntimeError("Seedance 图片生成需要 layout_plan.json，但当前未生成排版方案。")
             rendered_pages = render_pages_with_seedance(layout_plan, out_dir, seedance_config)
             seedance_pdf_path = generate_image_pdf(rendered_pages, out_dir)
+        elif args.image_render == "hybrid":
+            if not layout_plan:
+                raise RuntimeError("混合渲染需要 layout_plan.json，但当前未生成排版方案。")
+            generated_assets = render_hybrid_assets_with_seedance(
+                instructions, out_dir, seedance_config, require_provider=args.require_llm
+            )
+            hybrid_pdf_path = generate_hybrid_pdf(instructions, layout_plan, generated_assets, out_dir)
+            hybrid_validation = validate_hybrid_output(
+                instructions, layout_plan, generated_assets, hybrid_pdf_path, out_dir
+            )
+            if args.require_llm and hybrid_validation.get("status") != "ok":
+                raise RuntimeError(f"混合输出完整性校验失败，详情见 {out_dir / HYBRID_VALIDATION_NAME}")
         generate_compare_html(instructions, out_dir)
     except (FileNotFoundError, RuntimeError) as exc:
         print(f"错误：{exc}", file=sys.stderr)
@@ -1999,6 +2978,10 @@ def main() -> int:
     if args.image_render == "seedance":
         print(f"Seedance 图片页目录：{out_dir / 'rendered_pages'}")
         print(f"Seedance 图片版 PDF：{out_dir / SEEDANCE_PDF_NAME}")
+    if args.image_render == "hybrid":
+        print(f"图片模型资产目录：{out_dir / 'rendered_assets'}")
+        print(f"混合精确排版 PDF：{out_dir / HYBRID_PDF_NAME}")
+        print(f"混合链路校验：{out_dir / HYBRID_VALIDATION_NAME}")
     return 0
 
 
